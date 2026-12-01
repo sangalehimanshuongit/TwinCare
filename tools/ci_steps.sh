@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 echo "== 1. Compile the guard before and after the 26 Nov fix, and check the page's copy"
 python3 tools/check_guard_js.py
 echo
-echo "== 2. VT-05 second run: 40,009 commands and 6 probes"
+echo "== 2. VT-05 rerun: 40,009 random commands and 6 hand-written tests that feed the guard broken values"
 python3 tests/vt05/vt05_rerun.py > /dev/null
 python3 - <<'PY'
 import json

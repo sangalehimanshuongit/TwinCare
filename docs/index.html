@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TwinCare bench record</title>
-<meta name="description" content="What TwinCare built, with bench logs, photos, a forecaster design study and tests you can rerun. ENGG 501 Team 11, Fall 2026.">
+<meta name="description" content="Each part of the TwinCare bench prototype, why it matters for the patient and the tests behind it, with logs, photos and checks you can rerun. ENGG 501 Team 11, Fall 2026.">
 <style>
 :root { --bg:#fbfbf9; --ink:#1d232b; --muted:#5b6573; --line:#d9dcd6; --card:#ffffff; --accent:#1f5f8b; --ok:#1d7a46; --bad:#b3261e; --code:#f1f2ee; --tag:#fff4d6; --tagink:#6b4e00; --c2:#b8601f; }
 @media (prefers-color-scheme: dark) { :root { --bg:#14171b; --ink:#e6e8eb; --muted:#9aa4b0; --line:#2c323a; --card:#1b1f24; --accent:#7fb3d9; --ok:#5cc28a; --bad:#ef7a72; --code:#20252b; --tag:#3a3220; --tagink:#f0d68a; --c2:#e8a06a; } }
@@ -57,23 +57,25 @@ dialog { border:none; padding:0; max-width:95vw; background:transparent; } dialo
 <body>
 <main>
 <h1>TwinCare bench record</h1>
-<p class="lead">TwinCare forecasts a patient's blood pressure at the bedside and cuts any unsafe dose command in hardware. This page shows each part we built and the logs and tests that prove it works.</p>
-<p class="sub">ENGG 501 capstone, Team 11, Fall 2026. Select a card to see its evidence.</p>
+<p class="lead">TwinCare is a bedside prototype for clinicians who give a drug that raises blood pressure (a vasopressor). The drug acts only minutes after a dose change. So the clinician must choose between another dose now, which may overshoot, and waiting, while pressure may stay low. TwinCare forecasts the patient's blood pressure and shows the dose that has not yet taken effect.</p>
+<p class="lead">Two safety parts protect the dose signal. A watchdog chip stops it if the software freezes. A dose guard in the software refuses any unsafe dose command. This page shows each part we built, the test behind it and why that test matters for the patient.</p>
+<p class="sub">ENGG 501 capstone, Team 11, Fall 2026. Everything here ran on a test bench. No patient, drug or pump was involved. Select a card to see its evidence.</p>
 
 <h2 id="built" style="margin-top:20px">What was built</h2>
 <div class="cards">
-  <a class="card" href="#cut"><span class="what">Watchdog cut circuit</span><span class="num">360 of 360</span><span class="line">forced firmware stops cut over three bench runs, 19 to 30 Nov 2026. Slowest 65.7 ms. Limit 100 ms. Timed by the board.</span><span class="go">Cut chart</span></a>
-  <a class="card" href="#guard"><span class="what">Dose guard in C</span><span class="num">1 line</span><span class="line">fixes the guard. <code>!(dose&gt;=min &amp;&amp; dose&lt;=max)</code> now refuses a dose that is not a number.</span><span class="go">Try it, or read firmware/guard.c</span></a>
-  <a class="card" href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05"><span class="what">Guard test harness, VT-05</span><span class="num">0 of 21,443</span><span class="line">unsafe commands passed the fixed guard, out of 40,009. The old guard passed 1,114 on the 30,000-command comparison set.</span><span class="go">tests/vt05/</span></a>
-  <a class="card" href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board"><span class="what">Board firmware v2.1</span><span class="num">6.7 % RAM</span><span class="line">ESP32-S3 build with PlatformIO, run in CI on every push. Flash 9.6 %.</span><span class="go">firmware/board/</span></a>
-  <a class="card" href="#soak"><span class="what">Bench logging scripts and logs</span><span class="num">10 h</span><span class="line">soak with the pulse running and no false cut. Raw serial logs kept.</span><span class="go">Soak line and logs</span></a>
-  <a class="card" href="#ml"><span class="what">ML forecaster</span><span class="num">57 %</span><span class="line">of 945 drops warned 10 min ahead on a locked test, at 0.95 false alerts per hour. Design study.</span><span class="go">ML section</span></a>
-  <a class="card" href="#ci"><span class="what">CI pipeline</span><span class="num">3 checks</span><span class="line">rerun on every push: guard compile and copy match, VT-05, firmware build. Then this page redeploys.</span><span class="go">Latest run</span></a>
+  <a class="card" href="#cut"><span class="what">Watchdog cut circuit</span><span class="num">360 of 360</span><span class="line">A watchdog chip (a timer that needs a steady "still running" pulse from the software) cuts the dose signal if the software freezes. A frozen program could otherwise keep sending its last dose. We froze the software 360 times, 19 to 30 Nov 2026. Every freeze was cut, the slowest after 65.7 milliseconds (ms), timed by the board. Our limit is 100 ms.</span><span class="go">See the cut times</span></a>
+  <a class="card" href="#guard"><span class="what">Dose guard</span><span class="num">1 line</span><span class="line">The dose guard is software that refuses any dose outside safe limits or any change that is too large. A test that fed it deliberately broken values found it let a garbled dose through. A one-line fix on 26 Nov closed that gap.</span><span class="go">Try the guard</span></a>
+  <a class="card" href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05"><span class="what">Guard test, VT-05</span><span class="num">0 of 21,443</span><span class="line">VT-05 (verification test 5) fed the fixed guard 40,009 commands, and 21,443 of them were unsafe. Pass mark: none get through. None did. On a 30,000-command comparison, the old guard let 1,114 unsafe commands through.</span><span class="go">tests/vt05/</span></a>
+  <a class="card" href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board"><span class="what">Board firmware v2.1</span><span class="num">6.7 % RAM</span><span class="line">Firmware is the program that runs on the board's chip, an ESP32-S3. It uses 6.7 % of the working memory (RAM) and 9.6 % of the program storage (flash). That leaves room for the forecaster and the records. CI (continuous integration, checks that GitHub runs by itself) rebuilds it after every code change.</span><span class="go">firmware/board/</span></a>
+  <a class="card" href="#soak"><span class="what">Bench logs and long run</span><span class="num">10 h</span><span class="line">A false cut would stop the drug when nothing is wrong. A soak test (a long run under normal conditions) looks for them. The circuit ran 10 hours with healthy software and made no false cut. The raw logs are kept.</span><span class="go">Soak chart and logs</span></a>
+  <a class="card" href="#ml"><span class="what">Blood pressure forecaster</span><span class="num">57 %</span><span class="line">The forecaster tries to warn 10 minutes before blood pressure falls too low, so the clinician can act early. In surgical records it warned of 57 % of 945 drops at 0.95 false alerts per hour. A plain alarm warned of 43 %. Our target is 80 % at no more than 1 per hour, so it is not yet met. Design study.</span><span class="go">Forecaster section</span></a>
+  <a class="card" href="#ci"><span class="what">Automatic checks (CI)</span><span class="num">3 checks</span><span class="line">CI reruns three checks after every code change: the guard, its VT-05 test and the board firmware build. If one fails, this page does not update. So a code change cannot quietly break a safety check.</span><span class="go">Latest run</span></a>
 </div>
 
 <section class="rerun" id="rerun">
 <h2>Rerun it</h2>
-<p>Needs python3, node and a C compiler (gcc or clang). The firmware build needs PlatformIO. The ML dry run needs numpy, scikit-learn and matplotlib.</p>
+<p>Anyone can repeat our main checks on their own computer. A result that others can reproduce is easier to trust.</p>
+<p>You need python3, node and a C compiler (gcc or clang). The firmware build also needs PlatformIO (the tool that turns our code into a program for the board). The forecaster dry run needs numpy, scikit-learn and matplotlib.</p>
 <pre id="rerun-cmds"><code>git clone https://github.com/sangalehimanshuongit/TwinCare.git
 cd TwinCare
 python3 tools/check_guard_js.py
@@ -81,141 +83,157 @@ python3 tests/vt05/vt05_rerun.py
 pio run -d firmware/board
 python3 ml/forecaster_dryrun_v2.py</code></pre>
 <button type="button" id="copy">Copy commands</button> <span id="copied" class="note" aria-live="polite"></span>
-<p>Each command passed on 1 Dec 2026 on a fresh clone. <code>bash tools/ci_steps.sh</code> runs the first three, as CI does.</p>
+<p>Each command passed on 1 Dec 2026 on a fresh copy of the code. <code>bash tools/ci_steps.sh</code> runs the first three, as CI does.</p>
 </section>
 
-<h2 id="ci">1. Latest CI run</h2>
-<p>Every push compiles the guard, checks the page's JavaScript copy against the C on 40,009 commands, reruns VT-05 and builds the board firmware (<span id="ci-meta">loading</span>).</p>
-<p><a id="ci-badge-link" href="#"><img id="ci-badge" alt="build status" src="" style="display:none"></a></p>
+<h2 id="ci">1. Latest automatic check run</h2>
+<p>CI (continuous integration) means GitHub's servers rerun our checks by themselves after every code change. This matters because a safety check only counts if it still passes on the latest code. Each run does three things.</p>
+<ul>
+  <li>It builds the old and the fixed guard. Then it checks that this page's copy of the guard answers exactly like the board's code on all 40,009 test commands.</li>
+  <li>It reruns VT-05, the guard test. Pass mark: no unsafe command gets through.</li>
+  <li>It builds the board firmware and reports how much memory it uses.</li>
+</ul>
+<p>If any step fails, the run fails and this page keeps its last good version. The latest run is shown below (<span id="ci-meta">loading</span>).</p>
+<p><a id="ci-badge-link" href="#"><img id="ci-badge" alt="check status, passing or failing" src="" style="display:none"></a></p>
 <pre id="ci-log">loading the latest run</pre>
+<p class="note">How to read the log: a seed is the starting number for a random list of test commands. The same seed always gives the same list, so anyone can repeat it. RAM is the board's working memory and flash is its program storage.</p>
 
-<h2 id="guard">2. Try the guard</h2>
-<p>On 4 Nov a probe found that the old limit check passed a dose that is not a number (NaN). On 26 Nov the check changed to accept a dose only inside both limits. Current dose 0.05, limits 0 to 0.5, largest step 0.03 µg/kg/min.</p>
+<h2 id="guard">2. Try the dose guard</h2>
+<p>The dose guard is a short piece of software that rechecks every dose command just before it is sent to the pump. It refuses a dose outside the safe limits, or a change that is too large from the current dose. This matters because a corrupted or garbled command must never reach the patient.</p>
+<p>On 4 Nov we ran a test that fed the guard deliberately broken values. It found that the old guard let through a dose that was not a number at all. Computers call such a value NaN (not a number). It can appear when data is garbled or a calculation goes wrong, such as zero divided by zero. The old rule refused a dose only if it was below the lower limit or above the upper limit. A NaN counts as neither, so it slipped through. Worse, the NaN then became the current dose. The size check could no longer measure the change, so the old guard also let the next command jump straight to the maximum dose.</p>
+<p>On 26 Nov we changed one line. The guard now accepts a dose only if it is shown to be inside both limits, and refuses anything else. Without this fix, a broken command could have reached the pump.</p>
+<p>Try it below. The current dose is 0.05 µg/kg/min (micrograms of drug per kilogram of body weight per minute). The safe limits are 0 to 0.5 µg/kg/min. The largest allowed change in one step is 0.03 µg/kg/min.</p>
 <div class="demo">
   <label for="dose">Dose</label> <input id="dose" value="nan" aria-describedby="dose-help">
   <div id="dose-help">
-    <button data-d="0.07">0.07 (legal step)</button><button data-d="0.6">0.6 (over the limit)</button><button data-d="-1">-1 (below)</button><button data-d="nan">not a number</button><button data-d="inf">infinity</button>
+    <button data-d="0.07">0.07 (allowed step)</button><button data-d="0.6">0.6 (above the limit)</button><button data-d="-1">-1 (below the limit)</button><button data-d="nan">not a number</button><button data-d="inf">infinity</button>
   </div>
   <div class="verdicts">
-    <div class="verdict"><small>Before 26 Nov: <code>dose &lt; min || dose &gt; max</code></small><span id="v-before"></span></div>
-    <div class="verdict"><small>After 26 Nov: <code>!(dose &gt;= min &amp;&amp; dose &lt;= max)</code></small><span id="v-after"></span></div>
+    <div class="verdict"><small>Old rule, before 26 Nov: refuse only if below or above a limit. <code>dose &lt; min || dose &gt; max</code></small><span id="v-before"></span></div>
+    <div class="verdict"><small>New rule, from 26 Nov: accept only if inside both limits. <code>!(dose &gt;= min &amp;&amp; dose &lt;= max)</code></small><span id="v-after"></span></div>
   </div>
-  <p class="note">A JavaScript copy of <code>guard_check()</code> runs in your browser. CI checks it against the compiled C. Source: <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/firmware/guard.c">firmware/guard.c</a>.</p>
+  <p class="note">Your browser runs a copy of the guard written in JavaScript, the language web pages use. CI checks that it answers exactly like the board's C code. Source: <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/firmware/guard.c">firmware/guard.c</a>.</p>
 </div>
-<svg id="guardbars" class="chart" role="img" aria-label="Unsafe commands let through: old guard 1,114, fixed guard on the desktop 0, board run 1 0 but the run failed, board run 2 0"></svg>
-<p class="cap">Unsafe commands each guard let through. Desktop rerun 30 Nov 2026 (30,000 and 40,009 commands), board runs 30 Nov 2026 (50,020 and 60,020 commands). Data: <a href="data/guard_counts.json">guard_counts.json</a>.</p>
+<svg id="guardbars" class="chart" role="img" aria-label="Unsafe commands let through: old guard 1,114, fixed guard on the laptop 0, board run 1 0 but the run failed, board run 2 0"></svg>
+<p class="cap">How many unsafe commands each version of the guard let through. Pass mark: zero. On a laptop on 30 Nov 2026, the old guard faced 30,000 commands and the fixed guard 40,009. VT-05b then ran the fixed guard on the board itself on 30 Nov 2026, with 50,020 commands in run 1 and 60,020 in run 2. Run 1 let none through but failed on two mismatches, explained in the chart. Run 2 passed. Data: <a href="data/guard_counts.json">guard_counts.json</a>.</p>
 
-<h2 id="cut">3. The cut on the bench</h2>
-<p>The firmware pulses a watchdog chip. If the pulse stops, the chip cuts the dose signal. The cut must come after the longest normal gap (40 ms) and before our limit (100 ms). Each dot is one forced stop.</p>
-<svg id="cutstrip" class="chart" role="img" aria-label="Cut times of 360 forced stops over three runs, all near 65.5 ms, inside the window from 40 to 100 ms"></svg>
-<p class="cap">Cut time of each forced stop, timed by the board: 19 Nov 2026 (n = 10, the log kept only the slowest, 65.68 ms), 24 Nov (n = 50) and 30 Nov (n = 300).</p>
+<h2 id="cut">3. The watchdog cut on the bench</h2>
+<p>The watchdog chip is a timer. The board's software sends it a short "still running" pulse every 20 ms. If the pulses stop, the chip cuts the dose signal. A latch (a one-bit memory chip) then holds the cut until a person re-arms the bench. This matters because frozen software could keep sending its last dose with nobody noticing.</p>
+<p>The cut has a timing window. It must wait longer than the longest normal gap between pulses (40 ms), or it would stop the drug for no reason. It must act within 100 ms, our design limit. To test this, we froze the software on purpose and the board timed each cut. Each dot below is one forced freeze.</p>
+<svg id="cutstrip" class="chart" role="img" aria-label="Cut times of 360 forced freezes over three runs, all near 65.5 ms, inside the safe window from 40 to 100 ms"></svg>
+<p class="cap">Time from each forced freeze to the cut, timed by the board's own clock. 19 Nov 2026: 10 freezes, but the log kept only the slowest (65.68 ms). 24 Nov: 50 freezes. 30 Nov: 300 freezes. The shaded band is the safe window from 40 to 100 ms.</p>
 <svg id="cutzoom" class="chart" role="img" aria-label="Close view: 24 Nov cuts at 65.1 to 65.2 ms, 30 Nov cuts at 65.5 to 65.7 ms"></svg>
-<p class="cap">Close view in 0.1 ms steps, the resolution of the log: 24 Nov (n = 50) and 30 Nov (n = 300).</p>
+<p class="cap">Close view in steps of 0.1 ms, the finest the log records: 24 Nov (50 freezes) and 30 Nov (300 freezes). The cut time barely changes from one freeze to the next.</p>
 <p id="cut-summary"></p>
-<p id="soak">On 24 Nov the circuit then ran 10 hours with the pulse running. Last line of the log:</p>
+<p id="soak">A false cut is a cut when nothing is wrong. It would stop the drug and let the patient's pressure fall. To look for false cuts we ran a soak test, a long run under normal conditions that brings out rare faults. On 24 Nov the circuit ran 10 hours with the software healthy and pulsing. A failure would show as the dose signal dropping to 0 % or a fault count above 0. Neither happened. Last line of the log:</p>
 <pre id="soak-line">loading</pre>
-<svg id="soakchart" class="chart" role="img" aria-label="Dose signal duty held at 50 % for all 600 one-minute readings of the 10 hour soak, with no cut"></svg>
-<p class="cap">Dose signal duty each minute of the 10 h soak, 24 to 25 Nov 2026, n = 600 readings. A false cut would drop it to 0 %.</p>
-<h3>Override switch S1</h3>
-<p>S1 lets a person hold the cut by hand. With the firmware frozen, the test re-armed the latch from firmware and checked whether the dose got through.</p>
+<svg id="soakchart" class="chart" role="img" aria-label="Dose signal held at 50 % on-time for all 600 one-minute readings of the 10 hour soak, with no cut"></svg>
+<p class="cap">The dose signal is a stream of on and off pulses. The share of time it is on (the duty) stands for the dose. Each point is one minute of the 10-hour soak, 24 to 25 Nov 2026, 600 readings in all. It held at 50 % throughout. A false cut would drop it to 0 %.</p>
+<h3>Manual override switch S1</h3>
+<p>S1 is a switch that lets a person cut the dose by hand, whatever the software does. This matters because the clinician must always be able to stop the drug. The test froze the software, sent the board's re-arm signal, and checked whether the dose got through. With S1 set to cut, the dose should stay cut.</p>
 <svg id="ovr" class="chart" role="img" aria-label="S1 open: dose passed in 3 of 3 trials. S1 set to cut: dose passed in 0 of 10 trials"></svg>
-<p class="cap">Override trials, 30 Nov 2026, n = 13. With S1 open the firmware re-arm let the dose through, a known gap the custom board is designed to close.</p>
-<p>Raw logs: <a href="data/cut10_2026-11-19.csv">cut10_2026-11-19.csv</a>, <a href="data/cut50_2026-11-24.log">cut50_2026-11-24.log</a>, <a href="data/cut300_2026-11-30.log">cut300_2026-11-30.log</a>, <a href="data/soak_2026-11-24.log">soak_2026-11-24.log</a>, <a href="data/override_2026-11-30.log">override_2026-11-30.log</a>.</p>
+<p class="cap">Override trials on 30 Nov 2026, 13 in all. With S1 set to cut, the dose stayed cut in 10 of 10 trials. With S1 left open, the board's re-arm signal let the dose through in 3 of 3. This is a known gap, and our custom board is designed to close it.</p>
+<p>Raw logs, the board's own text output saved unedited: <a href="data/cut10_2026-11-19.csv">cut10_2026-11-19.csv</a>, <a href="data/cut50_2026-11-24.log">cut50_2026-11-24.log</a>, <a href="data/cut300_2026-11-30.log">cut300_2026-11-30.log</a>, <a href="data/soak_2026-11-24.log">soak_2026-11-24.log</a>, <a href="data/override_2026-11-30.log">override_2026-11-30.log</a>. Next, a separate instrument times the formal test in Winter 2027.</p>
 
-<h2 id="ml">4. ML forecaster</h2>
-<p><span class="tag">Design study, not a test of record</span></p>
-<p>The forecaster warns when MAP (mean arterial pressure) will fall below 65 mmHg within 10 minutes. DI-03 asks for 80 % of drops warned 10 minutes ahead at no more than 1 false alert per hour. Aggregates only.</p>
+<h2 id="ml">4. Blood pressure forecaster</h2>
+<p><span class="tag">Design study: used to choose the design, not the formal test</span></p>
+<p>The forecaster is a computer model that tries to warn the clinician before blood pressure falls too low. An early warning matters because the drug takes minutes to act. Warned in time, the clinician can adjust the dose before the patient's pressure falls.</p>
+<p>We measure blood pressure as MAP (mean arterial pressure, the average pressure over one heartbeat) in mmHg (millimetres of mercury). A drop means MAP falling below 65 mmHg. Our target is design input DI-03, a requirement we set ourselves. It asks the forecaster to warn of 80 % of drops at least 10 minutes ahead. It may raise no more than 1 false alert per hour. A false alert is a warning with no drop after it. Too many would teach clinicians to ignore the warning. This page shows only summary numbers, never individual patient records.</p>
 
-<h3>Dry run on the simulated patient</h3>
-<p>450 simulated patient runs. Logistic regression warned 24 of 79 drops (30 %) 10 minutes ahead at 1.8 false alerts per hour. A plain MAP alarm warned 0 of 79. This checks the scoring code. <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/ml/forecaster_results_v2.json">forecaster_results_v2.json</a></p>
-<svg id="mldry" class="chart" role="img" aria-label="Dry run: logistic regression warned 24 of 79 drops, plain MAP alarm 0 of 79"></svg>
-<p class="cap">Drops warned 10 min ahead in the dry run, 14 Oct 2026, 150 test runs with n = 79 drops that could be warned.</p>
+<h3>Dry run on simulated patients</h3>
+<p>A dry run is a practice run on our own simulated patients. It checks that the scoring code counts warnings correctly before any real records are used. We made 450 simulated one-hour runs, trained on 300 and tested on the other 150. A logistic regression (a simple model that weighs recent readings and gives a probability) warned of 24 of 79 drops (30 %) 10 minutes ahead. It raised 1.8 false alerts per hour. A plain alarm, which sounds when pressure crosses a fixed line (here 67.75 mmHg), warned of 0 of 79 in time. The scoring worked, and even a simple forecast warned earlier than a plain alarm. Results: <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/ml/forecaster_results_v2.json">forecaster_results_v2.json</a></p>
+<svg id="mldry" class="chart" role="img" aria-label="Dry run: logistic regression warned 24 of 79 drops, plain alarm 0 of 79"></svg>
+<p class="cap">Drops warned 10 minutes ahead in the dry run, 14 Oct 2026. The 150 test runs held 79 drops that could have been warned in time.</p>
 
-<h3>ONNX conversion check</h3>
-<p>VitalDB open surgical records, 120 surgeries, 5,983 test windows. Each model gives the same predictions after conversion to ONNX, the file format the board can load. <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/ml/onnx_check.json">onnx_check.json</a></p>
+<h3>Same model on the laptop and the board (ONNX check)</h3>
+<p>ONNX (Open Neural Network Exchange) is a standard file format for trained models. One model saved as an ONNX file can run on the laptop and on the board. This matters because the model on the board must be the same one we tested. We checked this on VitalDB, a free public set of surgical patient records. The models used 120 surgeries and were tested on 5,983 windows (10-minute stretches of readings) they had never seen. Both models gave the same predictions after conversion, to within 0.0000003 in predicted risk. Results: <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/ml/onnx_check.json">onnx_check.json</a></p>
 <div class="tw"><table>
-  <tr><th>Model</th><th class="n">File</th><th class="n">Parameters</th><th class="n">Largest difference</th></tr>
-  <tr><td>Logistic regression</td><td class="n">625 bytes</td><td class="n">31</td><td class="n">9e-8</td></tr>
-  <tr><td>16-unit network</td><td class="n">2,102 bytes</td><td class="n">213</td><td class="n">3e-7</td></tr>
+  <tr><th>Model</th><th class="n">File size</th><th class="n">Numbers inside the model</th><th class="n">Largest change in predicted risk</th></tr>
+  <tr><td>Logistic regression</td><td class="n">625 bytes</td><td class="n">31</td><td class="n">0.00000009</td></tr>
+  <tr><td>Small neural network (16 units)</td><td class="n">2,102 bytes</td><td class="n">213</td><td class="n">0.0000003</td></tr>
 </table></div>
 
-<h3>Cluster study, 16 Nov 2026</h3>
-<p>Slurm batch jobs on the university's ARC computing cluster compared 59 candidate models over three rounds, using 0.62 GPU-hours. The final model averages a LightGBM model and a small transformer. It was scored once on a locked test of 669 operations with 945 blood pressure drops.</p>
+<h3>Larger study on a computing cluster, 16 Nov 2026</h3>
+<p>Next we asked whether a larger model could reach the target. We ran the study on ARC, the University of Calgary's shared computing cluster. Slurm, the cluster's job queue, ran 59 candidate models over three rounds. The study used 0.62 GPU-hours (hours on a graphics processor, the chip that trains models fast). The rules for choosing a model and for stopping were written down before the first run.</p>
+<p>The final model averages two models: LightGBM (many small decision trees) and a small transformer (a type of neural network). It was scored once on a locked test, a set of records kept aside and never used to choose the model. The locked test held 669 operations with 945 drops.</p>
 <div class="tw"><table>
   <tr><th>Method</th><th class="n">Drops warned 10 min ahead</th><th class="n">False alerts per hour</th></tr>
   <tr><td>Final model</td><td class="n">57 %</td><td class="n">0.95</td></tr>
-  <tr><td>Plain MAP alarm</td><td class="n">43 %</td><td class="n">0.77</td></tr>
+  <tr><td>Plain alarm</td><td class="n">43 %</td><td class="n">0.77</td></tr>
+  <tr><td>Target (DI-03)</td><td class="n">80 %</td><td class="n">1 or fewer</td></tr>
 </table></div>
-<svg id="mlscatter" class="chart" role="img" aria-label="Operating curves: the forecaster warns more drops than the plain alarm at every false alert rate, and reaches 80 % only at 2.0 false alerts per hour"></svg>
-<p class="cap">The forecaster beats the plain alarm at every false-alert rate but needs 2.0 per hour for 80 %. Locked test, 16 Nov 2026, n = 945 drops in 669 operations.</p>
-<svg id="mlroc" class="chart" role="img" aria-label="ROC curves: forecaster AUROC 0.841, plain alarm 0.763"></svg>
-<p class="cap">The forecaster ranks risk better than the alarm: AUROC 0.841 against 0.763. Locked test, 16 Nov 2026, n = 118,722 one-minute windows.</p>
-<svg id="mlcal" class="chart" role="img" aria-label="Calibration: predicted risk tracks the observed rate in all ten bins, slope 0.97, ECE 0.005"></svg>
-<p class="cap">A predicted risk matches the observed rate: slope 0.97, ECE 0.005. Locked test, 16 Nov 2026, ten bins of about 11,872 windows.</p>
-<svg id="mlsearch" class="chart" role="img" aria-label="Model search: 59 candidates over three rounds, the round 0 ensemble was kept"></svg>
-<p class="cap">No later candidate beat the round 0 ensemble, so the search stopped after round 2. ARC cluster, 16 Nov 2026, n = 59 candidates scored on the tune set.</p>
-<p class="note">Median warning lead time 14.1 min (alarm 11.3 min). The per-drop lead times need the drop onsets, which stay on the cluster with the patient data, so no lead-time histogram is shown. Data: <a href="data/ml_eval.json">ml_eval.json</a>.</p>
+<svg id="mlscatter" class="chart" role="img" aria-label="Trade-off curves: the forecaster warns of more drops than the plain alarm at every false alert rate, and reaches 80 % only at 2.0 false alerts per hour"></svg>
+<p class="cap">Each curve shows the trade-off: more warnings cost more false alerts. The forecaster warns of more drops than the plain alarm at every false-alert rate. It reaches the 80 % target only at 2.0 false alerts per hour, twice our limit of 1. Locked test, 16 Nov 2026, 945 drops in 669 operations.</p>
+<svg id="mlroc" class="chart" role="img" aria-label="Ranking curves: the forecaster scores 0.841 and the plain alarm 0.763, where 1 is perfect and 0.5 is chance"></svg>
+<p class="cap">This ROC curve (receiver operating characteristic) shows how well each method ranks risky minutes above safe ones, at every alarm setting. A risky minute is one with a drop in the next 10 minutes. The area under the curve (AUROC) is 1.0 for a perfect ranking and 0.5 for a coin toss. The forecaster scores 0.841 and the plain alarm 0.763. Locked test, 16 Nov 2026, 118,722 one-minute windows.</p>
+<svg id="mlcal" class="chart" role="img" aria-label="Calibration: predicted risk matches how often a drop followed in all ten groups, slope 0.97, average gap 0.005"></svg>
+<p class="cap">Calibration asks whether a predicted risk comes true as often as it says. If the forecaster says 20 %, a drop should follow about 20 % of the time. A clinician can only rely on a warning whose numbers mean what they say. The points sit close to the perfect line. The slope is 0.97, where 1 is perfect. ECE (expected calibration error, the average gap between predicted and actual risk) is 0.005, where 0 is perfect. The Brier score is the average squared gap, and lower is better. Locked test, 16 Nov 2026, ten groups of about 11,872 windows each.</p>
+<svg id="mlsearch" class="chart" role="img" aria-label="Model search: 59 candidates over three rounds, the first-round model was kept"></svg>
+<p class="cap">The search tried 59 candidate models over three rounds. Each was scored on the tune set, records used for choosing and kept apart from the locked test. A new candidate was kept only if it beat the best so far by a set margin. None beat the round 0 model, so the search stopped after round 2. ARC cluster, 16 Nov 2026.</p>
+<p class="note">When the forecaster did warn, the warning came a median of 14.1 minutes before the drop, against 11.3 minutes for the plain alarm. We cannot show a chart of each warning's lead time. That needs the exact start of each drop, which stays on the cluster with the patient records. Data: <a href="data/ml_eval.json">ml_eval.json</a>.</p>
 <ul>
-  <li>AUROC 0.841 (95 % CI 0.828 to 0.854).</li>
-  <li>The 80 % target needed 2.0 false alerts per hour, so DI-03 is not met.</li>
-  <li>Decision: the board runs a smaller logistic regression.</li>
+  <li>Ranking score (AUROC) 0.841. The 95 % confidence interval, the range the true value very likely lies in, is 0.828 to 0.854.</li>
+  <li>Reaching 80 % of drops needed 2.0 false alerts per hour, double our limit. So the target (DI-03) is not met.</li>
+  <li>Decision: the board runs a smaller model, a logistic regression.</li>
 </ul>
-<p>Code, Slurm scripts and aggregate results: <a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/arc">ml/arc/</a>. No patient rows are published.</p>
+<p>The code, the cluster job scripts and the summary results are in <a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/arc">ml/arc/</a>. No individual patient records are published.</p>
 
-<h2 id="twin">5. Simulated patient, VT-21</h2>
-<p>The simulated patient must compute its own equation. VT-21 gave it one dose step and compared its pressure with a hand calculation at five times. Pass mark: 0.05 mmHg or less.</p>
+<h2 id="twin">5. Simulated patient check, VT-21</h2>
+<p>The simulated patient is software that stands in for a real patient on our bench. Its blood pressure responds to each dose change after a delay, as a real patient's would. Every other bench test relies on it. If it computed the wrong pressure, a passing test would mean nothing. VT-21 changed the dose once and compared the simulated pressure with a hand calculation at five times. Pass mark: no difference larger than 0.05 mmHg.</p>
 <svg id="vt21" class="chart" role="img" aria-label="Simulated pressure follows the hand calculation, largest difference 0.014 mmHg against a 0.05 mmHg pass mark"></svg>
-<p class="cap">VT-21 on a desktop build, 26 Nov 2026, n = 5 check times. Largest difference 0.014 mmHg, pass. Data: <a href="data/vt21_step_2026-11-26.json">vt21_step_2026-11-26.json</a>.</p>
+<p class="cap">VT-21 on a laptop build, 26 Nov 2026, checked at 5 times after the dose step. The largest difference was 0.014 mmHg, under the 0.05 mmHg pass mark, so it passed. Data: <a href="data/vt21_step_2026-11-26.json">vt21_step_2026-11-26.json</a>.</p>
 
 <h2 id="code">6. All code</h2>
+<p>Every program behind this page is public. Each folder has its own README that explains it in plain words.</p>
 <div class="tw"><table>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/"><code>firmware/</code></a></td><td>Guard in C, simulated patient and their desktop checks</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board/"><code>firmware/board/</code></a></td><td>ESP32-S3 board firmware v2.1, built by CI</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05/"><code>tests/vt05/</code></a></td><td>VT-05 guard harness: old against fixed guard on 40,009 commands</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05b/"><code>tests/vt05b/</code></a></td><td>VT-05b: the guard on the board against the desktop build, runs 1 and 2</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tools/bench/"><code>tools/bench/</code></a></td><td>Serial scripts that wrote the cut and soak logs</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tools/"><code>tools/</code></a></td><td>CI steps and the check of this page's guard copy against the C</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/hardware/safety-circuit-sim/"><code>hardware/safety-circuit-sim/</code></a></td><td>Timing model of the watchdog cut circuit</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/hardware/pcb-v0/"><code>hardware/pcb-v0/</code></a></td><td>Custom board layout generator and its 15-point self-check</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/"><code>ml/</code></a></td><td>Forecaster dry run and ONNX conversion check</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/arc/"><code>ml/arc/</code></a></td><td>ARC cluster study: data prep, Slurm jobs, model search, locked test</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/studies/sweeps_2026-11-30/"><code>studies/sweeps_2026-11-30/</code></a></td><td>Dose step, delay and dosing rule sweeps on simulated patients</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/studies/twin_evidence_2026-11-26/"><code>studies/twin_evidence_2026-11-26/</code></a></td><td>Twin forecast checks on VitalDB and virtual patients</td></tr>
-  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/reference/"><code>reference/</code></a></td><td>Python reference model the patient code is checked against</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/"><code>firmware/</code></a></td><td>The dose guard and the simulated patient in C, the language the board runs, with their laptop tests</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board/"><code>firmware/board/</code></a></td><td>The full program for the ESP32-S3 board, version 2.1, rebuilt by CI after every change</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05/"><code>tests/vt05/</code></a></td><td>VT-05: feeds the old and the fixed guard the same 40,009 commands and counts the unsafe ones let through</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05b/"><code>tests/vt05b/</code></a></td><td>VT-05b: runs the guard on the board and on a laptop and checks that both give the same answers, runs 1 and 2</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tools/bench/"><code>tools/bench/</code></a></td><td>Scripts that ran the board over a USB cable and wrote the cut and soak logs</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tools/"><code>tools/</code></a></td><td>The CI steps, and the check that this page's guard copy matches the board's code</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/hardware/safety-circuit-sim/"><code>hardware/safety-circuit-sim/</code></a></td><td>A computer model of the watchdog cut timing at the fastest, typical and slowest part speeds</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/hardware/pcb-v0/"><code>hardware/pcb-v0/</code></a></td><td>A script that draws our custom circuit board and runs 15 design checks on it</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/"><code>ml/</code></a></td><td>The forecaster dry run, and the check that a trained model gives the same answers on the board (ONNX)</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/arc/"><code>ml/arc/</code></a></td><td>The cluster study: data preparation, job scripts, model search and the locked test</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/studies/sweeps_2026-11-30/"><code>studies/sweeps_2026-11-30/</code></a></td><td>Tests of dose step size, drug delay and dosing rules on many simulated patients</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/studies/twin_evidence_2026-11-26/"><code>studies/twin_evidence_2026-11-26/</code></a></td><td>Checks of the twin's 5-minute pressure forecast on surgical records and virtual patients</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/reference/"><code>reference/</code></a></td><td>The Python reference model that the patient code is checked against</td></tr>
 </table></div>
 
 <h2 id="photos">7. Photos</h2>
-<p>Select a photo to enlarge it.</p>
+<p>Photos of the bench as we built and tested it. Select a photo to enlarge it.</p>
 <div class="gallery" id="gallery"></div>
 
 <h2 id="limits">8. What these runs do not show</h2>
+<p>A result should be trusted only as far as it was tested. These are the limits of this record.</p>
 <ul>
   <li>The board timed its own cuts. A separate instrument times the formal test in Winter 2027.</li>
-  <li>The guard test ran on a laptop build. The board runs the fix after its next flash.</li>
-  <li>The guard here holds five of the twelve designed rules. The test of record covers all twelve in January 2027.</li>
-  <li>The forecaster results come from surgical records at one hospital, not intensive care patients.</li>
-  <li>None of this is a clinical result. The patient is software.</li>
+  <li>The guard test ran on a laptop build of the guard. The board runs the fix after its program is next reloaded.</li>
+  <li>The guard shown here has five of its twelve designed rules. The formal test covers all twelve in January 2027.</li>
+  <li>The forecaster was trained and tested on surgical records from one hospital, not on intensive care patients.</li>
+  <li>None of this is a clinical result. The patient is software, and no drug or pump was involved.</li>
 </ul>
 
-<footer>Photos taken at the bench. Logs are raw serial output, recorded over USB by a host script.</footer>
+<footer>Photos taken at the bench. The logs are the board's raw text output, recorded over a USB cable by a script on a laptop.</footer>
 </main>
 <dialog id="zoom"><img alt=""></dialog>
 <script src="guard.js"></script>
 <script>
 const PHOTOS = [
-  ["01_solder", "14 Nov. The watchdog chip soldered to its adapter board."],
-  ["02_standalone", "14 Nov. The watchdog chip tested on its own."],
-  ["03_standalone_scope", "14 Nov. Reset output with no pulse at the input."],
-  ["04_overview", "19 Nov. ESP32-S3 board and watchdog adapter on the breadboard."],
-  ["05_caps", "19 Nov. The timing capacitors that set the cut time."],
-  ["06_wdi50hz", "19 Nov. Firmware pulse to the watchdog: 50 Hz, one every 20 ms."],
-  ["07_dose1khz", "19 Nov. The dose signal: 1 kHz at 50 % duty."],
-  ["08_arm", "19 Nov. Arm pulse that resets the cut latch: 50.5 µs wide."],
-  ["09_cut", "19 Nov. A forced stop: the dose signal stops and stays low."],
-  ["10_amber", "19 Nov. Amber light on: dose path live."],
+  ["01_solder", "14 Nov. The watchdog chip soldered onto a small adapter board, so it fits the breadboard."],
+  ["02_standalone", "14 Nov. The watchdog chip tested on its own, before it joined the circuit."],
+  ["03_standalone_scope", "14 Nov. Oscilloscope view: with no pulse coming in, the watchdog fires its fault signal."],
+  ["04_overview", "19 Nov. The ESP32-S3 board and the watchdog adapter on the breadboard."],
+  ["05_caps", "19 Nov. The timing capacitors that set how long the watchdog waits before it cuts."],
+  ["06_wdi50hz", "19 Nov. The software's \"still running\" pulse to the watchdog: 50 a second, one every 20 ms."],
+  ["07_dose1khz", "19 Nov. The dose signal: 1,000 pulses a second (1 kHz), on half the time (50 % duty)."],
+  ["08_arm", "19 Nov. The arm pulse that resets the cut latch, 50.5 microseconds (µs) long."],
+  ["09_cut", "19 Nov. A forced freeze: the dose signal stops and stays off."],
+  ["10_amber", "19 Nov. Amber light on: a dose is getting through."],
   ["11_tripped", "25 Nov. Cut tripped: amber off, red on."],
-  ["12_wide", "19 Nov. The full circuit after transport, powered."],
-  ["13_cut_flash", "25 Nov. The red indicator flashing after a cut.", "gif"],
+  ["12_wide", "19 Nov. The full circuit powered up after being moved."],
+  ["13_cut_flash", "25 Nov. The red light flashing after a cut.", "gif"],
 ];
 const gal = document.getElementById("gallery"), zoom = document.getElementById("zoom");
 for (const [f, cap, ext] of PHOTOS) {
@@ -281,7 +299,7 @@ Promise.all([getText("data/cut10_2026-11-19.csv"), getText("data/cut50_2026-11-2
   chart("cutstrip", W => {
     const L = 64, R = 14, top = 30, rh = 46, base = top + rh * 3, H = base + 40, x = v => L + (W - L - R) * v / 110;
     let s = `<rect class="window" x="${x(40.4)}" y="${top - 8}" width="${x(100) - x(40.4)}" height="${rh * 3 + 8}"/>`;
-    s += ln(x(40.4), top - 8, x(40.4), base, "gap") + tx(x(40.4), top - 13, "normal gap 40 ms", "middle", "sm");
+    s += ln(x(40.4), top - 8, x(40.4), base, "gap") + tx(x(40.4), top - 13, "longest normal gap 40 ms", "middle", "sm");
     s += ln(x(100), top - 8, x(100), base, "limit") + tx(x(100), top - 13, "limit 100 ms", "end", "sm");
     runs.forEach(([d, n, ms, slowOnly], k) => {
       const cy = top + rh * k + rh / 2;
@@ -291,7 +309,7 @@ Promise.all([getText("data/cut10_2026-11-19.csv"), getText("data/cut50_2026-11-2
     });
     s += ln(L, base, W - R, base, "axis");
     for (let v = 0; v <= 100; v += 20) s += ln(x(v), base, x(v), base + 4, "axis") + tx(x(v), base + 17, v, "middle");
-    s += tx((L + W - R) / 2, H - 4, "cut time (ms)", "middle");
+    s += tx((L + W - R) / 2, H - 4, "time from freeze to cut (ms)", "middle");
     return { h: H, s };
   });
   const bins = [65.1, 65.2, 65.3, 65.4, 65.5, 65.6, 65.7], cnt = ms => bins.map(b => ms.filter(v => Math.abs(v - b) < 0.05).length);
@@ -310,11 +328,11 @@ Promise.all([getText("data/cut10_2026-11-19.csv"), getText("data/cut50_2026-11-2
       });
       s += tx(gx, base + 16, b.toFixed(1), "middle", "sm");
     });
-    s += tx((L + W - R) / 2, H - 4, "cut time (ms), share of each run's cuts", "middle");
+    s += tx((L + W - R) / 2, H - 4, "time to cut (ms), share of each run's freezes", "middle");
     return { h: H, s };
   });
   const all = [...m24, ...m30];
-  document.getElementById("cut-summary").textContent = `${fmt(n19 + all.length)} forced stops, all cut within 100 ms. The logs hold ${fmt(all.length)} individual times, from ${Math.min(...all)} to ${Math.max(...all)} ms. On 19 Nov only the slowest of 10, ${slow19} ms, was kept.`;
+  document.getElementById("cut-summary").textContent = `${fmt(n19 + all.length)} forced freezes, and every one was cut within our 100 ms limit. The logs record ${fmt(all.length)} individual times, from ${Math.min(...all)} to ${Math.max(...all)} ms. On 19 Nov the log kept only the slowest of 10 freezes, ${slow19} ms.`;
 });
 
 // Soak, one reading a minute
@@ -355,9 +373,9 @@ getText("data/override_2026-11-30.log").then(t => {
 // Guard: unsafe commands let through
 getJSON("data/guard_counts.json").then(g => {
   const r1 = g.board_run1, rows = [
-    ["Old guard, desktop", g.old_guard_desktop, ""],
-    ["Fixed guard, desktop", g.fixed_guard_desktop, ""],
-    ["Board run 1, 30 Nov: failed", r1, `Failed on ${r1.parsed_dose_mismatches_board_vs_desktop} doses sent as “-0.0” that the board and desktop parsed with a different sign. It also accepted ${r1.band_edge_accepted_against_rules_wording} commands at the MAP band edge that the rules list refuses.`],
+    ["Old guard, laptop", g.old_guard_desktop, ""],
+    ["Fixed guard, laptop", g.fixed_guard_desktop, ""],
+    ["Board run 1, 30 Nov: failed", r1, `Failed: for ${r1.parsed_dose_mismatches_board_vs_desktop} doses sent as “-0.0” (negative zero), the board and laptop read the sign differently. Every decision still matched. It also accepted ${r1.band_edge_accepted_against_rules_wording} dose changes with pressure exactly on the edge of the target range, which the written rules refuse.`],
     ["Board run 2, 30 Nov: passed", g.board_run2, ""]];
   chart("guardbars", W => {
     const L = 2, R = 12, max = 1200, x = v => L + (W - L - R) * 0.62 * v / max;
@@ -376,12 +394,12 @@ getJSON("data/guard_counts.json").then(g => {
 
 // ML: locked test and dry run
 getJSON("data/ml_points.json").then(m => {
-  const d = m.dry_run, rows = [["Logistic regression", d.logistic_regression], ["Plain MAP alarm", d.plain_map_alarm]];
+  const d = m.dry_run, rows = [["Logistic regression", d.logistic_regression], ["Plain alarm", d.plain_map_alarm]];
   chart("mldry", W => {
     const R = 12, x = v => (W - R) * v / d.warnable_drops;
     let s = "", yy = 14;
     rows.forEach(([lab, r]) => {
-      s += tx(0, yy, `${lab}: ${r.warned} of ${d.warnable_drops} (${Math.round(100 * r.warned / d.warnable_drops)} %), ${r.false_alerts_per_h.toFixed(1)} false alerts per h`, "start", "ink");
+      s += tx(0, yy, `${lab}: ${r.warned} of ${d.warnable_drops} (${Math.round(100 * r.warned / d.warnable_drops)} %), ${r.false_alerts_per_h.toFixed(1)} false alerts per hour`, "start", "ink");
       yy += 8; s += `<rect class="track" x="0" y="${yy}" width="${x(d.warnable_drops)}" height="16"/>`;
       if (r.warned) s += `<rect class="dot" x="0" y="${yy}" width="${x(r.warned)}" height="16"/>`; else s += `<rect class="d2" x="0" y="${yy}" width="2" height="16"/>`;
       yy += 40;
@@ -398,10 +416,10 @@ getJSON("data/ml_eval.json").then(e => {
   const oc = e.operating_curve;
   chart("mlscatter", W => {
     const L = 48, R = 14, top = 26, ph = 210, base = top + ph, H = base + 40, x = v => L + (W - L - R) * v / 3, y = p => base - ph * p;
-    let s = legend(L, [["dot", "forecaster"], ["d2", "plain MAP alarm"]]);
-    s += `<rect class="target" x="${x(0)}" y="${y(1)}" width="${x(1) - x(0)}" height="${y(0.8) - y(1)}"/>` + tx(x(0) + 6, y(1) + 15, "DI-03 target", "start", "sm");
+    let s = legend(L, [["dot", "forecaster"], ["d2", "plain alarm"]]);
+    s += `<rect class="target" x="${x(0)}" y="${y(1)}" width="${x(1) - x(0)}" height="${y(0.8) - y(1)}"/>` + tx(x(0) + 6, y(1) + 15, "target (DI-03)", "start", "sm");
     for (let p = 0; p <= 1.001; p += 0.2) s += ln(L, y(p), W - R, y(p), "axis") + tx(L - 6, y(p) + 4, Math.round(p * 100), "end", "sm");
-    s += ln(x(1), top, x(1), base, "limit") + tx(x(1) + 4, base - 6, "1 per h cap", "start", "sm") + ln(L, y(0.8), W - R, y(0.8), "gap");
+    s += ln(x(1), top, x(1), base, "limit") + tx(x(1) + 4, base - 6, "limit 1 per hour", "start", "sm") + ln(L, y(0.8), W - R, y(0.8), "gap");
     for (let v = 0; v <= 3; v += 0.5) s += tx(x(v), base + 16, v, "middle", "sm");
     s += poly(oc.plain_map_alarm.fa_per_h, oc.plain_map_alarm.warned, x, y, "curve2") + poly(oc.final_model.fa_per_h, oc.final_model.warned, x, y, "curve");
     const [fx, fy] = oc.final_at_tune, [ax, ay] = oc.alarm_at_tune, ex = oc.final_fa_for_80pct;
@@ -416,7 +434,7 @@ getJSON("data/ml_eval.json").then(e => {
     let s = legend(L, [["dot", `forecaster ${rc.final_model.auroc.toFixed(3)}`], ["d2", `plain alarm ${rc.plain_map_alarm.auroc.toFixed(3)}`]]);
     for (let p = 0; p <= 1.001; p += 0.25) s += ln(L, y(p), L + side, y(p), "axis") + tx(L - 6, y(p) + 4, p, "end", "sm") + tx(x(p), base + 16, p, "middle", "sm");
     s += ln(x(0), y(0), x(1), y(1), "gap") + poly(rc.plain_map_alarm.fpr, rc.plain_map_alarm.tpr, x, y, "curve2") + poly(rc.final_model.fpr, rc.final_model.tpr, x, y, "curve");
-    s += tx(L + side / 2, H - 4, "false positive rate", "middle") + yl(12, (top + base) / 2, "true positive rate");
+    s += tx(L + side / 2, H - 4, "share of safe minutes flagged", "middle") + yl(12, (top + base) / 2, "share of risky minutes flagged");
     return { h: H, s };
   });
   chart("mlcal", W => {
@@ -426,13 +444,13 @@ getJSON("data/ml_eval.json").then(e => {
     s += ln(x(0), y(0), x(mx), y(mx), "gap") + tx(x(mx) - 4, y(mx) + 14, "perfect", "end", "sm");
     s += poly(c.bins.map(b => b.mean_predicted), c.bins.map(b => b.observed), x, y, "curve");
     c.bins.forEach(b => s += `<circle class="dot" cx="${x(b.mean_predicted)}" cy="${y(b.observed)}" r="4"><title>predicted ${b.mean_predicted.toFixed(3)}, observed ${b.observed.toFixed(3)}, ${fmt(b.windows)} windows</title></circle>`);
-    s += tx(L + side / 2, H - 4, "predicted risk", "middle") + yl(12, (top + base) / 2, "observed rate");
+    s += tx(L + side / 2, H - 4, "predicted risk", "middle") + yl(12, (top + base) / 2, "how often a drop followed");
     return { h: H, s };
   });
   const ms = e.model_search, cs = ms.candidates;
   chart("mlsearch", W => {
     const L = 48, R = 14, top = 26, ph = 170, base = top + ph, H = base + 40, lo = 0.47, hi = 0.58, gw = (W - L - R) / 3, y = v => base - ph * (v - lo) / (hi - lo);
-    let s = `<circle class="ring" cx="${L + 6}" cy="8" r="5"/>` + tx(L + 16, 12, "chosen ensemble", "start", "sm") + ln(L + 140, 8, L + 158, 8, "gap") + tx(L + 164, 12, "start model", "start", "sm");
+    let s = `<circle class="ring" cx="${L + 6}" cy="8" r="5"/>` + tx(L + 16, 12, "chosen model", "start", "sm") + ln(L + 140, 8, L + 158, 8, "gap") + tx(L + 164, 12, "starting model", "start", "sm");
     for (let v = 0.48; v <= hi + 1e-9; v += 0.02) s += ln(L, y(v), W - R, y(v), "axis") + tx(L - 6, y(v) + 4, Math.round(v * 100), "end", "sm");
     s += ln(L, y(ms.start_model_warned_tune), W - R, y(ms.start_model_warned_tune), "gap");
     [0, 1, 2].forEach(r => {
@@ -440,7 +458,7 @@ getJSON("data/ml_eval.json").then(e => {
       s += tx(cx, base + 16, `round ${r}, n = ${rs.length}`, "middle", "sm");
       rs.forEach((c, i) => s += `<circle class="${c.chosen ? "ring" : "dot"}" opacity="${c.chosen ? 1 : .55}" cx="${cx + jit(i + r * 7) * gw * 0.6}" cy="${y(c.warned_tune)}" r="${c.chosen ? 6 : 4}"><title>round ${r}, ${c.family}: ${(c.warned_tune * 100).toFixed(1)} %</title></circle>`);
     });
-    s += tx((L + W - R) / 2, H - 4, "search round", "middle") + yl(12, (top + base) / 2, "warned at 1 per h, tune (%)");
+    s += tx((L + W - R) / 2, H - 4, "search round", "middle") + yl(12, (top + base) / 2, "drops warned at 1 false alert/h (%)");
     return { h: H, s };
   });
 });
