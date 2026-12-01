@@ -1,0 +1,33 @@
+{
+ "final": "ens-cfa4349f",
+ "desc": "ensemble(lgb-cb131f62, tf-8e75187b)",
+ "members": {
+  "lgb-cb131f62": {
+   "desc": "lgb feats=base+hist30+hist60 ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+   "n_features": 53,
+   "trees": 103,
+   "split_nodes": 3090,
+   "leaf_nodes": 3193,
+   "bytes_per_seed": 43672,
+   "worst_case_comparisons": 1051,
+   "arc_sec_per_pred_per_seed": 5.063071032054722e-05,
+   "note": "bytes: 10 B per split (feature id 2, threshold 4, child offsets 4), 4 B per leaf value; a seed ensemble stores 3 copies"
+  },
+  "tf-8e75187b": {
+   "desc": "tf res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+   "params_per_seed": 79873,
+   "bytes_per_seed_float32": 319492,
+   "bytes_per_seed_int8": 79873,
+   "macs_per_pred": 2016576,
+   "arc_sec_per_pred_per_seed": 0.0010162365576252342,
+   "esp32_est_ms_per_seed": 33.6096,
+   "note": "ESP32-S3 estimate: 4 cycles per float multiply-add at 240 MHz (no SIMD); measure on the board before relying on it"
+  }
+ },
+ "esp32": {
+  "board": "ESP32-S3-WROOM-1 N8R8",
+  "sram_kb": 512,
+  "flash_mb": 8,
+  "mhz": 240
+ }
+}

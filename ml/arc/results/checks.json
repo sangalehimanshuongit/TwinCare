@@ -1,0 +1,15 @@
+{
+ "disjoint_persons": true,
+ "windows_respect_split": true,
+ "tab_future_invariant": {
+  "windows_tested": 300,
+  "failures": [],
+  "n_fail": 0
+ },
+ "seq_future_invariant": {
+  "windows_tested": 100,
+  "n_fail": 0
+ },
+ "no_locked_predictions": true,
+ "pass": true
+}

@@ -1,0 +1,54 @@
+{
+ "raw_cases_with_map": 3724,
+ "kept": 3507,
+ "people": 3375,
+ "excluded": {
+  "< 30 valid MAP minutes": 217
+ },
+ "valid_map_hours": 12509.95,
+ "episodes": 7849,
+ "cases_with_infusion": 219,
+ "departments": {
+  "General surgery": 2161,
+  "Gynecology": 185,
+  "Thoracic surgery": 1079,
+  "Urology": 82
+ },
+ "windows": {
+  "train": 301317,
+  "tune": 163276,
+  "locked_test": 118722,
+  "a6_test": 27687,
+  "a6_other_unused": 1017,
+  "other": 0
+ },
+ "positives": {
+  "train": 25794,
+  "tune": 14000,
+  "locked_test": 9375,
+  "a6_test": 4069,
+  "a6_other_unused": 132,
+  "other": 0
+ },
+ "cases_by_set": {
+  "train": 1749,
+  "tune": 944,
+  "locked_test": 669,
+  "a6_test": 136,
+  "a6_other_unused": 9,
+  "other": 0
+ },
+ "people_by_set": {
+  "train": 1685,
+  "tune": 908,
+  "locked_test": 648,
+  "a6": 135
+ },
+ "mac_kept_cases_found": 3507,
+ "depts": [
+  "General surgery",
+  "Gynecology",
+  "Thoracic surgery",
+  "Urology"
+ ]
+}

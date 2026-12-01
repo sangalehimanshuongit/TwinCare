@@ -8,6 +8,8 @@ The forecaster warns before blood pressure falls too low. DI-03 asks for a warni
 | [ONNX check](#onnx-conversion-check): logistic regression | 30 Oct 2026 | VitalDB, 120 surgeries | Same predictions after conversion to ONNX | 31 numbers, 625 bytes, largest difference 0.00000009 |
 | [ONNX check](#onnx-conversion-check): small neural network | 30 Oct 2026 | VitalDB, 120 surgeries | Same predictions after conversion to ONNX | 213 numbers, 2.1 KB, largest difference 0.0000003 |
 
+The larger cluster study (59 models on 3,507 VitalDB operations, a design study) is in [arc/](arc/README.md).
+
 A logistic regression is a weighted sum of recent readings, turned into a probability. A neural network stacks several weighted sums with simple bends between them, so it can learn curved patterns.
 
 ## Forecaster dry run

@@ -1,0 +1,3218 @@
+[
+ {
+  "round": 0,
+  "cid": "lgb-185c6299",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "",
+  "size_bytes": 204228,
+  "seed_auc": [
+   0.8263826040833279,
+   0.8261238800706648,
+   0.8261763743956545
+  ],
+  "train_sec": 10.9,
+  "job": "51372487",
+  "sens": 0.49029,
+  "sens_ci": [
+   0.4570532587891831,
+   0.5257097546401507
+  ],
+  "fa": 0.99329,
+  "sens_any": 0.8972,
+  "sens_hi": 0.28743,
+  "auroc": 0.8266,
+  "auroc_ci": [
+   0.8161510631819249,
+   0.8376661401881127
+  ],
+  "auroc75": 0.79382,
+  "d_auroc75_alarm": 0.17562,
+  "d_auroc75_alarm_ci": [
+   0.15511066357852712,
+   0.19702063567657432
+  ],
+  "d_sens": 0.00144,
+  "d_sens_lb1": -0.01428,
+  "d_sens_ci": [
+   -0.01724231027035082,
+   0.01791251784356504
+  ],
+  "d_auroc": 0.00294,
+  "d_auroc_ci": [
+   0.0019528876507727722,
+   0.0038883615611200652
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-cb131f62",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 271572,
+  "seed_auc": [
+   0.8379809178970498,
+   0.8384376662787626,
+   0.8385547858616638
+  ],
+  "train_sec": 19.5,
+  "job": "51372487",
+  "sens": 0.54925,
+  "sens_ci": [
+   0.514124305217535,
+   0.581735393291463
+  ],
+  "fa": 0.99512,
+  "sens_any": 0.84615,
+  "sens_hi": 0.33383,
+  "auroc": 0.83915,
+  "auroc_ci": [
+   0.8280464695170547,
+   0.8507555039665669
+  ],
+  "auroc75": 0.81167,
+  "d_auroc75_alarm": 0.19347,
+  "d_auroc75_alarm_ci": [
+   0.17164875659263198,
+   0.21560543443737737
+  ],
+  "d_sens": 0.06039,
+  "d_sens_lb1": 0.03902,
+  "d_sens_ci": [
+   0.03591941778819349,
+   0.0818580419338806
+  ],
+  "d_auroc": 0.01549,
+  "d_auroc_ci": [
+   0.011699357349982842,
+   0.01924860982393429
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-038ed355",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "b",
+  "size_bytes": 233508,
+  "seed_auc": [
+   0.8317701137490287,
+   0.8310077543323393,
+   0.8315163173297401
+  ],
+  "train_sec": 7.4,
+  "job": "51372487",
+  "sens": 0.49964,
+  "sens_ci": [
+   0.4668123209276342,
+   0.5398634023864244
+  ],
+  "fa": 0.98961,
+  "sens_any": 0.88569,
+  "sens_hi": 0.29491,
+  "auroc": 0.83185,
+  "auroc_ci": [
+   0.8216946896896457,
+   0.8431412845562937
+  ],
+  "auroc75": 0.80187,
+  "d_auroc75_alarm": 0.18367,
+  "d_auroc75_alarm_ci": [
+   0.1635199452572716,
+   0.2051992570071124
+  ],
+  "d_sens": 0.01078,
+  "d_sens_lb1": -0.00375,
+  "d_sens_ci": [
+   -0.006895045618273228,
+   0.032323034922214174
+  ],
+  "d_auroc": 0.00819,
+  "d_auroc_ci": [
+   0.0057950657152148035,
+   0.01059143437272213
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-9946c03d",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+s2 ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "b",
+  "size_bytes": 446520,
+  "seed_auc": [
+   0.8394186822683198,
+   0.8392150766748459,
+   0.8388890478040676
+  ],
+  "train_sec": 21.6,
+  "job": "51372487",
+  "sens": 0.49605,
+  "sens_ci": [
+   0.46482972561356206,
+   0.5286617187774152
+  ],
+  "fa": 0.99917,
+  "sens_any": 0.91301,
+  "sens_hi": 0.26796,
+  "auroc": 0.83974,
+  "auroc_ci": [
+   0.8300211126785554,
+   0.8499659990318802
+  ],
+  "auroc75": 0.8113,
+  "d_auroc75_alarm": 0.1931,
+  "d_auroc75_alarm_ci": [
+   0.17285184362260586,
+   0.21372406085938436
+  ],
+  "d_sens": 0.00719,
+  "d_sens_lb1": -0.01189,
+  "d_sens_ci": [
+   -0.014944565671875841,
+   0.026318911685994616
+  ],
+  "d_auroc": 0.01608,
+  "d_auroc_ci": [
+   0.013984383724979538,
+   0.018276852117563903
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-bb4b7caa",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+vp ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "",
+  "size_bytes": 229848,
+  "seed_auc": [
+   0.8266139385146594,
+   0.8273976978884751,
+   0.8271502403984182
+  ],
+  "train_sec": 6.8,
+  "job": "51372487",
+  "sens": 0.49101,
+  "sens_ci": [
+   0.45474128235536476,
+   0.5275019422725341
+  ],
+  "fa": 0.99806,
+  "sens_any": 0.89216,
+  "sens_hi": 0.29042,
+  "auroc": 0.82745,
+  "auroc_ci": [
+   0.8170868546064561,
+   0.8382371624763393
+  ],
+  "auroc75": 0.79447,
+  "d_auroc75_alarm": 0.17627,
+  "d_auroc75_alarm_ci": [
+   0.15580447290571134,
+   0.1975449508490566
+  ],
+  "d_sens": 0.00216,
+  "d_sens_lb1": -0.01418,
+  "d_sens_ci": [
+   -0.018082829668287285,
+   0.019468902086069557
+  ],
+  "d_auroc": 0.00378,
+  "d_auroc_ci": [
+   0.002555523613459712,
+   0.005010149594360585
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-9d8b0cd2",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hx ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 297192,
+  "seed_auc": [
+   0.8358270016613522,
+   0.8353293625805316,
+   0.8350909063939089
+  ],
+  "train_sec": 6.7,
+  "job": "51372487",
+  "sens": 0.51833,
+  "sens_ci": [
+   0.4793643667534805,
+   0.5526369460992441
+  ],
+  "fa": 0.99733,
+  "sens_any": 0.86053,
+  "sens_hi": 0.31138,
+  "auroc": 0.83596,
+  "auroc_ci": [
+   0.8245578974194283,
+   0.847951876563315
+  ],
+  "auroc75": 0.80665,
+  "d_auroc75_alarm": 0.18845,
+  "d_auroc75_alarm_ci": [
+   0.16550598515776443,
+   0.21036789323970273
+  ],
+  "d_sens": 0.02948,
+  "d_sens_lb1": 0.00806,
+  "d_sens_ci": [
+   0.004807117224880367,
+   0.047904613605769475
+  ],
+  "d_auroc": 0.0123,
+  "d_auroc_ci": [
+   0.00885597724982932,
+   0.015607698941760902
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-393bede7",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+time ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "b",
+  "size_bytes": 191784,
+  "seed_auc": [
+   0.8291154235395222,
+   0.8290498539617889,
+   0.8289747782630832
+  ],
+  "train_sec": 5.5,
+  "job": "51372487",
+  "sens": 0.50683,
+  "sens_ci": [
+   0.4700853280141844,
+   0.5415966835970687
+  ],
+  "fa": 0.99586,
+  "sens_any": 0.88569,
+  "sens_hi": 0.30838,
+  "auroc": 0.82944,
+  "auroc_ci": [
+   0.8188280838479962,
+   0.8404468241596972
+  ],
+  "auroc75": 0.79823,
+  "d_auroc75_alarm": 0.18003,
+  "d_auroc75_alarm_ci": [
+   0.15989930465034827,
+   0.20129689124320663
+  ],
+  "d_sens": 0.01797,
+  "d_sens_lb1": -0.00146,
+  "d_sens_ci": [
+   -0.004447339496480784,
+   0.03445958791796381
+  ],
+  "d_auroc": 0.00578,
+  "d_auroc_ci": [
+   0.004151027555555092,
+   0.007614846046030774
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-9243483a",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+vp ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 263520,
+  "seed_auc": [
+   0.8534667839629756,
+   0.8528395560668063,
+   0.8532317189061106
+  ],
+  "train_sec": 32.7,
+  "job": "51372487",
+  "sens": 0.54206,
+  "sens_ci": [
+   0.5112808103631215,
+   0.5780783759665368
+  ],
+  "fa": 0.99108,
+  "sens_any": 0.87132,
+  "sens_hi": 0.31138,
+  "auroc": 0.85388,
+  "auroc_ci": [
+   0.8433850052600221,
+   0.8646323393667804
+  ],
+  "auroc75": 0.82959,
+  "d_auroc75_alarm": 0.21139,
+  "d_auroc75_alarm_ci": [
+   0.1904014532936249,
+   0.23248799748538204
+  ],
+  "d_sens": 0.0532,
+  "d_sens_lb1": 0.03319,
+  "d_sens_ci": [
+   0.029227791519670338,
+   0.07709931149522864
+  ],
+  "d_auroc": 0.03022,
+  "d_auroc_ci": [
+   0.02616469395963416,
+   0.03424320016886221
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-7acbe3af",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+time+vp ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 250344,
+  "seed_auc": [
+   0.8532185486711097,
+   0.8531903841589692,
+   0.8531110847404424
+  ],
+  "train_sec": 32.8,
+  "job": "51372487",
+  "sens": 0.53774,
+  "sens_ci": [
+   0.5054871577159838,
+   0.5721922582924698
+  ],
+  "fa": 0.99255,
+  "sens_any": 0.86988,
+  "sens_hi": 0.30539,
+  "auroc": 0.85392,
+  "auroc_ci": [
+   0.8433971162420073,
+   0.8643540099809395
+  ],
+  "auroc75": 0.83015,
+  "d_auroc75_alarm": 0.21194,
+  "d_auroc75_alarm_ci": [
+   0.19070198740649053,
+   0.2326188526949866
+  ],
+  "d_sens": 0.04889,
+  "d_sens_lb1": 0.02876,
+  "d_sens_ci": [
+   0.02594420591389068,
+   0.07410302835078283
+  ],
+  "d_auroc": 0.03026,
+  "d_auroc_ci": [
+   0.026233380453439155,
+   0.034213134143264226
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "gru-cc277ff2",
+  "family": "gru",
+  "kind": "candidate",
+  "desc": "gru res=1m L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 527628,
+  "seed_auc": [
+   0.8416521682750648,
+   0.8389534979309659,
+   0.8386638439152021
+  ],
+  "train_sec": 30.7,
+  "job": "51372895",
+  "sens": 0.51618,
+  "sens_ci": [
+   0.4825367810270236,
+   0.5505896912338527
+  ],
+  "fa": 0.99806,
+  "sens_any": 0.83178,
+  "sens_hi": 0.32036,
+  "auroc": 0.84116,
+  "auroc_ci": [
+   0.8300526876005554,
+   0.8525239478032903
+  ],
+  "auroc75": 0.81728,
+  "d_auroc75_alarm": 0.19908,
+  "d_auroc75_alarm_ci": [
+   0.1772815037668885,
+   0.22078546952788872
+  ],
+  "d_sens": 0.02732,
+  "d_sens_lb1": 0.00531,
+  "d_sens_ci": [
+   0.0015056071977732734,
+   0.05021068528699931
+  ],
+  "d_auroc": 0.0175,
+  "d_auroc_ci": [
+   0.013179064173353397,
+   0.02185212073935302
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "tcn-4459a679",
+  "family": "tcn",
+  "kind": "candidate",
+  "desc": "tcn res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 817932,
+  "seed_auc": [
+   0.8379844750663201,
+   0.8411624842573489,
+   0.8423196502260434
+  ],
+  "train_sec": 29.4,
+  "job": "51372895",
+  "sens": 0.53199,
+  "sens_ci": [
+   0.49627712884831426,
+   0.56492928178379
+  ],
+  "fa": 0.99843,
+  "sens_any": 0.8138,
+  "sens_hi": 0.33383,
+  "auroc": 0.84297,
+  "auroc_ci": [
+   0.8316272613008429,
+   0.8541576407202944
+  ],
+  "auroc75": 0.82343,
+  "d_auroc75_alarm": 0.20523,
+  "d_auroc75_alarm_ci": [
+   0.18386000429101462,
+   0.2271000724167677
+  ],
+  "d_sens": 0.04313,
+  "d_sens_lb1": 0.01905,
+  "d_sens_ci": [
+   0.015608178195119313,
+   0.0669613042183237
+  ],
+  "d_auroc": 0.01931,
+  "d_auroc_ci": [
+   0.014884814621917769,
+   0.023836021346513196
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "tf-8e75187b",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 958476,
+  "seed_auc": [
+   0.8352032275784453,
+   0.8359286245420755,
+   0.8331759289121206
+  ],
+  "train_sec": 36.5,
+  "job": "51372895",
+  "sens": 0.54206,
+  "sens_ci": [
+   0.5070733822409443,
+   0.5744137751876358
+  ],
+  "fa": 0.99623,
+  "sens_any": 0.80661,
+  "sens_hi": 0.35928,
+  "auroc": 0.83967,
+  "auroc_ci": [
+   0.8287528167147811,
+   0.8506694230461568
+  ],
+  "auroc75": 0.81617,
+  "d_auroc75_alarm": 0.19797,
+  "d_auroc75_alarm_ci": [
+   0.17670166809768661,
+   0.21990609688761453
+  ],
+  "d_sens": 0.0532,
+  "d_sens_lb1": 0.02805,
+  "d_sens_ci": [
+   0.024709274480013345,
+   0.08014166776026894
+  ],
+  "d_auroc": 0.01601,
+  "d_auroc_ci": [
+   0.010812649135456626,
+   0.020925806148658996
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "gru-a00b380b",
+  "family": "gru",
+  "kind": "candidate",
+  "desc": "gru res=2s L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "",
+  "size_bytes": 511500,
+  "seed_auc": [
+   0.827826066433031,
+   0.8287297788277131,
+   0.8217760174824773
+  ],
+  "train_sec": 70.3,
+  "job": "51372895",
+  "sens": 0.48814,
+  "sens_ci": [
+   0.4507193255761939,
+   0.5231625344268378
+  ],
+  "fa": 0.99953,
+  "sens_any": 0.90439,
+  "sens_hi": 0.2515,
+  "auroc": 0.83226,
+  "auroc_ci": [
+   0.8218850273986724,
+   0.8433473380309846
+  ],
+  "auroc75": 0.7977,
+  "d_auroc75_alarm": 0.17949,
+  "d_auroc75_alarm_ci": [
+   0.15930606166774283,
+   0.19938864750945845
+  ],
+  "d_sens": -0.00072,
+  "d_sens_lb1": -0.02397,
+  "d_sens_ci": [
+   -0.028404700184947215,
+   0.017807874393240282
+  ],
+  "d_auroc": 0.00859,
+  "d_auroc_ci": [
+   0.006020950037247052,
+   0.01106622455749108
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "tcn-c032656a",
+  "family": "tcn",
+  "kind": "candidate",
+  "desc": "tcn res=2s L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "b",
+  "size_bytes": 1246476,
+  "seed_auc": [
+   0.8379121758640754,
+   0.8381169164596356,
+   0.8377973667185998
+  ],
+  "train_sec": 286.2,
+  "job": "51372895",
+  "sens": 0.4982,
+  "sens_ci": [
+   0.45795863541371035,
+   0.530202208429847
+  ],
+  "fa": 0.9988,
+  "sens_any": 0.9087,
+  "sens_hi": 0.27695,
+  "auroc": 0.83873,
+  "auroc_ci": [
+   0.8287128111912587,
+   0.849277554501573
+  ],
+  "auroc75": 0.80873,
+  "d_auroc75_alarm": 0.19053,
+  "d_auroc75_alarm_ci": [
+   0.17016828003781687,
+   0.21182358156134207
+  ],
+  "d_sens": 0.00935,
+  "d_sens_lb1": -0.01517,
+  "d_sens_ci": [
+   -0.01845444628446756,
+   0.025849395462039692
+  ],
+  "d_auroc": 0.01506,
+  "d_auroc_ci": [
+   0.012484926722166381,
+   0.01778488627217357
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "tf-c0a92911",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=2s L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "b",
+  "size_bytes": 957708,
+  "seed_auc": [
+   0.8349907726052987,
+   0.8362187448561246,
+   0.8376609590384829
+  ],
+  "train_sec": 42.1,
+  "job": "51372895",
+  "sens": 0.5018,
+  "sens_ci": [
+   0.4674801361510335,
+   0.536865706958674
+  ],
+  "fa": 0.99659,
+  "sens_any": 0.91157,
+  "sens_hi": 0.27695,
+  "auroc": 0.83906,
+  "auroc_ci": [
+   0.8291643285446381,
+   0.8491560977121668
+  ],
+  "auroc75": 0.81059,
+  "d_auroc75_alarm": 0.19239,
+  "d_auroc75_alarm_ci": [
+   0.1719740790149883,
+   0.2129883434096564
+  ],
+  "d_sens": 0.01294,
+  "d_sens_lb1": -0.00734,
+  "d_sens_ci": [
+   -0.011062355394047152,
+   0.03296841349605168
+  ],
+  "d_auroc": 0.0154,
+  "d_auroc_ci": [
+   0.013147792293517136,
+   0.017756523148544753
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "tcn-70b3243b",
+  "family": "tcn",
+  "kind": "candidate",
+  "desc": "tcn res=both L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 2062860,
+  "seed_auc": [
+   0.8470853498122366,
+   0.8478170802023481,
+   0.8480171822185558
+  ],
+  "train_sec": 255.4,
+  "job": "51372895",
+  "sens": 0.53774,
+  "sens_ci": [
+   0.5038372455837173,
+   0.5717323852903271
+  ],
+  "fa": 0.99182,
+  "sens_any": 0.86053,
+  "sens_hi": 0.31886,
+  "auroc": 0.84987,
+  "auroc_ci": [
+   0.8395279598724025,
+   0.8601705845832378
+  ],
+  "auroc75": 0.83053,
+  "d_auroc75_alarm": 0.21233,
+  "d_auroc75_alarm_ci": [
+   0.1921155372062021,
+   0.2332520359649192
+  ],
+  "d_sens": 0.04889,
+  "d_sens_lb1": 0.02698,
+  "d_sens_ci": [
+   0.020846219489163664,
+   0.07322045181024979
+  ],
+  "d_auroc": 0.02621,
+  "d_auroc_ci": [
+   0.021633986398947695,
+   0.030686391873928506
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "gru-f5a9b925",
+  "family": "gru",
+  "kind": "candidate",
+  "desc": "gru res=both L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 1037580,
+  "seed_auc": [
+   0.842592736178048,
+   0.8422688368716816,
+   0.8319926162659388
+  ],
+  "train_sec": 110.1,
+  "job": "51372895",
+  "sens": 0.53774,
+  "sens_ci": [
+   0.5010262540143212,
+   0.5738361598081423
+  ],
+  "fa": 0.99953,
+  "sens_any": 0.84975,
+  "sens_hi": 0.33234,
+  "auroc": 0.84343,
+  "auroc_ci": [
+   0.8318833551160673,
+   0.8547654716671568
+  ],
+  "auroc75": 0.81975,
+  "d_auroc75_alarm": 0.20155,
+  "d_auroc75_alarm_ci": [
+   0.180933777776852,
+   0.22235959455548887
+  ],
+  "d_sens": 0.04889,
+  "d_sens_lb1": 0.0262,
+  "d_sens_ci": [
+   0.02295280982872467,
+   0.07127973965653003
+  ],
+  "d_auroc": 0.01976,
+  "d_auroc_ci": [
+   0.015524775875367006,
+   0.024024843159349888
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "ens-cfa4349f",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-cb131f62, tf-8e75187b)",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 1230048,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.56434,
+  "sens_ci": [
+   0.5243008071888329,
+   0.5992888979142648
+  ],
+  "fa": 0.99292,
+  "sens_any": 0.85478,
+  "sens_hi": 0.3518,
+  "auroc": 0.8438,
+  "auroc_ci": [
+   0.8328497774867497,
+   0.8551973413249104
+  ],
+  "auroc75": 0.81946,
+  "d_auroc75_alarm": 0.20126,
+  "d_auroc75_alarm_ci": [
+   0.17976516903983655,
+   0.2231141701086183
+  ],
+  "d_sens": 0.07549,
+  "d_sens_lb1": 0.05258,
+  "d_sens_ci": [
+   0.04853581160273185,
+   0.0990825597643177
+  ],
+  "d_auroc": 0.02014,
+  "d_auroc_ci": [
+   0.01597426360351322,
+   0.024320795537641066
+  ],
+  "accepted": true
+ },
+ {
+  "round": 0,
+  "cid": "ens-06e9bb00",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-cb131f62, tcn-70b3243b, tf-8e75187b)",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 3292908,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.55715,
+  "sens_ci": [
+   0.5232043942969711,
+   0.5918142176823397
+  ],
+  "fa": 0.99219,
+  "sens_any": 0.86628,
+  "sens_hi": 0.33683,
+  "auroc": 0.85042,
+  "auroc_ci": [
+   0.8394976125494356,
+   0.8614288908292611
+  ],
+  "auroc75": 0.82936,
+  "d_auroc75_alarm": 0.21116,
+  "d_auroc75_alarm_ci": [
+   0.19058151380551241,
+   0.2324064716830065
+  ],
+  "d_sens": 0.0683,
+  "d_sens_lb1": 0.04893,
+  "d_sens_ci": [
+   0.044792511746611245,
+   0.09217625539740926
+  ],
+  "d_auroc": 0.02676,
+  "d_auroc_ci": [
+   0.022699807531008177,
+   0.030990687975812947
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "ens-8e842bff",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-9243483a, lgb-cb131f62, tcn-70b3243b, tf-8e75187b)",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 3556428,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.5629,
+  "sens_ci": [
+   0.5317518501161079,
+   0.5985609750546249
+  ],
+  "fa": 0.99806,
+  "sens_any": 0.8785,
+  "sens_hi": 0.33832,
+  "auroc": 0.85334,
+  "auroc_ci": [
+   0.8425906097984205,
+   0.8639966447071712
+  ],
+  "auroc75": 0.83182,
+  "d_auroc75_alarm": 0.21362,
+  "d_auroc75_alarm_ci": [
+   0.19269435504322197,
+   0.23484275765271578
+  ],
+  "d_sens": 0.07405,
+  "d_sens_lb1": 0.05547,
+  "d_sens_ci": [
+   0.05228243958568414,
+   0.09810969421866822
+  ],
+  "d_auroc": 0.02968,
+  "d_auroc_ci": [
+   0.02565313408010609,
+   0.03371640844725844
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "ens-8bbf347a",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(gru-f5a9b925, tcn-70b3243b, tf-8e75187b)",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "ab",
+  "size_bytes": 4058916,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.555,
+  "sens_ci": [
+   0.5173316678912564,
+   0.5882609066848801
+  ],
+  "fa": 0.99953,
+  "sens_any": 0.86556,
+  "sens_hi": 0.33683,
+  "auroc": 0.85103,
+  "auroc_ci": [
+   0.8402560232425991,
+   0.8617794914584969
+  ],
+  "auroc75": 0.83078,
+  "d_auroc75_alarm": 0.21258,
+  "d_auroc75_alarm_ci": [
+   0.19246291414568353,
+   0.23369542592382903
+  ],
+  "d_sens": 0.06614,
+  "d_sens_lb1": 0.04265,
+  "d_sens_ci": [
+   0.038746246147661145,
+   0.09015880329639372
+  ],
+  "d_auroc": 0.02736,
+  "d_auroc_ci": [
+   0.02329993048985592,
+   0.03159382555515019
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "hgb-dfb770a0",
+  "family": "hgb",
+  "kind": "baseline",
+  "desc": "hgb feats=base depth=3 lr=0.1 min_leaf=200 trees=60",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "",
+  "size_bytes": 31968,
+  "seed_auc": [
+   0.8235014864603629,
+   0.8236960680216512,
+   0.8233433699513462
+  ],
+  "train_sec": 4.3,
+  "job": "51372487",
+  "sens": 0.48886,
+  "sens_ci": [
+   0.4537728917571533,
+   0.529121014840932
+  ],
+  "fa": 0.99292,
+  "sens_any": 0.87203,
+  "sens_hi": 0.28892,
+  "auroc": 0.82366,
+  "auroc_ci": [
+   0.8128371872088841,
+   0.8348319550112157
+  ],
+  "auroc75": 0.79068,
+  "d_auroc75_alarm": 0.17247,
+  "d_auroc75_alarm_ci": [
+   0.1519426710634436,
+   0.19311325968163928
+  ],
+  "d_sens": 0.0,
+  "d_sens_lb1": 0.0,
+  "d_sens_ci": [
+   0.0,
+   0.0
+  ],
+  "d_auroc": 0.0,
+  "d_auroc_ci": [
+   0.0,
+   0.0
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "hgb-cafba148",
+  "family": "hgb",
+  "kind": "baseline",
+  "desc": "hgb feats=curmap depth=3 lr=0.1 min_leaf=200 trees=60",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "",
+  "size_bytes": 30312,
+  "seed_auc": [
+   0.7543272878043739,
+   0.7543272878043739,
+   0.7543272878043739
+  ],
+  "train_sec": 3.4,
+  "job": "51372487",
+  "sens": 0.40834,
+  "sens_ci": [
+   0.3800576531275738,
+   0.4811272451999174
+  ],
+  "fa": 0.86871,
+  "sens_any": 0.78577,
+  "sens_hi": 0.21557,
+  "auroc": 0.75433,
+  "auroc_ci": [
+   0.7415068823069647,
+   0.7672430949837823
+  ],
+  "auroc75": 0.63414,
+  "d_auroc75_alarm": 0.01594,
+  "d_auroc75_alarm_ci": [
+   0.00954658013306069,
+   0.022739497884958437
+  ],
+  "d_sens": -0.08052,
+  "d_sens_lb1": -0.10102,
+  "d_sens_ci": [
+   -0.10548227418911138,
+   -0.01656458267038957
+  ],
+  "d_auroc": -0.06934,
+  "d_auroc_ci": [
+   -0.07901980943423617,
+   -0.05986229971498854
+  ],
+  "accepted": false
+ },
+ {
+  "round": 0,
+  "cid": "lgb-f0abeaf8",
+  "family": "lgb",
+  "kind": "baseline",
+  "desc": "lgb feats=base ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=300 min_child=200",
+  "incumbent_at_scoring": "hgb-dfb770a0",
+  "accepted_rule": "",
+  "size_bytes": 13176,
+  "seed_auc": [
+   0.5127798005037648,
+   0.5025965692025892,
+   0.47961640709634695
+  ],
+  "train_sec": 4.1,
+  "job": "51372487",
+  "sens": 0.16751,
+  "sens_ci": [
+   0.14807951349300746,
+   0.18951354092102124
+  ],
+  "fa": 0.99035,
+  "sens_any": 0.3041,
+  "sens_hi": 0.1991,
+  "auroc": 0.49888,
+  "auroc_ci": [
+   0.48804074135378156,
+   0.5104583330942246
+  ],
+  "auroc75": 0.48898,
+  "d_auroc75_alarm": -0.12922,
+  "d_auroc75_alarm_ci": [
+   -0.1547711068203361,
+   -0.10369116686031972
+  ],
+  "d_sens": -0.32135,
+  "d_sens_lb1": -0.35471,
+  "d_sens_ci": [
+   -0.36117276511831725,
+   -0.2802894205152076
+  ],
+  "d_auroc": -0.32479,
+  "d_auroc_ci": [
+   -0.33893472341911884,
+   -0.31021584720000067
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-2cca416c",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+vp ff=0.8 l2=0.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 256200,
+  "seed_auc": [
+   0.8533169187085858,
+   0.8527575961880773,
+   0.8527975356291128
+  ],
+  "train_sec": 32.6,
+  "job": "51373225",
+  "sens": 0.54062,
+  "sens_ci": [
+   0.5071800916589672,
+   0.5739748302134122
+  ],
+  "fa": 0.99549,
+  "sens_any": 0.87419,
+  "sens_hi": 0.30988,
+  "auroc": 0.85371,
+  "auroc_ci": [
+   0.8429905761174596,
+   0.8643796780817706
+  ],
+  "auroc75": 0.82935,
+  "d_auroc75_alarm": 0.21115,
+  "d_auroc75_alarm_ci": [
+   0.1900198517634498,
+   0.23213230570671908
+  ],
+  "d_sens": -0.02372,
+  "d_sens_lb1": -0.0426,
+  "d_sens_ci": [
+   -0.045335812971701035,
+   -0.0028321167448499807
+  ],
+  "d_auroc": 0.00991,
+  "d_auroc_ci": [
+   0.007771605030316759,
+   0.012372813017983037
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-919cbb28",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.8 l2=1.0 leaves=31 lr=0.1 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 116388,
+  "seed_auc": [
+   0.8372803359453055,
+   0.837360880899427,
+   0.8363938964449361
+  ],
+  "train_sec": 19.7,
+  "job": "51373225",
+  "sens": 0.54134,
+  "sens_ci": [
+   0.5070683792662519,
+   0.576259427080272
+  ],
+  "fa": 0.99329,
+  "sens_any": 0.84472,
+  "sens_hi": 0.32036,
+  "auroc": 0.83851,
+  "auroc_ci": [
+   0.8273823351362473,
+   0.8501665598213799
+  ],
+  "auroc75": 0.81064,
+  "d_auroc75_alarm": 0.19243,
+  "d_auroc75_alarm_ci": [
+   0.17073818852086106,
+   0.2144776486494793
+  ],
+  "d_sens": -0.02301,
+  "d_sens_lb1": -0.03647,
+  "d_sens_ci": [
+   -0.03875485407284663,
+   -0.0037096023000138694
+  ],
+  "d_auroc": -0.00528,
+  "d_auroc_ci": [
+   -0.007184191342768004,
+   -0.003406124116286752
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-fc8dac18",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.5 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=100",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 271572,
+  "seed_auc": [
+   0.8382379095003312,
+   0.8377250017226001,
+   0.8379585056730964
+  ],
+  "train_sec": 21.8,
+  "job": "51373225",
+  "sens": 0.54781,
+  "sens_ci": [
+   0.5150984026626253,
+   0.5803930523327328
+  ],
+  "fa": 0.99255,
+  "sens_any": 0.84472,
+  "sens_hi": 0.33234,
+  "auroc": 0.83873,
+  "auroc_ci": [
+   0.8274943651115992,
+   0.8503861190962563
+  ],
+  "auroc75": 0.8107,
+  "d_auroc75_alarm": 0.1925,
+  "d_auroc75_alarm_ci": [
+   0.17096754937947523,
+   0.21466666646742358
+  ],
+  "d_sens": -0.01653,
+  "d_sens_lb1": -0.02937,
+  "d_sens_ci": [
+   -0.031210018681536403,
+   0.003394243090983877
+  ],
+  "d_auroc": -0.00506,
+  "d_auroc_ci": [
+   -0.0069092810148313945,
+   -0.0031687214342361963
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-a67d40a2",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+vp ff=0.8 l2=1.0 leaves=31 lr=0.1 max_trees=3000 min_child=100",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 137616,
+  "seed_auc": [
+   0.8523452834729915,
+   0.8525235905302929,
+   0.8518833565246351
+  ],
+  "train_sec": 40.7,
+  "job": "51373225",
+  "sens": 0.53559,
+  "sens_ci": [
+   0.49960806902228094,
+   0.570707253112648
+  ],
+  "fa": 0.9988,
+  "sens_any": 0.87132,
+  "sens_hi": 0.30389,
+  "auroc": 0.85375,
+  "auroc_ci": [
+   0.8430272840671347,
+   0.8643643719531313
+  ],
+  "auroc75": 0.82958,
+  "d_auroc75_alarm": 0.21138,
+  "d_auroc75_alarm_ci": [
+   0.19048559408854154,
+   0.2322083216662595
+  ],
+  "d_sens": -0.02876,
+  "d_sens_lb1": -0.04591,
+  "d_sens_ci": [
+   -0.04899397668586804,
+   -0.00783464498960459
+  ],
+  "d_auroc": 0.00995,
+  "d_auroc_ci": [
+   0.007738106678273582,
+   0.012325061683549524
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-c5f57ed7",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+vp ff=1.0 l2=0.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 254736,
+  "seed_auc": [
+   0.8532172768180131,
+   0.8529456916813726,
+   0.853563223252805
+  ],
+  "train_sec": 34.5,
+  "job": "51373225",
+  "sens": 0.53774,
+  "sens_ci": [
+   0.5065024948552885,
+   0.5724832382209296
+  ],
+  "fa": 0.99917,
+  "sens_any": 0.87132,
+  "sens_hi": 0.30988,
+  "auroc": 0.85394,
+  "auroc_ci": [
+   0.8433053991455101,
+   0.8647084457040106
+  ],
+  "auroc75": 0.8299,
+  "d_auroc75_alarm": 0.2117,
+  "d_auroc75_alarm_ci": [
+   0.19069739978172676,
+   0.23271850640600986
+  ],
+  "d_sens": -0.0266,
+  "d_sens_lb1": -0.04186,
+  "d_sens_ci": [
+   -0.04626378217061311,
+   -0.004952783518345836
+  ],
+  "d_auroc": 0.01014,
+  "d_auroc_ci": [
+   0.007922018356966775,
+   0.012454225691286788
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-d52db0f2",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+vp ff=0.8 l2=1.0 leaves=127 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 731676,
+  "seed_auc": [
+   0.8512722457059406,
+   0.851826815524838,
+   0.8509263483174024
+  ],
+  "train_sec": 35.8,
+  "job": "51373225",
+  "sens": 0.53343,
+  "sens_ci": [
+   0.4992619599725174,
+   0.5687269511219691
+  ],
+  "fa": 0.99623,
+  "sens_any": 0.86988,
+  "sens_hi": 0.30389,
+  "auroc": 0.85282,
+  "auroc_ci": [
+   0.8424282087442402,
+   0.8638904761738952
+  ],
+  "auroc75": 0.8279,
+  "d_auroc75_alarm": 0.2097,
+  "d_auroc75_alarm_ci": [
+   0.18869090644073291,
+   0.23105323995333932
+  ],
+  "d_sens": -0.03091,
+  "d_sens_lb1": -0.04661,
+  "d_sens_ci": [
+   -0.0504909262055261,
+   -0.009362996585239874
+  ],
+  "d_auroc": 0.00903,
+  "d_auroc_ci": [
+   0.0066751726005596455,
+   0.011660338981624507
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-2744ec00",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.8 l2=1.0 leaves=31 lr=0.02 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 666120,
+  "seed_auc": [
+   0.8384484894710852,
+   0.8384093845341132,
+   0.83808000042108
+  ],
+  "train_sec": 26.5,
+  "job": "51373225",
+  "sens": 0.55068,
+  "sens_ci": [
+   0.5156814545989472,
+   0.5842034381320096
+  ],
+  "fa": 0.99108,
+  "sens_any": 0.84543,
+  "sens_hi": 0.33383,
+  "auroc": 0.83867,
+  "auroc_ci": [
+   0.8274176411118446,
+   0.8504204404382423
+  ],
+  "auroc75": 0.8105,
+  "d_auroc75_alarm": 0.19229,
+  "d_auroc75_alarm_ci": [
+   0.17075407725614633,
+   0.21429125062497684
+  ],
+  "d_sens": -0.01366,
+  "d_sens_lb1": -0.02792,
+  "d_sens_ci": [
+   -0.029394056948671417,
+   0.004919271304359848
+  ],
+  "d_auroc": -0.00513,
+  "d_auroc_ci": [
+   -0.007024808623844791,
+   -0.0031706854209464065
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-5fed3948",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30 ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 215208,
+  "seed_auc": [
+   0.8371001175196089,
+   0.837076513830565,
+   0.8367716825113979
+  ],
+  "train_sec": 10.3,
+  "job": "51373225",
+  "sens": 0.53702,
+  "sens_ci": [
+   0.5021059048600854,
+   0.5732382526042986
+  ],
+  "fa": 0.99549,
+  "sens_any": 0.86197,
+  "sens_hi": 0.32335,
+  "auroc": 0.83749,
+  "auroc_ci": [
+   0.8262879041774966,
+   0.8490191725552637
+  ],
+  "auroc75": 0.80932,
+  "d_auroc75_alarm": 0.19112,
+  "d_auroc75_alarm_ci": [
+   0.16860437312528484,
+   0.21389892396993634
+  ],
+  "d_sens": -0.02732,
+  "d_sens_lb1": -0.04189,
+  "d_sens_ci": [
+   -0.04594314291508842,
+   -0.006927755388767666
+  ],
+  "d_auroc": -0.00631,
+  "d_auroc_ci": [
+   -0.008878366853345285,
+   -0.003561029947679843
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-e7c383fe",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+vp ff=0.8 l2=1.0 leaves=15 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 156252,
+  "seed_auc": [
+   0.8431682738685388,
+   0.8421146904774665,
+   0.8418013129083998
+  ],
+  "train_sec": 19.4,
+  "job": "51373225",
+  "sens": 0.555,
+  "sens_ci": [
+   0.5203993500047025,
+   0.5899706694619711
+  ],
+  "fa": 0.99659,
+  "sens_any": 0.84975,
+  "sens_hi": 0.34731,
+  "auroc": 0.84295,
+  "auroc_ci": [
+   0.8317176249998324,
+   0.8548959258097063
+  ],
+  "auroc75": 0.81663,
+  "d_auroc75_alarm": 0.19843,
+  "d_auroc75_alarm_ci": [
+   0.1761300412267243,
+   0.2204782177272736
+  ],
+  "d_sens": -0.00935,
+  "d_sens_lb1": -0.0239,
+  "d_sens_ci": [
+   -0.026594572962813465,
+   0.009072512021690128
+  ],
+  "d_auroc": -0.00085,
+  "d_auroc_ci": [
+   -0.0029136842079315163,
+   0.0013065299831916224
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "tcn-60eecb25",
+  "family": "tcn",
+  "kind": "candidate",
+  "desc": "tcn res=both L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=32 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 552972,
+  "seed_auc": [
+   0.8499180355755207,
+   0.8495947128616982,
+   0.8501622933358343
+  ],
+  "train_sec": 97.2,
+  "job": "51373226",
+  "sens": 0.53487,
+  "sens_ci": [
+   0.5011372229265214,
+   0.5689240792584832
+  ],
+  "fa": 0.99439,
+  "sens_any": 0.87203,
+  "sens_hi": 0.30689,
+  "auroc": 0.85105,
+  "auroc_ci": [
+   0.8405660960861692,
+   0.8615892478102137
+  ],
+  "auroc75": 0.83164,
+  "d_auroc75_alarm": 0.21343,
+  "d_auroc75_alarm_ci": [
+   0.19361149215889228,
+   0.2347249254148917
+  ],
+  "d_sens": -0.02948,
+  "d_sens_lb1": -0.04773,
+  "d_sens_ci": [
+   -0.050710369407034106,
+   -0.0064186035563106305
+  ],
+  "d_auroc": 0.00725,
+  "d_auroc_ci": [
+   0.00434205886969021,
+   0.009927099744084456
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "tf-36406f63",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 935436,
+  "seed_auc": [
+   0.8392397385667202,
+   0.836689394142394,
+   0.8377155829278843
+  ],
+  "train_sec": 32.2,
+  "job": "51373226",
+  "sens": 0.53055,
+  "sens_ci": [
+   0.49286890609513695,
+   0.5657381959126145
+  ],
+  "fa": 0.99219,
+  "sens_any": 0.84472,
+  "sens_hi": 0.32934,
+  "auroc": 0.84058,
+  "auroc_ci": [
+   0.8292620705658281,
+   0.8518187044567653
+  ],
+  "auroc75": 0.81652,
+  "d_auroc75_alarm": 0.19831,
+  "d_auroc75_alarm_ci": [
+   0.17781367737312995,
+   0.2208100970726106
+  ],
+  "d_sens": -0.03379,
+  "d_sens_lb1": -0.05143,
+  "d_sens_ci": [
+   -0.05368721991489747,
+   -0.013724789519979939
+  ],
+  "d_auroc": -0.00322,
+  "d_auroc_ci": [
+   -0.005483298063562051,
+   -0.0009043769307042955
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "gru-69949b0d",
+  "family": "gru",
+  "kind": "candidate",
+  "desc": "gru res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 527628,
+  "seed_auc": [
+   0.8417743960851041,
+   0.8405015823996203,
+   0.8427400905034969
+  ],
+  "train_sec": 27.6,
+  "job": "51373226",
+  "sens": 0.51546,
+  "sens_ci": [
+   0.4819601890975073,
+   0.54989990109004
+  ],
+  "fa": 0.99659,
+  "sens_any": 0.83465,
+  "sens_hi": 0.31138,
+  "auroc": 0.84341,
+  "auroc_ci": [
+   0.8327481647856713,
+   0.8545032383069625
+  ],
+  "auroc75": 0.82154,
+  "d_auroc75_alarm": 0.20333,
+  "d_auroc75_alarm_ci": [
+   0.18242927258693903,
+   0.22456957261969865
+  ],
+  "d_sens": -0.04889,
+  "d_sens_lb1": -0.06428,
+  "d_sens_ci": [
+   -0.06731723952492441,
+   -0.0279992055084746
+  ],
+  "d_auroc": -0.00039,
+  "d_auroc_ci": [
+   -0.002529278551723002,
+   0.001632555820394252
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "tf-ab469138",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr+bp+vp drop=0.0 epochs=12 hidden=64 layers=3 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 1360140,
+  "seed_auc": [
+   0.8284836900870104,
+   0.836614566067457,
+   0.8370358384564737
+  ],
+  "train_sec": 51.3,
+  "job": "51373226",
+  "sens": 0.53487,
+  "sens_ci": [
+   0.5003411476557033,
+   0.5678633180523783
+  ],
+  "fa": 0.99696,
+  "sens_any": 0.82459,
+  "sens_hi": 0.32335,
+  "auroc": 0.83985,
+  "auroc_ci": [
+   0.8290772758103131,
+   0.8508928086633583
+  ],
+  "auroc75": 0.8161,
+  "d_auroc75_alarm": 0.1979,
+  "d_auroc75_alarm_ci": [
+   0.17684401849547376,
+   0.21911717101129385
+  ],
+  "d_sens": -0.02948,
+  "d_sens_lb1": -0.04635,
+  "d_sens_ci": [
+   -0.048514810269998224,
+   -0.011524236678476222
+  ],
+  "d_auroc": -0.00395,
+  "d_auroc_ci": [
+   -0.006028270140097877,
+   -0.0019493627300506862
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "tf-69a368e9",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 958476,
+  "seed_auc": [
+   0.8369864060532168,
+   0.8353246689736749,
+   0.8356630685058932
+  ],
+  "train_sec": 40.4,
+  "job": "51373226",
+  "sens": 0.54421,
+  "sens_ci": [
+   0.5059482276572984,
+   0.58116578029492
+  ],
+  "fa": 0.99917,
+  "sens_any": 0.83465,
+  "sens_hi": 0.33383,
+  "auroc": 0.84,
+  "auroc_ci": [
+   0.8290344189461569,
+   0.8507729804158719
+  ],
+  "auroc75": 0.81563,
+  "d_auroc75_alarm": 0.19743,
+  "d_auroc75_alarm_ci": [
+   0.17693446075960442,
+   0.21893430008138415
+  ],
+  "d_sens": -0.02013,
+  "d_sens_lb1": -0.03601,
+  "d_sens_ci": [
+   -0.03887607532344371,
+   0.0007365411506738971
+  ],
+  "d_auroc": -0.0038,
+  "d_auroc_ci": [
+   -0.005607765603041515,
+   -0.0020047280321787513
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "tcn-019845f6",
+  "family": "tcn",
+  "kind": "candidate",
+  "desc": "tcn res=1m L1=60 ch=map+hr+bp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.0001",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 808716,
+  "seed_auc": [
+   0.8417828002204928,
+   0.8414643098785376,
+   0.8427624067881929
+  ],
+  "train_sec": 27.0,
+  "job": "51373226",
+  "sens": 0.53702,
+  "sens_ci": [
+   0.5051111715531058,
+   0.5716388936225995
+  ],
+  "fa": 0.99953,
+  "sens_any": 0.81884,
+  "sens_hi": 0.33533,
+  "auroc": 0.84353,
+  "auroc_ci": [
+   0.8325908748239694,
+   0.8549956078292822
+  ],
+  "auroc75": 0.82373,
+  "d_auroc75_alarm": 0.20553,
+  "d_auroc75_alarm_ci": [
+   0.18422399559038105,
+   0.22750445835650798
+  ],
+  "d_sens": -0.02732,
+  "d_sens_lb1": -0.04316,
+  "d_sens_ci": [
+   -0.04651280482063833,
+   -0.006802490017746238
+  ],
+  "d_auroc": -0.00027,
+  "d_auroc_ci": [
+   -0.002768265095238265,
+   0.002248451191698969
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "ens-1681059a",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-e7c383fe, tf-69a368e9)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 1114728,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.56219,
+  "sens_ci": [
+   0.5246849998947324,
+   0.5981824357396741
+  ],
+  "fa": 0.99586,
+  "sens_any": 0.85478,
+  "sens_hi": 0.34581,
+  "auroc": 0.84495,
+  "auroc_ci": [
+   0.8336780770869301,
+   0.8562436342731488
+  ],
+  "auroc75": 0.82085,
+  "d_auroc75_alarm": 0.20264,
+  "d_auroc75_alarm_ci": [
+   0.1810747727550263,
+   0.22435779428970296
+  ],
+  "d_sens": -0.00216,
+  "d_sens_lb1": -0.01271,
+  "d_sens_ci": [
+   -0.015437503712062664,
+   0.01484549724168771
+  ],
+  "d_auroc": 0.00115,
+  "d_auroc_ci": [
+   3.205379905285581e-05,
+   0.0023366852860863207
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "ens-de2acb56",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-e7c383fe, tf-69a368e9, tf-8e75187b)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 2073204,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.555,
+  "sens_ci": [
+   0.5183688229749744,
+   0.5958048058806358
+  ],
+  "fa": 0.99549,
+  "sens_any": 0.84543,
+  "sens_hi": 0.34431,
+  "auroc": 0.84438,
+  "auroc_ci": [
+   0.833263096664698,
+   0.8554457595268772
+  ],
+  "auroc75": 0.82062,
+  "d_auroc75_alarm": 0.20242,
+  "d_auroc75_alarm_ci": [
+   0.18088494521501886,
+   0.22428033539959613
+  ],
+  "d_sens": -0.00935,
+  "d_sens_lb1": -0.019,
+  "d_sens_ci": [
+   -0.021390565044588687,
+   0.007755767993381754
+  ],
+  "d_auroc": 0.00058,
+  "d_auroc_ci": [
+   -0.0003896653992751742,
+   0.0016306821134660864
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "ens-22d064dd",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-2744ec00, lgb-e7c383fe, tf-69a368e9, tf-8e75187b)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 2739324,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.56362,
+  "sens_ci": [
+   0.5253977914963915,
+   0.5981246002391614
+  ],
+  "fa": 0.99733,
+  "sens_any": 0.85191,
+  "sens_hi": 0.3488,
+  "auroc": 0.84476,
+  "auroc_ci": [
+   0.8335768849249154,
+   0.8562125490827992
+  ],
+  "auroc75": 0.82049,
+  "d_auroc75_alarm": 0.20229,
+  "d_auroc75_alarm_ci": [
+   0.18067309475727905,
+   0.22402354654710027
+  ],
+  "d_sens": -0.00072,
+  "d_sens_lb1": -0.00992,
+  "d_sens_ci": [
+   -0.01181295082869884,
+   0.012057098056178828
+  ],
+  "d_auroc": 0.00097,
+  "d_auroc_ci": [
+   0.0003163410473003087,
+   0.001613112663156574
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "ens-c2a3a1ba",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(tcn-70b3243b, tf-69a368e9, tf-8e75187b)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 3979812,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.54996,
+  "sens_ci": [
+   0.5152254181442333,
+   0.581463896300074
+  ],
+  "fa": 0.99182,
+  "sens_any": 0.85622,
+  "sens_hi": 0.34132,
+  "auroc": 0.84858,
+  "auroc_ci": [
+   0.8377784840850752,
+   0.8593700519673028
+  ],
+  "auroc75": 0.82759,
+  "d_auroc75_alarm": 0.20939,
+  "d_auroc75_alarm_ci": [
+   0.1891932615283623,
+   0.2309394749909137
+  ],
+  "d_sens": -0.01438,
+  "d_sens_lb1": -0.02894,
+  "d_sens_ci": [
+   -0.03139165707728452,
+   0.004847384952394479
+  ],
+  "d_auroc": 0.00478,
+  "d_auroc_ci": [
+   0.003261119700090795,
+   0.006243865157654043
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "hgb-dfb770a0",
+  "family": "hgb",
+  "kind": "baseline",
+  "desc": "hgb feats=base depth=3 lr=0.1 min_leaf=200 trees=60",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 31968,
+  "seed_auc": [
+   0.8235014864603629,
+   0.8236960680216512,
+   0.8233433699513462
+  ],
+  "train_sec": 4.3,
+  "job": "51372487",
+  "sens": 0.48886,
+  "sens_ci": [
+   0.4537728917571533,
+   0.529121014840932
+  ],
+  "fa": 0.99292,
+  "sens_any": 0.87203,
+  "sens_hi": 0.28892,
+  "auroc": 0.82366,
+  "auroc_ci": [
+   0.8128371872088841,
+   0.8348319550112157
+  ],
+  "auroc75": 0.79068,
+  "d_auroc75_alarm": 0.17247,
+  "d_auroc75_alarm_ci": [
+   0.1519426710634436,
+   0.19311325968163928
+  ],
+  "d_sens": -0.07549,
+  "d_sens_lb1": -0.09383,
+  "d_sens_ci": [
+   -0.0990825597643177,
+   -0.04853581160273185
+  ],
+  "d_auroc": -0.02014,
+  "d_auroc_ci": [
+   -0.024320795537641066,
+   -0.01597426360351322
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "hgb-cafba148",
+  "family": "hgb",
+  "kind": "baseline",
+  "desc": "hgb feats=curmap depth=3 lr=0.1 min_leaf=200 trees=60",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 30312,
+  "seed_auc": [
+   0.7543272878043739,
+   0.7543272878043739,
+   0.7543272878043739
+  ],
+  "train_sec": 3.4,
+  "job": "51372487",
+  "sens": 0.40834,
+  "sens_ci": [
+   0.3800576531275738,
+   0.4811272451999174
+  ],
+  "fa": 0.86871,
+  "sens_any": 0.78577,
+  "sens_hi": 0.21557,
+  "auroc": 0.75433,
+  "auroc_ci": [
+   0.7415068823069647,
+   0.7672430949837823
+  ],
+  "auroc75": 0.63414,
+  "d_auroc75_alarm": 0.01594,
+  "d_auroc75_alarm_ci": [
+   0.00954658013306069,
+   0.022739497884958437
+  ],
+  "d_sens": -0.156,
+  "d_sens_lb1": -0.17966,
+  "d_sens_ci": [
+   -0.18360568486348988,
+   -0.0897034692426043
+  ],
+  "d_auroc": -0.08947,
+  "d_auroc_ci": [
+   -0.09983139447026339,
+   -0.07920680647652173
+  ],
+  "accepted": false
+ },
+ {
+  "round": 1,
+  "cid": "lgb-f0abeaf8",
+  "family": "lgb",
+  "kind": "baseline",
+  "desc": "lgb feats=base ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=300 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 13176,
+  "seed_auc": [
+   0.5127798005037648,
+   0.5025965692025892,
+   0.47961640709634695
+  ],
+  "train_sec": 4.1,
+  "job": "51372487",
+  "sens": 0.16751,
+  "sens_ci": [
+   0.14807951349300746,
+   0.18951354092102124
+  ],
+  "fa": 0.99035,
+  "sens_any": 0.3041,
+  "sens_hi": 0.1991,
+  "auroc": 0.49888,
+  "auroc_ci": [
+   0.48804074135378156,
+   0.5104583330942246
+  ],
+  "auroc75": 0.48898,
+  "d_auroc75_alarm": -0.12922,
+  "d_auroc75_alarm_ci": [
+   -0.1547711068203361,
+   -0.10369116686031972
+  ],
+  "d_sens": -0.39684,
+  "d_sens_lb1": -0.4289,
+  "d_sens_ci": [
+   -0.43709757713812386,
+   -0.35103794035306013
+  ],
+  "d_auroc": -0.34492,
+  "d_auroc_ci": [
+   -0.35872973786885953,
+   -0.33111909851433335
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-9ea2e106",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+vp ff=0.8 l2=0.0 leaves=15 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 170172,
+  "seed_auc": [
+   0.8421411797609797,
+   0.8426120446115154,
+   0.8423746913674766
+  ],
+  "train_sec": 19.9,
+  "job": "51373363",
+  "sens": 0.55356,
+  "sens_ci": [
+   0.5199970544918999,
+   0.59075071803506
+  ],
+  "fa": 0.99843,
+  "sens_any": 0.84831,
+  "sens_hi": 0.34731,
+  "auroc": 0.84299,
+  "auroc_ci": [
+   0.8317349632779144,
+   0.8550126529734815
+  ],
+  "auroc75": 0.81679,
+  "d_auroc75_alarm": 0.19858,
+  "d_auroc75_alarm_ci": [
+   0.17637431552454108,
+   0.22054979274343203
+  ],
+  "d_sens": -0.01078,
+  "d_sens_lb1": -0.02491,
+  "d_sens_ci": [
+   -0.027135103239360272,
+   0.00990818585038543
+  ],
+  "d_auroc": -0.00081,
+  "d_auroc_ci": [
+   -0.002902766539389265,
+   0.0012752939414413904
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-03019e1b",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+vp ff=0.8 l2=1.0 leaves=15 lr=0.05 max_trees=3000 min_child=50",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 196272,
+  "seed_auc": [
+   0.8425192624974639,
+   0.8426360344500886,
+   0.8424235835441923
+  ],
+  "train_sec": 22.2,
+  "job": "51373363",
+  "sens": 0.56147,
+  "sens_ci": [
+   0.5264270167658106,
+   0.5961961098047487
+  ],
+  "fa": 0.99182,
+  "sens_any": 0.84903,
+  "sens_hi": 0.35778,
+  "auroc": 0.84315,
+  "auroc_ci": [
+   0.8318171005753805,
+   0.8552313363188354
+  ],
+  "auroc75": 0.81677,
+  "d_auroc75_alarm": 0.19857,
+  "d_auroc75_alarm_ci": [
+   0.17649520673685837,
+   0.2206095422975473
+  ],
+  "d_sens": -0.00288,
+  "d_sens_lb1": -0.01764,
+  "d_sens_ci": [
+   -0.019523796699359674,
+   0.015343137955682706
+  ],
+  "d_auroc": -0.00065,
+  "d_auroc_ci": [
+   -0.002750344723512496,
+   0.001447096443062229
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-ca6afe65",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.8 l2=0.0 leaves=31 lr=0.02 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 718824,
+  "seed_auc": [
+   0.8384630880286947,
+   0.8378692886235659,
+   0.8378639976094138
+  ],
+  "train_sec": 22.8,
+  "job": "51373363",
+  "sens": 0.55356,
+  "sens_ci": [
+   0.5149451077121358,
+   0.5857467685173343
+  ],
+  "fa": 0.99659,
+  "sens_any": 0.85119,
+  "sens_hi": 0.33533,
+  "auroc": 0.83848,
+  "auroc_ci": [
+   0.8272539383123297,
+   0.8501539376437107
+  ],
+  "auroc75": 0.81035,
+  "d_auroc75_alarm": 0.19215,
+  "d_auroc75_alarm_ci": [
+   0.1707947190746144,
+   0.21415234561901528
+  ],
+  "d_sens": -0.01078,
+  "d_sens_lb1": -0.02527,
+  "d_sens_ci": [
+   -0.02765358301281484,
+   0.00553395327528262
+  ],
+  "d_auroc": -0.00532,
+  "d_auroc_ci": [
+   -0.007175269001086273,
+   -0.003377166454638123
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-144c1c05",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.8 l2=1.0 leaves=31 lr=0.02 max_trees=3000 min_child=100",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 666120,
+  "seed_auc": [
+   0.8380633462273143,
+   0.8380908853399073,
+   0.8380682130511842
+  ],
+  "train_sec": 20.9,
+  "job": "51373363",
+  "sens": 0.5514,
+  "sens_ci": [
+   0.5162408463203514,
+   0.5830367700877311
+  ],
+  "fa": 0.99549,
+  "sens_any": 0.84903,
+  "sens_hi": 0.33533,
+  "auroc": 0.83842,
+  "auroc_ci": [
+   0.8272702234010803,
+   0.8500454572621594
+  ],
+  "auroc75": 0.81021,
+  "d_auroc75_alarm": 0.192,
+  "d_auroc75_alarm_ci": [
+   0.17071686685666437,
+   0.2141724079752251
+  ],
+  "d_sens": -0.01294,
+  "d_sens_lb1": -0.02946,
+  "d_sens_ci": [
+   -0.03211466123492772,
+   0.007625144415613911
+  ],
+  "d_auroc": -0.00538,
+  "d_auroc_ci": [
+   -0.007296385854229787,
+   -0.0034765185064633553
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-aea4d3d2",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60+time ff=0.8 l2=1.0 leaves=31 lr=0.02 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 659532,
+  "seed_auc": [
+   0.8392262084996919,
+   0.8383366120953325,
+   0.8388115997021816
+  ],
+  "train_sec": 21.1,
+  "job": "51373363",
+  "sens": 0.54277,
+  "sens_ci": [
+   0.5099606078761849,
+   0.5773718178550393
+  ],
+  "fa": 0.99806,
+  "sens_any": 0.84831,
+  "sens_hi": 0.32186,
+  "auroc": 0.83912,
+  "auroc_ci": [
+   0.8279456727416898,
+   0.8506497873599417
+  ],
+  "auroc75": 0.81125,
+  "d_auroc75_alarm": 0.19305,
+  "d_auroc75_alarm_ci": [
+   0.17111257733045784,
+   0.214554068425462
+  ],
+  "d_sens": -0.02157,
+  "d_sens_lb1": -0.03651,
+  "d_sens_ci": [
+   -0.03980836571559653,
+   -0.0006747404844290918
+  ],
+  "d_auroc": -0.00468,
+  "d_auroc_ci": [
+   -0.006701723910136498,
+   -0.002680012263364515
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-bb99865e",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60+time ff=0.8 l2=1.0 leaves=31 lr=0.02 max_trees=3000 min_child=1000",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 662460,
+  "seed_auc": [
+   0.8392870459513155,
+   0.8393548010779649,
+   0.8389439327152389
+  ],
+  "train_sec": 24.9,
+  "job": "51373363",
+  "sens": 0.54349,
+  "sens_ci": [
+   0.509207068523608,
+   0.5792436004257981
+  ],
+  "fa": 0.99586,
+  "sens_any": 0.84975,
+  "sens_hi": 0.32485,
+  "auroc": 0.83947,
+  "auroc_ci": [
+   0.8283445370833123,
+   0.8509981787124008
+  ],
+  "auroc75": 0.81232,
+  "d_auroc75_alarm": 0.19412,
+  "d_auroc75_alarm_ci": [
+   0.17217541337206124,
+   0.2163357659188618
+  ],
+  "d_sens": -0.02085,
+  "d_sens_lb1": -0.03462,
+  "d_sens_ci": [
+   -0.03802845235274112,
+   -0.0006364229765013506
+  ],
+  "d_auroc": -0.00433,
+  "d_auroc_ci": [
+   -0.006423898174621037,
+   -0.002303646257282456
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-0a5baa0a",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+hist30+hist60 ff=0.9 l2=1.0 leaves=31 lr=0.02 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 673440,
+  "seed_auc": [
+   0.8387570636175369,
+   0.8382303968105101,
+   0.8388059663212535
+  ],
+  "train_sec": 22.1,
+  "job": "51373363",
+  "sens": 0.54493,
+  "sens_ci": [
+   0.5121490885942025,
+   0.5807481465500334
+  ],
+  "fa": 0.98778,
+  "sens_any": 0.844,
+  "sens_hi": 0.32934,
+  "auroc": 0.83888,
+  "auroc_ci": [
+   0.8277926355061465,
+   0.8505652983466983
+  ],
+  "auroc75": 0.81149,
+  "d_auroc75_alarm": 0.19328,
+  "d_auroc75_alarm_ci": [
+   0.17161210084646045,
+   0.2154181494709717
+  ],
+  "d_sens": -0.01941,
+  "d_sens_lb1": -0.03287,
+  "d_sens_ci": [
+   -0.036023054755043304,
+   0.002924158286962656
+  ],
+  "d_auroc": -0.00492,
+  "d_auroc_ci": [
+   -0.0068022917328445535,
+   -0.0030181296623361643
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-a3825d00",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist30+hist60+hx+s2+vp ff=0.8 l2=1.0 leaves=15 lr=0.05 max_trees=3000 min_child=1000",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 215064,
+  "seed_auc": [
+   0.8544211144840047,
+   0.8547196238606914,
+   0.8535182313298856
+  ],
+  "train_sec": 33.9,
+  "job": "51373363",
+  "sens": 0.54062,
+  "sens_ci": [
+   0.5062234966979492,
+   0.5745903765309258
+  ],
+  "fa": 0.99843,
+  "sens_any": 0.87635,
+  "sens_hi": 0.30988,
+  "auroc": 0.85472,
+  "auroc_ci": [
+   0.8441800767838269,
+   0.8652025627865042
+  ],
+  "auroc75": 0.83203,
+  "d_auroc75_alarm": 0.21382,
+  "d_auroc75_alarm_ci": [
+   0.1931561738367971,
+   0.23489574490280227
+  ],
+  "d_sens": -0.02372,
+  "d_sens_lb1": -0.04137,
+  "d_sens_ci": [
+   -0.04473085670962851,
+   -0.0021851912437053462
+  ],
+  "d_auroc": 0.01092,
+  "d_auroc_ci": [
+   0.008719864384924735,
+   0.013350873262304469
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-318d2cae",
+  "family": "lgb",
+  "kind": "candidate",
+  "desc": "lgb feats=base+bp+hist60+hx+vp ff=1.0 l2=1.0 leaves=15 lr=0.05 max_trees=3000 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 197316,
+  "seed_auc": [
+   0.8431916079228122,
+   0.8423784657757634,
+   0.8426123175957861
+  ],
+  "train_sec": 19.9,
+  "job": "51373363",
+  "sens": 0.555,
+  "sens_ci": [
+   0.5227584096673792,
+   0.5953016272846785
+  ],
+  "fa": 0.99549,
+  "sens_any": 0.84543,
+  "sens_hi": 0.34581,
+  "auroc": 0.84319,
+  "auroc_ci": [
+   0.8320168028854055,
+   0.8551508868371697
+  ],
+  "auroc75": 0.8172,
+  "d_auroc75_alarm": 0.199,
+  "d_auroc75_alarm_ci": [
+   0.1778847039917457,
+   0.22079989769130298
+  ],
+  "d_sens": -0.00935,
+  "d_sens_lb1": -0.0201,
+  "d_sens_ci": [
+   -0.021693968298402373,
+   0.0115502186323364
+  ],
+  "d_auroc": -0.00061,
+  "d_auroc_ci": [
+   -0.0028182732576345487,
+   0.0014825324521046124
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "tf-487785c3",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr+bp+vp drop=0.0 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 958476,
+  "seed_auc": [
+   0.8361332916878802,
+   0.8346209624166931,
+   0.835197394902252
+  ],
+  "train_sec": 156.9,
+  "job": "51373364",
+  "sens": 0.54421,
+  "sens_ci": [
+   0.5062551508069053,
+   0.5800437460866923
+  ],
+  "fa": 0.99917,
+  "sens_any": 0.81668,
+  "sens_hi": 0.34731,
+  "auroc": 0.8406,
+  "auroc_ci": [
+   0.8292069425878418,
+   0.8518764081743454
+  ],
+  "auroc75": 0.81549,
+  "d_auroc75_alarm": 0.19729,
+  "d_auroc75_alarm_ci": [
+   0.17717806991866533,
+   0.21832049741558807
+  ],
+  "d_sens": -0.02013,
+  "d_sens_lb1": -0.03617,
+  "d_sens_ci": [
+   -0.03803017273893038,
+   0.0007085214423917238
+  ],
+  "d_auroc": -0.0032,
+  "d_auroc_ci": [
+   -0.0049268666146867314,
+   -0.0013598450286140137
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "tf-df50d9ac",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 956172,
+  "seed_auc": [
+   0.8327512388365942,
+   0.8353392062832796,
+   0.8304896098502104
+  ],
+  "train_sec": 170.8,
+  "job": "51373364",
+  "sens": 0.53846,
+  "sens_ci": [
+   0.5014692845223195,
+   0.5717425195776357
+  ],
+  "fa": 0.99402,
+  "sens_any": 0.80518,
+  "sens_hi": 0.36826,
+  "auroc": 0.83699,
+  "auroc_ci": [
+   0.8262855604653094,
+   0.848549913590672
+  ],
+  "auroc75": 0.8127,
+  "d_auroc75_alarm": 0.1945,
+  "d_auroc75_alarm_ci": [
+   0.17232128406429412,
+   0.21609507940976175
+  ],
+  "d_sens": -0.02588,
+  "d_sens_lb1": -0.04248,
+  "d_sens_ci": [
+   -0.04535882583938744,
+   -0.007143474807852132
+  ],
+  "d_auroc": -0.00681,
+  "d_auroc_ci": [
+   -0.009150592403465264,
+   -0.004580038422747993
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "tf-20e51faa",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=30 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 935436,
+  "seed_auc": [
+   0.8370680309819204,
+   0.8364629774951863,
+   0.8370725128525109
+  ],
+  "train_sec": 161.9,
+  "job": "51373364",
+  "sens": 0.52696,
+  "sens_ci": [
+   0.4932832903276253,
+   0.5604811146142142
+  ],
+  "fa": 0.99953,
+  "sens_any": 0.84543,
+  "sens_hi": 0.34281,
+  "auroc": 0.83999,
+  "auroc_ci": [
+   0.8290370169423504,
+   0.8510802351621605
+  ],
+  "auroc75": 0.81751,
+  "d_auroc75_alarm": 0.19931,
+  "d_auroc75_alarm_ci": [
+   0.17697419836318434,
+   0.2224238182469226
+  ],
+  "d_sens": -0.03738,
+  "d_sens_lb1": -0.05511,
+  "d_sens_ci": [
+   -0.05838163116123638,
+   -0.016171209225456788
+  ],
+  "d_auroc": -0.00381,
+  "d_auroc_ci": [
+   -0.00670386104208843,
+   -0.001304965330958219
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "tf-2c2c8ea8",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=32 layers=2 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 283404,
+  "seed_auc": [
+   0.8369652946316124,
+   0.8386363464321124,
+   0.8377887821886975
+  ],
+  "train_sec": 43.2,
+  "job": "51373364",
+  "sens": 0.54277,
+  "sens_ci": [
+   0.5,
+   0.5755852144063837
+  ],
+  "fa": 0.99586,
+  "sens_any": 0.82459,
+  "sens_hi": 0.33982,
+  "auroc": 0.84135,
+  "auroc_ci": [
+   0.8304653241762662,
+   0.8525616962073399
+  ],
+  "auroc75": 0.8174,
+  "d_auroc75_alarm": 0.19919,
+  "d_auroc75_alarm_ci": [
+   0.1775620987492073,
+   0.22137762835763333
+  ],
+  "d_sens": -0.02157,
+  "d_sens_lb1": -0.0406,
+  "d_sens_ci": [
+   -0.04363899016803848,
+   -0.007067503824579276
+  ],
+  "d_auroc": -0.00245,
+  "d_auroc_ci": [
+   -0.004267486406758716,
+   -0.000480012823228388
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "tcn-758ae775",
+  "family": "tcn",
+  "kind": "candidate",
+  "desc": "tcn res=1m L1=60 ch=map+hr+bp+vp drop=0.1 epochs=12 hidden=64 layers=3 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 817932,
+  "seed_auc": [
+   0.8379870912652689,
+   0.8413354112994913,
+   0.8423402742953608
+  ],
+  "train_sec": 28.8,
+  "job": "51373364",
+  "sens": 0.53415,
+  "sens_ci": [
+   0.49866743439205347,
+   0.5678557246067948
+  ],
+  "fa": 0.99733,
+  "sens_any": 0.8059,
+  "sens_hi": 0.33683,
+  "auroc": 0.84293,
+  "auroc_ci": [
+   0.8316635926316212,
+   0.8541293585535464
+  ],
+  "auroc75": 0.82346,
+  "d_auroc75_alarm": 0.20526,
+  "d_auroc75_alarm_ci": [
+   0.1841851080531563,
+   0.22710646801373638
+  ],
+  "d_sens": -0.03019,
+  "d_sens_lb1": -0.04666,
+  "d_sens_ci": [
+   -0.04938952745849297,
+   -0.011302810125953336
+  ],
+  "d_auroc": -0.00087,
+  "d_auroc_ci": [
+   -0.003345927050256434,
+   0.0016532972269203221
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "tf-d13ed0ce",
+  "family": "tf",
+  "kind": "candidate",
+  "desc": "tf res=1m L1=60 ch=map+hr drop=0.0 epochs=12 hidden=64 layers=2 lr=0.001 patience=3 wd=0.01",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 953100,
+  "seed_auc": [
+   0.8374838908177757,
+   0.838413369003916,
+   0.8351076570054319
+  ],
+  "train_sec": 39.1,
+  "job": "51373364",
+  "sens": 0.5363,
+  "sens_ci": [
+   0.504581966115315,
+   0.57070428406778
+  ],
+  "fa": 0.99623,
+  "sens_any": 0.81524,
+  "sens_hi": 0.34281,
+  "auroc": 0.84103,
+  "auroc_ci": [
+   0.8302567371049102,
+   0.8521399388419182
+  ],
+  "auroc75": 0.81777,
+  "d_auroc75_alarm": 0.19957,
+  "d_auroc75_alarm_ci": [
+   0.1788929518906079,
+   0.22109366036653538
+  ],
+  "d_sens": -0.02804,
+  "d_sens_lb1": -0.0415,
+  "d_sens_ci": [
+   -0.04425059300711951,
+   -0.005513249281531132
+  ],
+  "d_auroc": -0.00277,
+  "d_auroc_ci": [
+   -0.004650760832260755,
+   -0.0008343189706615186
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "ens-be2144e3",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-03019e1b, tf-487785c3)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 1154748,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.56075,
+  "sens_ci": [
+   0.5266637995512341,
+   0.5985892521039864
+  ],
+  "fa": 0.99659,
+  "sens_any": 0.84615,
+  "sens_hi": 0.3503,
+  "auroc": 0.84536,
+  "auroc_ci": [
+   0.8339277743591846,
+   0.8568066995911605
+  ],
+  "auroc75": 0.82086,
+  "d_auroc75_alarm": 0.20266,
+  "d_auroc75_alarm_ci": [
+   0.181502470551087,
+   0.22428997842742435
+  ],
+  "d_sens": -0.00359,
+  "d_sens_lb1": -0.01637,
+  "d_sens_ci": [
+   -0.018925275441393007,
+   0.012939383593751299
+  ],
+  "d_auroc": 0.00156,
+  "d_auroc_ci": [
+   0.00023779234528742145,
+   0.002877952266150925
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "ens-e000f2e1",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-03019e1b, tf-487785c3, tf-69a368e9)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 2113224,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.55859,
+  "sens_ci": [
+   0.5198326460103648,
+   0.595654486586494
+  ],
+  "fa": 0.99329,
+  "sens_any": 0.84543,
+  "sens_hi": 0.34581,
+  "auroc": 0.84474,
+  "auroc_ci": [
+   0.8335009475221848,
+   0.8561101624630918
+  ],
+  "auroc75": 0.82066,
+  "d_auroc75_alarm": 0.20246,
+  "d_auroc75_alarm_ci": [
+   0.18140879836373283,
+   0.22416994255183448
+  ],
+  "d_sens": -0.00575,
+  "d_sens_lb1": -0.018,
+  "d_sens_ci": [
+   -0.020000000000000018,
+   0.010292348515631664
+  ],
+  "d_auroc": 0.00094,
+  "d_auroc_ci": [
+   -0.00020724176067951348,
+   0.0021046137766929152
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "ens-7774ca3e",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(lgb-03019e1b, lgb-318d2cae, tf-487785c3, tf-69a368e9)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 2310540,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.55931,
+  "sens_ci": [
+   0.5255317847663082,
+   0.5984080914761053
+  ],
+  "fa": 0.99402,
+  "sens_any": 0.85191,
+  "sens_hi": 0.34581,
+  "auroc": 0.84563,
+  "auroc_ci": [
+   0.8342188738061995,
+   0.8570442190056604
+  ],
+  "auroc75": 0.82157,
+  "d_auroc75_alarm": 0.20337,
+  "d_auroc75_alarm_ci": [
+   0.18207922400511378,
+   0.2250753071566454
+  ],
+  "d_sens": -0.00503,
+  "d_sens_lb1": -0.01535,
+  "d_sens_ci": [
+   -0.018083886108889217,
+   0.01488927459062261
+  ],
+  "d_auroc": 0.00183,
+  "d_auroc_ci": [
+   0.0006070623408869825,
+   0.0030105956587672925
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "ens-993df755",
+  "family": "ens",
+  "kind": "candidate",
+  "desc": "ensemble(tf-2c2c8ea8, tf-487785c3, tf-69a368e9)",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 2200356,
+  "seed_auc": null,
+  "train_sec": null,
+  "job": null,
+  "sens": 0.54421,
+  "sens_ci": [
+   0.5072452358153399,
+   0.5783182316041023
+  ],
+  "fa": 0.9988,
+  "sens_any": 0.82818,
+  "sens_hi": 0.33832,
+  "auroc": 0.8421,
+  "auroc_ci": [
+   0.8310323083252775,
+   0.8532148746751578
+  ],
+  "auroc75": 0.81811,
+  "d_auroc75_alarm": 0.19991,
+  "d_auroc75_alarm_ci": [
+   0.17930414342327453,
+   0.22166054494225756
+  ],
+  "d_sens": -0.02013,
+  "d_sens_lb1": -0.03594,
+  "d_sens_ci": [
+   -0.038186316211617694,
+   -0.003630373023715336
+  ],
+  "d_auroc": -0.0017,
+  "d_auroc_ci": [
+   -0.0031699872255461364,
+   -0.00020673819204077967
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "hgb-dfb770a0",
+  "family": "hgb",
+  "kind": "baseline",
+  "desc": "hgb feats=base depth=3 lr=0.1 min_leaf=200 trees=60",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 31968,
+  "seed_auc": [
+   0.8235014864603629,
+   0.8236960680216512,
+   0.8233433699513462
+  ],
+  "train_sec": 4.3,
+  "job": "51372487",
+  "sens": 0.48886,
+  "sens_ci": [
+   0.4537728917571533,
+   0.529121014840932
+  ],
+  "fa": 0.99292,
+  "sens_any": 0.87203,
+  "sens_hi": 0.28892,
+  "auroc": 0.82366,
+  "auroc_ci": [
+   0.8128371872088841,
+   0.8348319550112157
+  ],
+  "auroc75": 0.79068,
+  "d_auroc75_alarm": 0.17247,
+  "d_auroc75_alarm_ci": [
+   0.1519426710634436,
+   0.19311325968163928
+  ],
+  "d_sens": -0.07549,
+  "d_sens_lb1": -0.09383,
+  "d_sens_ci": [
+   -0.0990825597643177,
+   -0.04853581160273185
+  ],
+  "d_auroc": -0.02014,
+  "d_auroc_ci": [
+   -0.024320795537641066,
+   -0.01597426360351322
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "hgb-cafba148",
+  "family": "hgb",
+  "kind": "baseline",
+  "desc": "hgb feats=curmap depth=3 lr=0.1 min_leaf=200 trees=60",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 30312,
+  "seed_auc": [
+   0.7543272878043739,
+   0.7543272878043739,
+   0.7543272878043739
+  ],
+  "train_sec": 3.4,
+  "job": "51372487",
+  "sens": 0.40834,
+  "sens_ci": [
+   0.3800576531275738,
+   0.4811272451999174
+  ],
+  "fa": 0.86871,
+  "sens_any": 0.78577,
+  "sens_hi": 0.21557,
+  "auroc": 0.75433,
+  "auroc_ci": [
+   0.7415068823069647,
+   0.7672430949837823
+  ],
+  "auroc75": 0.63414,
+  "d_auroc75_alarm": 0.01594,
+  "d_auroc75_alarm_ci": [
+   0.00954658013306069,
+   0.022739497884958437
+  ],
+  "d_sens": -0.156,
+  "d_sens_lb1": -0.17966,
+  "d_sens_ci": [
+   -0.18360568486348988,
+   -0.0897034692426043
+  ],
+  "d_auroc": -0.08947,
+  "d_auroc_ci": [
+   -0.09983139447026339,
+   -0.07920680647652173
+  ],
+  "accepted": false
+ },
+ {
+  "round": 2,
+  "cid": "lgb-f0abeaf8",
+  "family": "lgb",
+  "kind": "baseline",
+  "desc": "lgb feats=base ff=0.8 l2=1.0 leaves=31 lr=0.05 max_trees=300 min_child=200",
+  "incumbent_at_scoring": "ens-cfa4349f",
+  "accepted_rule": "",
+  "size_bytes": 13176,
+  "seed_auc": [
+   0.5127798005037648,
+   0.5025965692025892,
+   0.47961640709634695
+  ],
+  "train_sec": 4.1,
+  "job": "51372487",
+  "sens": 0.16751,
+  "sens_ci": [
+   0.14807951349300746,
+   0.18951354092102124
+  ],
+  "fa": 0.99035,
+  "sens_any": 0.3041,
+  "sens_hi": 0.1991,
+  "auroc": 0.49888,
+  "auroc_ci": [
+   0.48804074135378156,
+   0.5104583330942246
+  ],
+  "auroc75": 0.48898,
+  "d_auroc75_alarm": -0.12922,
+  "d_auroc75_alarm_ci": [
+   -0.1547711068203361,
+   -0.10369116686031972
+  ],
+  "d_sens": -0.39684,
+  "d_sens_lb1": -0.4289,
+  "d_sens_ci": [
+   -0.43709757713812386,
+   -0.35103794035306013
+  ],
+  "d_auroc": -0.34492,
+  "d_auroc_ci": [
+   -0.35872973786885953,
+   -0.33111909851433335
+  ],
+  "accepted": false
+ }
+]

@@ -1,0 +1,137 @@
+{
+ "round": 2,
+ "incumbent": "ens-cfa4349f",
+ "no_improve": 2,
+ "gpu_hours": 0.62,
+ "stopped": true,
+ "history": [
+  {
+   "round": 0,
+   "scored": 24,
+   "incumbent_before": "hgb-dfb770a0",
+   "accepted": "ens-cfa4349f",
+   "incumbent_sens": 0.4888569374550683,
+   "incumbent_auroc": 0.8236636788326895,
+   "gpu_hours_total": 0.37,
+   "missing": [],
+   "new_sens": 0.5643421998562186,
+   "new_auroc": 0.8437993010549969
+  },
+  {
+   "round": 1,
+   "scored": 22,
+   "incumbent_before": "ens-cfa4349f",
+   "accepted": null,
+   "incumbent_sens": 0.5643421998562186,
+   "incumbent_auroc": 0.8437993010549969,
+   "gpu_hours_total": 0.45,
+   "missing": []
+  },
+  {
+   "round": 2,
+   "scored": 22,
+   "incumbent_before": "ens-cfa4349f",
+   "accepted": null,
+   "incumbent_sens": 0.5643421998562186,
+   "incumbent_auroc": 0.8437993010549969,
+   "gpu_hours_total": 0.62,
+   "missing": []
+  }
+ ],
+ "jobs": [
+  {
+   "round": 0,
+   "job": "51372487",
+   "args": "--job-name=tc-r0-cpu --partition=cpu2022-bf24,cpu2021-bf24 --cpus-per-task=16 --mem=96G --time=10:00:00 --array=0-11 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I train.py $HOME/twincare/study/run/rounds/r0/tasks_cpu.json",
+   "t": "2026-11-16 18:05"
+  },
+  {
+   "round": 0,
+   "job": "51372488",
+   "args": "--job-name=tc-r0-gpu --partition=gpu-l40,gpu-a100,gpu-h100 --gres=gpu:1 --cpus-per-task=8 --mem=96G --time=10:00:00 --array=0-7 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I train.py $HOME/twincare/study/run/rounds/r0/tasks_gpu.json",
+   "t": "2026-11-16 18:05"
+  },
+  {
+   "round": 0,
+   "job": "51372489",
+   "args": "--job-name=tc-driver-r1 --partition=cpu2022-bf24,cpu2021-bf24 --cpus-per-task=8 --mem=64G --time=12:00:00 --dependency=afterany:51372487:51372488 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I driver.py 1",
+   "t": "2026-11-16 18:05"
+  },
+  {
+   "round": 1,
+   "job": "51373225",
+   "args": "--job-name=tc-r1-cpu --partition=cpu2022-bf24,cpu2021-bf24 --cpus-per-task=16 --mem=96G --time=10:00:00 --array=0-8 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I train.py $HOME/twincare/study/run/rounds/r1/tasks_cpu.json",
+   "t": "2026-11-16 19:13"
+  },
+  {
+   "round": 1,
+   "job": "51373226",
+   "args": "--job-name=tc-r1-gpu --partition=gpu-l40,gpu-a100,gpu-h100 --gres=gpu:1 --cpus-per-task=8 --mem=96G --time=10:00:00 --array=0-5 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I train.py $HOME/twincare/study/run/rounds/r1/tasks_gpu.json",
+   "t": "2026-11-16 19:13"
+  },
+  {
+   "round": 1,
+   "job": "51373227",
+   "args": "--job-name=tc-driver-r2 --partition=cpu2022-bf24,cpu2021-bf24 --cpus-per-task=8 --mem=64G --time=12:00:00 --dependency=afterany:51373225:51373226 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I driver.py 2",
+   "t": "2026-11-16 19:13"
+  },
+  {
+   "round": 2,
+   "job": "51373363",
+   "args": "--job-name=tc-r2-cpu --partition=cpu2022-bf24,cpu2021-bf24 --cpus-per-task=16 --mem=96G --time=10:00:00 --array=0-8 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I train.py $HOME/twincare/study/run/rounds/r2/tasks_cpu.json",
+   "t": "2026-11-16 19:34"
+  },
+  {
+   "round": 2,
+   "job": "51373364",
+   "args": "--job-name=tc-r2-gpu --partition=gpu-l40,gpu-a100,gpu-h100 --gres=gpu:1 --cpus-per-task=8 --mem=96G --time=10:00:00 --array=0-5 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I train.py $HOME/twincare/study/run/rounds/r2/tasks_gpu.json",
+   "t": "2026-11-16 19:34"
+  },
+  {
+   "round": 2,
+   "job": "51373365",
+   "args": "--job-name=tc-driver-r3 --partition=cpu2022-bf24,cpu2021-bf24 --cpus-per-task=8 --mem=64G --time=12:00:00 --dependency=afterany:51373363:51373364 --output=$HOME/twincare/study/run/logs/%x-%A_%a.out --chdir=$HOME/twincare/study/code --wrap=source ~/twincare/venv/bin/activate && python -I driver.py 3",
+   "t": "2026-11-16 19:34"
+  },
+  {
+   "round": 3,
+   "job": "51373555",
+   "args": "--job-name=tc-final-shift --partition=gpu-l40,gpu-a100,gpu-h100 --gres=gpu:1 --output=$HOME/twincare/study/run/logs/%x-%j.out --chdir=$HOME/twincare/study/code --cpus-per-task=16 --mem=128G --time=16:00:00 --wrap=source ~/twincare/venv/bin/activate && python -I shift.py ens-cfa4349f",
+   "t": "2026-11-16 19:53"
+  },
+  {
+   "round": 3,
+   "job": "51373556",
+   "args": "--job-name=tc-final --partition=gpu-l40,gpu-a100,gpu-h100 --gres=gpu:1 --output=$HOME/twincare/study/run/logs/%x-%j.out --chdir=$HOME/twincare/study/code --cpus-per-task=16 --mem=128G --time=16:00:00 --dependency=afterok:51373555 --wrap=source ~/twincare/venv/bin/activate && TC_FINAL=1 python -I final.py",
+   "t": "2026-11-16 19:53"
+  },
+  {
+   "round": 3,
+   "job": "51373557",
+   "args": "--job-name=tc-figs --partition=cpu2022-bf24,cpu2021-bf24 --output=$HOME/twincare/study/run/logs/%x-%j.out --chdir=$HOME/twincare/study/code --cpus-per-task=4 --mem=32G --time=02:00:00 --dependency=afterok:51373556 --wrap=source ~/twincare/venv/bin/activate && python -I figs.py && python -I esp32.py",
+   "t": "2026-11-16 19:53"
+  }
+ ],
+ "baselines": {
+  "macgb": "hgb-dfb770a0",
+  "curmap": "hgb-cafba148",
+  "shuffle": "lgb-f0abeaf8"
+ },
+ "arrays": {
+  "0": [
+   "51372487",
+   "51372488",
+   "51372895"
+  ],
+  "1": [
+   "51373225",
+   "51373226"
+  ],
+  "2": [
+   "51373363",
+   "51373364"
+  ]
+ },
+ "shuffle_auroc": 0.49887546486278533,
+ "stop_reason": "two rounds in a row without an accepted candidate"
+}
