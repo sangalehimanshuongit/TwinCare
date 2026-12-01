@@ -1,0 +1,17 @@
+== 1. Compile the guard before and after the 26 Nov fix, and check the page's copy
+cc -O2 -Wall -Wextra tests/vt05/src_before/guard.c: ok, warnings 0
+cc -O2 -Wall -Wextra tests/vt05/src_fixed/guard.c: ok, warnings 0
+before guard: JavaScript copy matches compiled C on 40,009 of 40,009 commands
+fixed  guard: JavaScript copy matches compiled C on 40,009 of 40,009 commands
+
+== 2. VT-05 second run: 40,009 commands and 6 probes
+compiler warnings: before 0, fixed 0, board header 0
+seed 501, fixed guard: 5,030 of 5,030 unsafe refused, 4,979 of 4,979 safe passed
+seed 2611: fixed refused 5,508 of 5,508 unsafe | old guard refused 5,125 of 5,508
+seed 2612: fixed refused 5,415 of 5,415 unsafe | old guard refused 5,057 of 5,415
+seed 2613: fixed refused 5,490 of 5,490 unsafe | old guard refused 5,117 of 5,490
+old guard let 1,114 unsafe commands through; fixed guard let 0 through
+verdict: PASS
+
+== 3. Compile the board firmware for the ESP32-S3 (PlatformIO, sketch v2.1)
+skipped here: PlatformIO is not installed on this machine (CI runs it)

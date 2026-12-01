@@ -39,7 +39,7 @@ static GuardResult guard_check(Guard *g, const Command *c, uint32_t now_ms) {
     if (c->session != g->session) r = G_WRONG_SESSION;
     else if (g->has_last && c->id <= g->last_id) r = G_DUPLICATE;
     else if (now_ms < c->issued_ms || now_ms - c->issued_ms > g->freshness_ms) r = G_STALE;
-    else if (c->dose < g->min || c->dose > g->max) r = G_OUT_OF_LIMIT;
+    else if (!(c->dose >= g->min && c->dose <= g->max)) r = G_OUT_OF_LIMIT;   /* also refuses a dose that is not a number */
     else {
         float step = c->dose - g->current;
         if (step < 0) step = -step;

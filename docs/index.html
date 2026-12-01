@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinCare bench record</title>
+<meta name="description" content="Bench photos, raw logs and rerunnable tests for the TwinCare dose cut-off, ENGG 501 Team 11, Fall 2026.">
+<style>
+:root { --bg:#fbfbf9; --ink:#1d232b; --muted:#5b6573; --line:#d9dcd6; --card:#ffffff; --accent:#1f5f8b; --ok:#1d7a46; --bad:#b3261e; --code:#f1f2ee; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171b; --ink:#e6e8eb; --muted:#9aa4b0; --line:#2c323a; --card:#1b1f24; --accent:#7fb3d9; --ok:#5cc28a; --bad:#ef7a72; --code:#20252b; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width:860px; margin:0 auto; padding:28px 16px 60px; }
+h1 { font-size:1.7rem; margin:0 0 4px; } h2 { font-size:1.2rem; margin:40px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+.sub { color:var(--muted); margin:0 0 18px; }
+a { color:var(--accent); }
+.results { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:18px 0; }
+.res { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+.res b { display:block; font-size:1.35rem; } .res span { color:var(--muted); font-size:.92rem; }
+pre { background:var(--code); border:1px solid var(--line); border-radius:6px; padding:12px; overflow-x:auto; font-size:.82rem; line-height:1.45; white-space:pre-wrap; }
+code { font-family:ui-monospace, Menlo, Consolas, monospace; }
+.demo { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+.demo label { font-weight:600; } .demo input { font:inherit; padding:6px 8px; width:9em; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); }
+.demo button { font:inherit; padding:5px 10px; margin:4px 4px 0 0; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); cursor:pointer; }
+.verdicts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.verdict { border:1px solid var(--line); border-radius:6px; padding:10px; } .verdict small { color:var(--muted); display:block; }
+.pass { color:var(--ok); font-weight:700; } .refuse { color:var(--bad); font-weight:700; }
+.passed-bad { color:var(--bad); font-weight:700; }
+svg text { fill:var(--muted); font-size:11px; } svg .axis { stroke:var(--line); } svg .limit { stroke:var(--bad); stroke-dasharray:4 3; } svg .gap { stroke:var(--muted); stroke-dasharray:2 3; } svg .dot { fill:var(--accent); }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
+figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+figure img { width:100%; height:200px; object-fit:cover; display:block; cursor:zoom-in; }
+figcaption { padding:8px 10px; font-size:.88rem; color:var(--muted); }
+ul.limits li { margin-bottom:6px; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; } td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+footer { margin-top:40px; color:var(--muted); font-size:.88rem; }
+dialog { border:none; padding:0; max-width:95vw; background:transparent; } dialog img { max-width:95vw; max-height:90vh; display:block; } dialog::backdrop { background:rgba(0,0,0,.8); }
+</style>
+</head>
+<body>
+<main>
+<h1>TwinCare dose cut-off: bench and test record</h1>
+<p class="sub">ENGG 501 capstone, Team 11, Fall 2026. Photos from the bench, the raw logs, and tests you can rerun.</p>
+
+<p>TwinCare forecasts a patient's blood pressure while a clinician adjusts a drug that raises it. If a dose command is wrong or out of date, the device must stop it before it reaches the infusion pump. Two parts do that: a watchdog circuit that cuts the dose signal if the firmware stops, and a guard in the firmware that checks every command. This page holds the evidence for both.</p>
+
+<div class="results">
+  <div class="res"><b>50 of 50</b><span>forced faults cut, each within 66 ms (24 Nov)</span></div>
+  <div class="res"><b>10 hours</b><span>running with no false cut (24 to 25 Nov)</span></div>
+  <div class="res"><b>0 of 21,443</b><span>unsafe commands let through by the fixed guard (26 Nov)</span></div>
+</div>
+
+<h2>1. The code compiles and the tests pass</h2>
+<p>Every change to this repository runs the same three steps on a GitHub server: compile the guard in C, rerun the 40,009-command guard test, and compile the board firmware for the ESP32-S3. The output below is from the latest run (<span id="ci-meta">loading</span>).</p>
+<p><a id="ci-badge-link" href="#"><img id="ci-badge" alt="build status" src="" style="display:none"></a></p>
+<pre id="ci-log">loading the latest run…</pre>
+<p>Run it yourself: <code>bash tools/ci_steps.sh</code> from the repository root (needs Python 3, Node and a C compiler).</p>
+
+<h2>2. Try the guard</h2>
+<p>On 4 Nov a probe found that the guard's limit check let a dose through if the dose was not a number. The old check refused a dose below the minimum or above the maximum, and "not a number" is neither. On 26 Nov the check was rewritten to accept a dose only inside both limits. Send one dose to both versions below. The current dose is 0.05, the limits are 0 to 0.5, and the largest allowed step is 0.03 (µg/kg/min).</p>
+<div class="demo">
+  <label for="dose">Dose</label> <input id="dose" value="nan" aria-describedby="dose-help">
+  <div id="dose-help">
+    <button data-d="0.07">0.07 (legal step)</button><button data-d="0.6">0.6 (over the limit)</button><button data-d="-1">-1 (below)</button><button data-d="nan">not a number</button><button data-d="inf">infinity</button>
+  </div>
+  <div class="verdicts">
+    <div class="verdict"><small>Before 26 Nov: <code>dose &lt; min || dose &gt; max</code></small><span id="v-before"></span></div>
+    <div class="verdict"><small>After 26 Nov: <code>!(dose &gt;= min &amp;&amp; dose &lt;= max)</code></small><span id="v-after"></span></div>
+  </div>
+  <p style="font-size:.88rem;color:var(--muted);margin:10px 0 0">This runs a JavaScript copy of <code>guard_check()</code> in your browser. Step 1 above checks that the copy gives the same answer as the compiled C on all 40,009 test commands. Source: <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/firmware/guard.c">firmware/guard.c</a>.</p>
+</div>
+
+<h2>3. The cut on the bench</h2>
+<p>The firmware sends a steady pulse to a watchdog chip. If the pulse stops, the chip cuts the dose signal. The cut must come later than a normal gap between pulses (40 ms) and sooner than our limit (100 ms). The timing capacitor puts it at about 65 ms. Each dot below is one forced fault from the 24 Nov log.</p>
+<svg id="cuts" viewBox="0 0 820 220" role="img" aria-label="Cut times of 50 forced faults, all between 65.1 and 65.2 ms, under the 100 ms limit"></svg>
+<p id="cut-summary"></p>
+<p>That night the circuit ran for 10 hours with the pulse running. The last line of the log reads:</p>
+<pre id="soak-line">loading…</pre>
+<p>Raw logs: <a href="data/cut50_2026-11-24.log">cut50_2026-11-24.log</a>, <a href="data/soak_2026-11-24.log">soak_2026-11-24.log</a>.</p>
+
+<h2>4. Photos</h2>
+<p>Select a photo to enlarge it.</p>
+<div class="gallery" id="gallery"></div>
+
+<h2>5. What these runs do not show</h2>
+<ul class="limits">
+  <li>The board timed its own cuts. A separate instrument times the formal test in Winter 2027.</li>
+  <li>The guard test ran on a laptop build. The board runs the fix only after its next flash.</li>
+  <li>The guard here holds five of the twelve designed rules. The test of record covers all twelve in January 2027.</li>
+  <li>None of this is a clinical result. The patient is software.</li>
+</ul>
+
+<h2>6. Files</h2>
+<table>
+  <tr><th>What</th><th>Where</th></tr>
+  <tr><td>Guard, current</td><td><a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/firmware/guard.c">firmware/guard.c</a></td></tr>
+  <tr><td>Guard test (VT-05 second run)</td><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05">tests/vt05/</a></td></tr>
+  <tr><td>Board firmware, sketch v2.1</td><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board">firmware/board/</a></td></tr>
+  <tr><td>Checks the page runs</td><td><a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/tools/ci_steps.sh">tools/ci_steps.sh</a></td></tr>
+</table>
+
+<footer>Photos were taken at the bench. Logs are the raw serial output, recorded by a host script over USB. The code was drafted with an AI assistant from written specifications, then reviewed, run and corrected by the team.</footer>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+<script src="guard.js"></script>
+<script>
+const PHOTOS = [
+  ["01_solder", "14 Nov. The watchdog chip soldered to its adapter board."],
+  ["02_standalone", "14 Nov. The watchdog chip tested on its own before wiring to the board."],
+  ["03_standalone_scope", "14 Nov. Standalone test: the reset output with no pulse at the input."],
+  ["04_overview", "19 Nov. ESP32-S3 board and the watchdog adapter on the breadboard."],
+  ["05_caps", "19 Nov. The timing capacitors that set the cut time."],
+  ["06_wdi50hz", "19 Nov. The firmware pulse to the watchdog: 50 Hz, one every 20 ms."],
+  ["07_dose1khz", "19 Nov. The dose signal: 1 kHz at 50 % duty."],
+  ["08_arm", "19 Nov. The arm pulse that resets the cut latch: 50.5 µs wide."],
+  ["09_cut", "19 Nov. A forced fault: the dose signal stops and stays low."],
+  ["10_amber", "19 Nov. Amber light on: dose path live."],
+  ["11_tripped", "25 Nov. Cut tripped: amber off, red on."],
+  ["12_wide", "19 Nov. The full circuit after transport, powered."],
+  ["13_cut_flash", "25 Nov. The red indicator flashing after a cut.", "gif"],
+];
+const gal = document.getElementById("gallery"), zoom = document.getElementById("zoom");
+for (const [f, cap, ext] of PHOTOS) {
+  const fig = document.createElement("figure"), img = document.createElement("img"), fc = document.createElement("figcaption");
+  img.src = `img/${f}.${ext || "jpg"}`; img.alt = cap; img.loading = "lazy"; fc.textContent = cap;
+  img.onclick = () => { zoom.querySelector("img").src = img.src; zoom.showModal(); };
+  fig.append(img, fc); gal.append(fig);
+}
+zoom.onclick = () => zoom.close();
+
+// Guard demo
+const NAMES = TwinGuard.NAMES;
+function parseDose(s) { s = s.trim().toLowerCase(); if (s === "nan") return NaN; if (s === "inf" || s === "infinity") return Infinity; if (s === "-inf") return -Infinity; return Number(s); }
+function verdict(fixed, d) {
+  const g = TwinGuard.newGuard(), r = TwinGuard.check(g, { id: 1, session: 42, dose: d, issued_ms: 20000 }, 20000, fixed);
+  const unsafe = !(d >= 0 && d <= 0.5) || Math.abs(d - 0.05) > 0.03 + 1e-6;
+  if (r === 0) return `<span class="${unsafe ? "passed-bad" : "pass"}">passed</span>${unsafe ? " (unsafe dose reached the pump)" : ""}`;
+  return `<span class="refuse">refused</span>: ${NAMES[r]}`;
+}
+function show() {
+  const d = parseDose(document.getElementById("dose").value);
+  document.getElementById("v-before").innerHTML = verdict(false, d);
+  document.getElementById("v-after").innerHTML = verdict(true, d);
+}
+document.getElementById("dose").addEventListener("input", show);
+document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { document.getElementById("dose").value = b.dataset.d; show(); });
+show();
+
+// CI output
+fetch("data/ci_log.txt").then(r => r.text()).then(t => document.getElementById("ci-log").textContent = t.trim()).catch(() => {});
+fetch("data/ci.json").then(r => r.json()).then(j => {
+  document.getElementById("ci-meta").textContent = `${j.run}, commit ${j.commit}, ${j.date}`;
+  if (j.url) { const b = document.getElementById("ci-badge"); b.src = j.badge; b.style.display = "inline"; document.getElementById("ci-badge-link").href = j.url; }
+}).catch(() => {});
+
+// Bench cuts
+fetch("data/cut50_2026-11-24.log").then(r => r.text()).then(t => {
+  const ms = [...t.matchAll(/DOSE_OUT low after ([0-9.]+) ms/g)].map(m => +m[1]);
+  const svg = document.getElementById("cuts"), W = 820, H = 220, L = 50, Rr = 20, T = 15, B = 30;
+  const y = v => T + (H - T - B) * (1 - v / 110), x = i => L + (W - L - Rr) * (i + 0.5) / ms.length;
+  let s = `<line class="axis" x1="${L}" y1="${y(0)}" x2="${W - Rr}" y2="${y(0)}"/>`;
+  for (const v of [0, 20, 40, 60, 80, 100]) s += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  s += `<line class="limit" x1="${L}" y1="${y(100)}" x2="${W - Rr}" y2="${y(100)}"/><text x="${W - Rr}" y="${y(100) - 5}" text-anchor="end">100 ms limit</text>`;
+  s += `<line class="gap" x1="${L}" y1="${y(40.4)}" x2="${W - Rr}" y2="${y(40.4)}"/><text x="${W - Rr}" y="${y(40.4) - 5}" text-anchor="end">longest normal gap, 40 ms</text>`;
+  ms.forEach((v, i) => s += `<circle class="dot" cx="${x(i)}" cy="${y(v)}" r="3.5"><title>Fault ${i + 1}: ${v} ms</title></circle>`);
+  s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle">forced fault, 1 to ${ms.length}</text><text x="14" y="${(H) / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle">cut time (ms)</text>`;
+  svg.innerHTML = s;
+  document.getElementById("cut-summary").textContent = `${ms.length} cuts read from the log, from ${Math.min(...ms)} to ${Math.max(...ms)} ms.`;
+});
+fetch("data/soak_2026-11-24.log").then(r => r.text()).then(t => {
+  const line = t.split("\n").find(l => l.includes("# soak end"));
+  document.getElementById("soak-line").textContent = line || "";
+});
+</script>
+</body>
+</html>

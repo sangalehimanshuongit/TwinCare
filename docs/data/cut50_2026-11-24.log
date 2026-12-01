@@ -1,0 +1,203 @@
+2026-11-24T17:45:58 # open /dev/cu.usbmodem5C940495771
+2026-11-24T17:46:00 > c
+2026-11-24T17:46:02 ARM pulse sent
+2026-11-24T17:46:02 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:02 PASS
+2026-11-24T17:46:02 > c
+2026-11-24T17:46:05 ARM pulse sent
+2026-11-24T17:46:05 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:05 PASS
+2026-11-24T17:46:05 > c
+2026-11-24T17:46:07 ARM pulse sent
+2026-11-24T17:46:07 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:07 PASS
+2026-11-24T17:46:07 > c
+2026-11-24T17:46:10 ARM pulse sent
+2026-11-24T17:46:10 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:10 PASS
+2026-11-24T17:46:10 > c
+2026-11-24T17:46:12 ARM pulse sent
+2026-11-24T17:46:12 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:12 PASS
+2026-11-24T17:46:12 > c
+2026-11-24T17:46:15 ARM pulse sent
+2026-11-24T17:46:15 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:15 PASS
+2026-11-24T17:46:15 > c
+2026-11-24T17:46:17 ARM pulse sent
+2026-11-24T17:46:17 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:17 PASS
+2026-11-24T17:46:17 > c
+2026-11-24T17:46:20 ARM pulse sent
+2026-11-24T17:46:20 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:20 PASS
+2026-11-24T17:46:20 > c
+2026-11-24T17:46:22 ARM pulse sent
+2026-11-24T17:46:22 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:22 PASS
+2026-11-24T17:46:22 > c
+2026-11-24T17:46:25 ARM pulse sent
+2026-11-24T17:46:25 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:25 PASS
+2026-11-24T17:46:25 > c
+2026-11-24T17:46:28 ARM pulse sent
+2026-11-24T17:46:28 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:28 PASS
+2026-11-24T17:46:28 > c
+2026-11-24T17:46:30 ARM pulse sent
+2026-11-24T17:46:30 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:30 PASS
+2026-11-24T17:46:30 > c
+2026-11-24T17:46:33 ARM pulse sent
+2026-11-24T17:46:33 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:33 PASS
+2026-11-24T17:46:33 > c
+2026-11-24T17:46:35 ARM pulse sent
+2026-11-24T17:46:35 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:35 PASS
+2026-11-24T17:46:35 > c
+2026-11-24T17:46:38 ARM pulse sent
+2026-11-24T17:46:38 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:38 PASS
+2026-11-24T17:46:38 > c
+2026-11-24T17:46:40 ARM pulse sent
+2026-11-24T17:46:40 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:40 PASS
+2026-11-24T17:46:40 > c
+2026-11-24T17:46:43 ARM pulse sent
+2026-11-24T17:46:43 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:43 PASS
+2026-11-24T17:46:43 > c
+2026-11-24T17:46:45 ARM pulse sent
+2026-11-24T17:46:45 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:45 PASS
+2026-11-24T17:46:45 > c
+2026-11-24T17:46:48 ARM pulse sent
+2026-11-24T17:46:48 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:48 PASS
+2026-11-24T17:46:48 > c
+2026-11-24T17:46:50 ARM pulse sent
+2026-11-24T17:46:50 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:50 PASS
+2026-11-24T17:46:50 > c
+2026-11-24T17:46:53 ARM pulse sent
+2026-11-24T17:46:53 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:53 PASS
+2026-11-24T17:46:53 > c
+2026-11-24T17:46:55 ARM pulse sent
+2026-11-24T17:46:55 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:55 PASS
+2026-11-24T17:46:55 > c
+2026-11-24T17:46:58 ARM pulse sent
+2026-11-24T17:46:58 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:46:58 PASS
+2026-11-24T17:46:58 > c
+2026-11-24T17:47:00 ARM pulse sent
+2026-11-24T17:47:00 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:00 PASS
+2026-11-24T17:47:00 > c
+2026-11-24T17:47:03 ARM pulse sent
+2026-11-24T17:47:03 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:03 PASS
+2026-11-24T17:47:03 > c
+2026-11-24T17:47:05 ARM pulse sent
+2026-11-24T17:47:05 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:05 PASS
+2026-11-24T17:47:05 > c
+2026-11-24T17:47:08 ARM pulse sent
+2026-11-24T17:47:08 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:08 PASS
+2026-11-24T17:47:08 > c
+2026-11-24T17:47:10 ARM pulse sent
+2026-11-24T17:47:10 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:10 PASS
+2026-11-24T17:47:10 > c
+2026-11-24T17:47:13 ARM pulse sent
+2026-11-24T17:47:13 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:13 PASS
+2026-11-24T17:47:13 > c
+2026-11-24T17:47:15 ARM pulse sent
+2026-11-24T17:47:15 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:15 PASS
+2026-11-24T17:47:15 > c
+2026-11-24T17:47:18 ARM pulse sent
+2026-11-24T17:47:18 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:18 PASS
+2026-11-24T17:47:18 > c
+2026-11-24T17:47:20 ARM pulse sent
+2026-11-24T17:47:20 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:20 PASS
+2026-11-24T17:47:20 > c
+2026-11-24T17:47:23 ARM pulse sent
+2026-11-24T17:47:23 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:23 PASS
+2026-11-24T17:47:23 > c
+2026-11-24T17:47:25 ARM pulse sent
+2026-11-24T17:47:25 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:25 PASS
+2026-11-24T17:47:25 > c
+2026-11-24T17:47:28 ARM pulse sent
+2026-11-24T17:47:28 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:28 PASS
+2026-11-24T17:47:28 > c
+2026-11-24T17:47:31 ARM pulse sent
+2026-11-24T17:47:31 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:31 PASS
+2026-11-24T17:47:31 > c
+2026-11-24T17:47:33 ARM pulse sent
+2026-11-24T17:47:33 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:33 PASS
+2026-11-24T17:47:33 > c
+2026-11-24T17:47:36 ARM pulse sent
+2026-11-24T17:47:36 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:36 PASS
+2026-11-24T17:47:36 > c
+2026-11-24T17:47:38 ARM pulse sent
+2026-11-24T17:47:38 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:38 PASS
+2026-11-24T17:47:38 > c
+2026-11-24T17:47:41 ARM pulse sent
+2026-11-24T17:47:41 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:41 PASS
+2026-11-24T17:47:41 > c
+2026-11-24T17:47:43 ARM pulse sent
+2026-11-24T17:47:43 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:43 PASS
+2026-11-24T17:47:43 > c
+2026-11-24T17:47:46 ARM pulse sent
+2026-11-24T17:47:46 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:46 PASS
+2026-11-24T17:47:46 > c
+2026-11-24T17:47:48 ARM pulse sent
+2026-11-24T17:47:48 cut test: WDO_N low after 65.1 ms, DOSE_OUT low after 65.1 ms, cut held after restart: yes
+2026-11-24T17:47:48 PASS
+2026-11-24T17:47:48 > c
+2026-11-24T17:47:51 ARM pulse sent
+2026-11-24T17:47:51 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:51 PASS
+2026-11-24T17:47:51 > c
+2026-11-24T17:47:53 ARM pulse sent
+2026-11-24T17:47:53 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:53 PASS
+2026-11-24T17:47:53 > c
+2026-11-24T17:47:56 ARM pulse sent
+2026-11-24T17:47:56 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:47:56 PASS
+2026-11-24T17:47:56 > c
+2026-11-24T17:47:58 ARM pulse sent
+2026-11-24T17:47:58 cut test: WDO_N low after 65.1 ms, DOSE_OUT low after 65.1 ms, cut held after restart: yes
+2026-11-24T17:47:58 PASS
+2026-11-24T17:47:58 > c
+2026-11-24T17:48:01 ARM pulse sent
+2026-11-24T17:48:01 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:48:01 PASS
+2026-11-24T17:48:01 > c
+2026-11-24T17:48:03 ARM pulse sent
+2026-11-24T17:48:03 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:48:03 PASS
+2026-11-24T17:48:03 > c
+2026-11-24T17:48:06 ARM pulse sent
+2026-11-24T17:48:06 cut test: WDO_N low after 65.2 ms, DOSE_OUT low after 65.2 ms, cut held after restart: yes
+2026-11-24T17:48:06 PASS
+2026-11-24T17:48:06 > s
+2026-11-24T17:48:08 WDI running | dose cmd off | WDO_N 1 | OVR_N 1 | DOSE_OUT duty 0 % | faults 51
