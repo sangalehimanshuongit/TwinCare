@@ -1,0 +1,411 @@
+{
+ "label": "desktop simulation",
+ "protocol": "PROTOCOL_3.md",
+ "started": "26 November 2026, 18:17:02 CST",
+ "n_patients": 1000,
+ "pop_seed": 501013,
+ "split": "calibration = even patient index (500), test = odd patient index (500)",
+ "band_rule": "[forecast + q10, forecast + q90], q10 and q90 of pooled signed errors (truth minus forecast) on the calibration half",
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20261126,
+  "unit": "test-half patient",
+  "calibration": "held fixed"
+ },
+ "reading_rule": "coverage 70 to 90 % with the whole 95 % interval inside 70 to 90 % meets the VT-04 window; otherwise does not. Not VT-04.",
+ "replica_check_flights": 20,
+ "reproduction": {
+  "off": {
+   "twin": 1.827,
+   "noslope": 1.787,
+   "nochange": 1.752,
+   "n_forecasts": 433710
+  },
+  "on": {
+   "twin": 6.2,
+   "noslope": 4.491,
+   "nochange": 5.184,
+   "n_forecasts": 433676
+  }
+ },
+ "reproduction_match_2dp": true,
+ "primary": {
+  "off|twin": {
+   "coverage": 0.8073,
+   "ci95": [
+    0.8034,
+    0.8113
+   ],
+   "n_pairs": 216846,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -1.065,
+   "q90": 3.806,
+   "width": 4.871
+  },
+  "off|noslope": {
+   "coverage": 0.8087,
+   "ci95": [
+    0.8029,
+    0.8142
+   ],
+   "n_pairs": 216846,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -3.86,
+   "q90": 2.308,
+   "width": 6.168
+  },
+  "on|twin": {
+   "coverage": 0.8058,
+   "ci95": [
+    0.7988,
+    0.8131
+   ],
+   "n_pairs": 216836,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -6.243,
+   "q90": 12.7,
+   "width": 18.944
+  },
+  "on|noslope": {
+   "coverage": 0.8053,
+   "ci95": [
+    0.798,
+    0.8122
+   ],
+   "n_pairs": 216836,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -7.67,
+   "q90": 6.613,
+   "width": 14.283
+  }
+ },
+ "cross_setting": {
+  "off->on|twin": {
+   "coverage": 0.2854,
+   "ci95": [
+    0.2796,
+    0.2907
+   ],
+   "n_pairs": 216836,
+   "n_patients": 500,
+   "reading": "does not",
+   "q10": -1.065,
+   "q90": 3.806,
+   "width": 4.871
+  },
+  "off->on|noslope": {
+   "coverage": 0.4477,
+   "ci95": [
+    0.4402,
+    0.455
+   ],
+   "n_pairs": 216836,
+   "n_patients": 500,
+   "reading": "does not",
+   "q10": -3.86,
+   "q90": 2.308,
+   "width": 6.168
+  }
+ },
+ "by_scenario": {
+  "off|ramp|twin": {
+   "coverage": 0.8021,
+   "ci95": [
+    0.7961,
+    0.8076
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -1.202,
+   "q90": 0.984,
+   "width": 2.186
+  },
+  "off|ramp|noslope": {
+   "coverage": 0.802,
+   "ci95": [
+    0.7925,
+    0.8112
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -3.86,
+   "q90": 0.213,
+   "width": 4.073
+  },
+  "off|sudden|twin": {
+   "coverage": 0.8106,
+   "ci95": [
+    0.8043,
+    0.8166
+   ],
+   "n_pairs": 54997,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -0.634,
+   "q90": 1.077,
+   "width": 1.711
+  },
+  "off|sudden|noslope": {
+   "coverage": 0.8073,
+   "ci95": [
+    0.7994,
+    0.8147
+   ],
+   "n_pairs": 54997,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -3.193,
+   "q90": 0.286,
+   "width": 3.479
+  },
+  "off|transient|twin": {
+   "coverage": 0.8125,
+   "ci95": [
+    0.8035,
+    0.8211
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -0.924,
+   "q90": 4.988,
+   "width": 5.912
+  },
+  "off|transient|noslope": {
+   "coverage": 0.8169,
+   "ci95": [
+    0.8069,
+    0.8276
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -5.238,
+   "q90": 4.404,
+   "width": 9.642
+  },
+  "off|faults|twin": {
+   "coverage": 0.8051,
+   "ci95": [
+    0.8004,
+    0.8097
+   ],
+   "n_pairs": 51849,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -1.185,
+   "q90": 10.611,
+   "width": 11.795
+  },
+  "off|faults|noslope": {
+   "coverage": 0.8073,
+   "ci95": [
+    0.799,
+    0.8159
+   ],
+   "n_pairs": 51849,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -3.501,
+   "q90": 6.025,
+   "width": 9.525
+  },
+  "on|ramp|twin": {
+   "coverage": 0.8038,
+   "ci95": [
+    0.7944,
+    0.8131
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -6.357,
+   "q90": 11.137,
+   "width": 17.495
+  },
+  "on|ramp|noslope": {
+   "coverage": 0.8044,
+   "ci95": [
+    0.7948,
+    0.8133
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -7.63,
+   "q90": 5.09,
+   "width": 12.72
+  },
+  "on|sudden|twin": {
+   "coverage": 0.809,
+   "ci95": [
+    0.8017,
+    0.8164
+   ],
+   "n_pairs": 54989,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -7.003,
+   "q90": 12.413,
+   "width": 19.416
+  },
+  "on|sudden|noslope": {
+   "coverage": 0.8039,
+   "ci95": [
+    0.7957,
+    0.8122
+   ],
+   "n_pairs": 54989,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -8.16,
+   "q90": 5.525,
+   "width": 13.686
+  },
+  "on|transient|twin": {
+   "coverage": 0.802,
+   "ci95": [
+    0.7926,
+    0.8113
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -6.008,
+   "q90": 12.183,
+   "width": 18.192
+  },
+  "on|transient|noslope": {
+   "coverage": 0.8082,
+   "ci95": [
+    0.7999,
+    0.8164
+   ],
+   "n_pairs": 55000,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -8.04,
+   "q90": 7.682,
+   "width": 15.722
+  },
+  "on|faults|twin": {
+   "coverage": 0.8056,
+   "ci95": [
+    0.7979,
+    0.8129
+   ],
+   "n_pairs": 51847,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -5.567,
+   "q90": 14.971,
+   "width": 20.538
+  },
+  "on|faults|noslope": {
+   "coverage": 0.8073,
+   "ci95": [
+    0.7996,
+    0.8153
+   ],
+   "n_pairs": 51847,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window",
+   "q10": -6.935,
+   "q90": 8.027,
+   "width": 14.962
+  }
+ },
+ "subsets": {
+  "off|twin|after_step": {
+   "coverage": 0.5282,
+   "ci95": [
+    0.5203,
+    0.5362
+   ],
+   "n_pairs": 51043,
+   "n_patients": 500,
+   "reading": "does not"
+  },
+  "off|twin|other": {
+   "coverage": 0.8933,
+   "ci95": [
+    0.8909,
+    0.8954
+   ],
+   "n_pairs": 165803,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window"
+  },
+  "off|noslope|after_step": {
+   "coverage": 0.4976,
+   "ci95": [
+    0.4858,
+    0.5089
+   ],
+   "n_pairs": 51043,
+   "n_patients": 500,
+   "reading": "does not"
+  },
+  "off|noslope|other": {
+   "coverage": 0.9044,
+   "ci95": [
+    0.9019,
+    0.9066
+   ],
+   "n_pairs": 165803,
+   "n_patients": 500,
+   "reading": "does not"
+  },
+  "on|twin|after_step": {
+   "coverage": 0.7567,
+   "ci95": [
+    0.7493,
+    0.7644
+   ],
+   "n_pairs": 125731,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window"
+  },
+  "on|twin|other": {
+   "coverage": 0.8736,
+   "ci95": [
+    0.8676,
+    0.8792
+   ],
+   "n_pairs": 91105,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window"
+  },
+  "on|noslope|after_step": {
+   "coverage": 0.7658,
+   "ci95": [
+    0.7594,
+    0.7727
+   ],
+   "n_pairs": 125731,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window"
+  },
+  "on|noslope|other": {
+   "coverage": 0.8597,
+   "ci95": [
+    0.8533,
+    0.8662
+   ],
+   "n_pairs": 91105,
+   "n_patients": 500,
+   "reading": "meets the VT-04 window"
+  }
+ },
+ "share_pairs_after_step_test": {
+  "off": 0.2354,
+  "on": 0.5798
+ },
+ "run_seconds": 27.1
+}

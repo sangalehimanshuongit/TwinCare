@@ -1,0 +1,265 @@
+{
+ "label": "desktop simulation",
+ "protocol": "PROTOCOL_2.md",
+ "n_patients": 1000,
+ "pop_seed": 501013,
+ "patient_model": "virtual_patient.Patient (patient B code: line delay, line mixing, drug compartment, Emax on resistance, baroreflex)",
+ "twin": {
+  "K": 100.0,
+  "theta": 120.0,
+  "tau": 180.0,
+  "adapt": false,
+  "horizon_s": 300
+ },
+ "dosing": "bench.fly_approval path, delay 0, no recheck, twin rule at the twin values",
+ "replica_check_flights": 20,
+ "band80": "not defined in the code; not computed",
+ "gain_range": [
+  40.1,
+  249.9
+ ],
+ "conditions": {
+  "off": {
+   "n_forecasts": 433710,
+   "mae_twin": [
+    1.827,
+    1.807,
+    1.847
+   ],
+   "mae_noslope": [
+    1.787,
+    1.757,
+    1.818
+   ],
+   "mae_nochange": [
+    1.752,
+    1.731,
+    1.773
+   ],
+   "diff_twin_minus_nochange": [
+    0.075,
+    0.067,
+    0.083
+   ],
+   "diff_noslope_minus_nochange": [
+    0.035,
+    0.015,
+    0.055
+   ],
+   "bias_twin": [
+    -0.819,
+    -0.833,
+    -0.807
+   ],
+   "pooled_mae": {
+    "twin": 1.827,
+    "noslope": 1.787,
+    "nochange": 1.752
+   },
+   "share_patients_mae_le3": {
+    "twin": 0.991,
+    "noslope": 0.977
+   },
+   "per_patient_mae_twin_p5_p50_p95": [
+    1.46,
+    1.78,
+    2.34
+   ],
+   "by_scenario": {
+    "ramp": {
+     "n_patients": 1000,
+     "mae_twin": [
+      0.661,
+      0.647,
+      0.676
+     ],
+     "mae_noslope": [
+      1.216,
+      1.185,
+      1.25
+     ],
+     "mae_nochange": [
+      0.776,
+      0.759,
+      0.795
+     ]
+    },
+    "sudden": {
+     "n_patients": 1000,
+     "mae_twin": [
+      1.986,
+      1.953,
+      2.021
+     ],
+     "mae_noslope": [
+      1.407,
+      1.372,
+      1.443
+     ],
+     "mae_nochange": [
+      1.548,
+      1.517,
+      1.581
+     ]
+    },
+    "transient": {
+     "n_patients": 1000,
+     "mae_twin": [
+      2.032,
+      1.988,
+      2.078
+     ],
+     "mae_noslope": [
+      2.365,
+      2.305,
+      2.428
+     ],
+     "mae_nochange": [
+      1.996,
+      1.953,
+      2.041
+     ]
+    },
+    "faults": {
+     "n_patients": 1000,
+     "mae_twin": [
+      2.676,
+      2.654,
+      2.698
+     ],
+     "mae_noslope": [
+      2.183,
+      2.139,
+      2.222
+     ],
+     "mae_nochange": [
+      2.744,
+      2.722,
+      2.766
+     ]
+    }
+   }
+  },
+  "on": {
+   "n_forecasts": 433676,
+   "mae_twin": [
+    6.2,
+    6.125,
+    6.282
+   ],
+   "mae_noslope": [
+    4.491,
+    4.439,
+    4.545
+   ],
+   "mae_nochange": [
+    5.184,
+    5.107,
+    5.255
+   ],
+   "diff_twin_minus_nochange": [
+    1.015,
+    0.99,
+    1.041
+   ],
+   "diff_noslope_minus_nochange": [
+    -0.694,
+    -0.728,
+    -0.659
+   ],
+   "bias_twin": [
+    -2.664,
+    -2.701,
+    -2.626
+   ],
+   "pooled_mae": {
+    "twin": 6.2,
+    "noslope": 4.491,
+    "nochange": 5.184
+   },
+   "share_patients_mae_le3": {
+    "twin": 0.0,
+    "noslope": 0.019
+   },
+   "per_patient_mae_twin_p5_p50_p95": [
+    4.25,
+    6.2,
+    8.2
+   ],
+   "by_scenario": {
+    "ramp": {
+     "n_patients": 1000,
+     "mae_twin": [
+      5.542,
+      5.453,
+      5.634
+     ],
+     "mae_noslope": [
+      4.066,
+      4.008,
+      4.127
+     ],
+     "mae_nochange": [
+      4.543,
+      4.457,
+      4.628
+     ]
+    },
+    "sudden": {
+     "n_patients": 1000,
+     "mae_twin": [
+      6.442,
+      6.357,
+      6.532
+     ],
+     "mae_noslope": [
+      4.474,
+      4.414,
+      4.533
+     ],
+     "mae_nochange": [
+      5.232,
+      5.151,
+      5.315
+     ]
+    },
+    "transient": {
+     "n_patients": 1000,
+     "mae_twin": [
+      6.089,
+      5.993,
+      6.186
+     ],
+     "mae_noslope": [
+      4.827,
+      4.761,
+      4.893
+     ],
+     "mae_nochange": [
+      5.206,
+      5.122,
+      5.291
+     ]
+    },
+    "faults": {
+     "n_patients": 1000,
+     "mae_twin": [
+      6.759,
+      6.676,
+      6.847
+     ],
+     "mae_noslope": [
+      4.603,
+      4.538,
+      4.663
+     ],
+     "mae_nochange": [
+      5.791,
+      5.713,
+      5.866
+     ]
+    }
+   }
+  }
+ }
+}

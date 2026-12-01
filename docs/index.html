@@ -6,8 +6,8 @@
 <title>TwinCare bench record</title>
 <meta name="description" content="What TwinCare built, with bench logs, photos, a forecaster design study and tests you can rerun. ENGG 501 Team 11, Fall 2026.">
 <style>
-:root { --bg:#fbfbf9; --ink:#1d232b; --muted:#5b6573; --line:#d9dcd6; --card:#ffffff; --accent:#1f5f8b; --ok:#1d7a46; --bad:#b3261e; --code:#f1f2ee; --tag:#fff4d6; --tagink:#6b4e00; }
-@media (prefers-color-scheme: dark) { :root { --bg:#14171b; --ink:#e6e8eb; --muted:#9aa4b0; --line:#2c323a; --card:#1b1f24; --accent:#7fb3d9; --ok:#5cc28a; --bad:#ef7a72; --code:#20252b; --tag:#3a3220; --tagink:#f0d68a; } }
+:root { --bg:#fbfbf9; --ink:#1d232b; --muted:#5b6573; --line:#d9dcd6; --card:#ffffff; --accent:#1f5f8b; --ok:#1d7a46; --bad:#b3261e; --code:#f1f2ee; --tag:#fff4d6; --tagink:#6b4e00; --c2:#b8601f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171b; --ink:#e6e8eb; --muted:#9aa4b0; --line:#2c323a; --card:#1b1f24; --accent:#7fb3d9; --ok:#5cc28a; --bad:#ef7a72; --code:#20252b; --tag:#3a3220; --tagink:#f0d68a; --c2:#e8a06a; } }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 main { max-width:900px; margin:0 auto; padding:24px 16px 60px; }
@@ -36,10 +36,11 @@ pre { background:var(--code); border:1px solid var(--line); border-radius:6px; p
 .demo button { margin:4px 4px 0 0; }
 .verdicts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
 .verdict { border:1px solid var(--line); border-radius:6px; padding:10px; min-width:0; } .verdict small { color:var(--muted); display:block; }
-.pass { color:var(--ok); font-weight:700; } .refuse { color:var(--bad); font-weight:700; } .passed-bad { color:var(--bad); font-weight:700; }
+.pass { color:var(--ok); font-weight:700; } .refuse { color:var(--bad); font-weight:700; } .passed-bad { color:var(--bad); font-weight:700; } svg text.badt { fill:var(--bad); }
 .note { font-size:.88rem; color:var(--muted); margin:10px 0 0; }
 svg { width:100%; height:auto; display:block; }
-svg text { fill:var(--muted); font-size:11px; } svg .axis { stroke:var(--line); } svg .limit { stroke:var(--bad); stroke-dasharray:4 3; } svg .gap { stroke:var(--muted); stroke-dasharray:2 3; } svg .dot { fill:var(--accent); }
+svg text { fill:var(--muted); font-size:12px; } svg .ink { fill:var(--ink); font-weight:600; } svg .sm { font-size:11px; } svg .axis { stroke:var(--line); } svg .limit { stroke:var(--bad); stroke-dasharray:4 3; } svg .gap { stroke:var(--muted); stroke-dasharray:2 3; } svg .dot { fill:var(--accent); } svg .d2 { fill:var(--c2); } svg .window { fill:var(--ok); opacity:.09; } svg .track { fill:var(--line); opacity:.6; } svg .badf { fill:var(--bad); } svg .okbox { fill:none; stroke:var(--ok); stroke-width:2; } svg .curve { fill:none; stroke:var(--accent); stroke-width:2; } svg .curve2 { fill:none; stroke:var(--c2); stroke-width:2; } svg .soak { fill:none; stroke:var(--ok); stroke-width:2; } svg .target { fill:var(--ok); opacity:.12; } svg .ring { fill:var(--card); stroke:var(--accent); stroke-width:2; } svg .link { stroke:var(--muted); stroke-dasharray:2 3; }
+.chart { margin:14px 0 0; } .cap { font-size:.86rem; color:var(--muted); margin:4px 0 18px; }
 .tw { overflow-x:auto; }
 table { border-collapse:collapse; width:100%; font-size:.92rem; } td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
 td.n, th.n { text-align:right; } td.n { white-space:nowrap; }
@@ -61,7 +62,7 @@ dialog { border:none; padding:0; max-width:95vw; background:transparent; } dialo
 
 <h2 id="built" style="margin-top:20px">What was built</h2>
 <div class="cards">
-  <a class="card" href="#cut"><span class="what">Watchdog cut circuit</span><span class="num">50 of 50</span><span class="line">forced firmware stops cut in 65.1 to 65.2 ms. Limit 100 ms. Bench, 24 Nov 2026, timed by the board.</span><span class="go">Cut chart</span></a>
+  <a class="card" href="#cut"><span class="what">Watchdog cut circuit</span><span class="num">360 of 360</span><span class="line">forced firmware stops cut over three bench runs, 19 to 30 Nov 2026. Slowest 65.7 ms. Limit 100 ms. Timed by the board.</span><span class="go">Cut chart</span></a>
   <a class="card" href="#guard"><span class="what">Dose guard in C</span><span class="num">1 line</span><span class="line">fixes the guard. <code>!(dose&gt;=min &amp;&amp; dose&lt;=max)</code> now refuses a dose that is not a number.</span><span class="go">Try it, or read firmware/guard.c</span></a>
   <a class="card" href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05"><span class="what">Guard test harness, VT-05</span><span class="num">0 of 21,443</span><span class="line">unsafe commands passed the fixed guard, out of 40,009. The old guard passed 1,114 on the 30,000-command comparison set.</span><span class="go">tests/vt05/</span></a>
   <a class="card" href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board"><span class="what">Board firmware v2.1</span><span class="num">6.7 % RAM</span><span class="line">ESP32-S3 build with PlatformIO, run in CI on every push. Flash 9.6 %.</span><span class="go">firmware/board/</span></a>
@@ -101,14 +102,25 @@ python3 ml/forecaster_dryrun_v2.py</code></pre>
   </div>
   <p class="note">A JavaScript copy of <code>guard_check()</code> runs in your browser. CI checks it against the compiled C. Source: <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/firmware/guard.c">firmware/guard.c</a>.</p>
 </div>
+<svg id="guardbars" class="chart" role="img" aria-label="Unsafe commands let through: old guard 1,114, fixed guard on the desktop 0, board run 1 0 but the run failed, board run 2 0"></svg>
+<p class="cap">Unsafe commands each guard let through. Desktop rerun 30 Nov 2026 (30,000 and 40,009 commands), board runs 30 Nov 2026 (50,020 and 60,020 commands). Data: <a href="data/guard_counts.json">guard_counts.json</a>.</p>
 
 <h2 id="cut">3. The cut on the bench</h2>
-<p>The firmware pulses a watchdog chip. If the pulse stops, the chip cuts the dose signal. The cut must come after the longest normal gap (40 ms) and before our limit (100 ms). Each dot is one forced stop from the 24 Nov log.</p>
-<svg id="cuts" viewBox="0 0 820 220" role="img" aria-label="Cut times of 50 forced stops, all between 65.1 and 65.2 ms, under the 100 ms limit"></svg>
+<p>The firmware pulses a watchdog chip. If the pulse stops, the chip cuts the dose signal. The cut must come after the longest normal gap (40 ms) and before our limit (100 ms). Each dot is one forced stop.</p>
+<svg id="cutstrip" class="chart" role="img" aria-label="Cut times of 360 forced stops over three runs, all near 65.5 ms, inside the window from 40 to 100 ms"></svg>
+<p class="cap">Cut time of each forced stop, timed by the board: 19 Nov 2026 (n = 10, the log kept only the slowest, 65.68 ms), 24 Nov (n = 50) and 30 Nov (n = 300).</p>
+<svg id="cutzoom" class="chart" role="img" aria-label="Close view: 24 Nov cuts at 65.1 to 65.2 ms, 30 Nov cuts at 65.5 to 65.7 ms"></svg>
+<p class="cap">Close view in 0.1 ms steps, the resolution of the log: 24 Nov (n = 50) and 30 Nov (n = 300).</p>
 <p id="cut-summary"></p>
-<p id="soak">That night the circuit ran 10 hours with the pulse running. Last line of the log:</p>
+<p id="soak">On 24 Nov the circuit then ran 10 hours with the pulse running. Last line of the log:</p>
 <pre id="soak-line">loading</pre>
-<p>Raw logs: <a href="data/cut50_2026-11-24.log">cut50_2026-11-24.log</a>, <a href="data/soak_2026-11-24.log">soak_2026-11-24.log</a>.</p>
+<svg id="soakchart" class="chart" role="img" aria-label="Dose signal duty held at 50 % for all 600 one-minute readings of the 10 hour soak, with no cut"></svg>
+<p class="cap">Dose signal duty each minute of the 10 h soak, 24 to 25 Nov 2026, n = 600 readings. A false cut would drop it to 0 %.</p>
+<h3>Override switch S1</h3>
+<p>S1 lets a person hold the cut by hand. With the firmware frozen, the test re-armed the latch from firmware and checked whether the dose got through.</p>
+<svg id="ovr" class="chart" role="img" aria-label="S1 open: dose passed in 3 of 3 trials. S1 set to cut: dose passed in 0 of 10 trials"></svg>
+<p class="cap">Override trials, 30 Nov 2026, n = 13. With S1 open the firmware re-arm let the dose through, a known gap the custom board is designed to close.</p>
+<p>Raw logs: <a href="data/cut10_2026-11-19.csv">cut10_2026-11-19.csv</a>, <a href="data/cut50_2026-11-24.log">cut50_2026-11-24.log</a>, <a href="data/cut300_2026-11-30.log">cut300_2026-11-30.log</a>, <a href="data/soak_2026-11-24.log">soak_2026-11-24.log</a>, <a href="data/override_2026-11-30.log">override_2026-11-30.log</a>.</p>
 
 <h2 id="ml">4. ML forecaster</h2>
 <p><span class="tag">Design study, not a test of record</span></p>
@@ -116,6 +128,8 @@ python3 ml/forecaster_dryrun_v2.py</code></pre>
 
 <h3>Dry run on the simulated patient</h3>
 <p>450 simulated patient runs. Logistic regression warned 24 of 79 drops (30 %) 10 minutes ahead at 1.8 false alerts per hour. A plain MAP alarm warned 0 of 79. This checks the scoring code. <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/ml/forecaster_results_v2.json">forecaster_results_v2.json</a></p>
+<svg id="mldry" class="chart" role="img" aria-label="Dry run: logistic regression warned 24 of 79 drops, plain MAP alarm 0 of 79"></svg>
+<p class="cap">Drops warned 10 min ahead in the dry run, 14 Oct 2026, 150 test runs with n = 79 drops that could be warned.</p>
 
 <h3>ONNX conversion check</h3>
 <p>VitalDB open surgical records, 120 surgeries, 5,983 test windows. Each model gives the same predictions after conversion to ONNX, the file format the board can load. <a href="https://github.com/sangalehimanshuongit/TwinCare/blob/main/ml/onnx_check.json">onnx_check.json</a></p>
@@ -132,6 +146,15 @@ python3 ml/forecaster_dryrun_v2.py</code></pre>
   <tr><td>Final model</td><td class="n">57 %</td><td class="n">0.95</td></tr>
   <tr><td>Plain MAP alarm</td><td class="n">43 %</td><td class="n">0.77</td></tr>
 </table></div>
+<svg id="mlscatter" class="chart" role="img" aria-label="Operating curves: the forecaster warns more drops than the plain alarm at every false alert rate, and reaches 80 % only at 2.0 false alerts per hour"></svg>
+<p class="cap">The forecaster beats the plain alarm at every false-alert rate but needs 2.0 per hour for 80 %. Locked test, 16 Nov 2026, n = 945 drops in 669 operations.</p>
+<svg id="mlroc" class="chart" role="img" aria-label="ROC curves: forecaster AUROC 0.841, plain alarm 0.763"></svg>
+<p class="cap">The forecaster ranks risk better than the alarm: AUROC 0.841 against 0.763. Locked test, 16 Nov 2026, n = 118,722 one-minute windows.</p>
+<svg id="mlcal" class="chart" role="img" aria-label="Calibration: predicted risk tracks the observed rate in all ten bins, slope 0.97, ECE 0.005"></svg>
+<p class="cap">A predicted risk matches the observed rate: slope 0.97, ECE 0.005. Locked test, 16 Nov 2026, ten bins of about 11,872 windows.</p>
+<svg id="mlsearch" class="chart" role="img" aria-label="Model search: 59 candidates over three rounds, the round 0 ensemble was kept"></svg>
+<p class="cap">No later candidate beat the round 0 ensemble, so the search stopped after round 2. ARC cluster, 16 Nov 2026, n = 59 candidates scored on the tune set.</p>
+<p class="note">Median warning lead time 14.1 min (alarm 11.3 min). The per-drop lead times need the drop onsets, which stay on the cluster with the patient data, so no lead-time histogram is shown. Data: <a href="data/ml_eval.json">ml_eval.json</a>.</p>
 <ul>
   <li>AUROC 0.841 (95 % CI 0.828 to 0.854).</li>
   <li>The 80 % target needed 2.0 false alerts per hour, so DI-03 is not met.</li>
@@ -139,11 +162,33 @@ python3 ml/forecaster_dryrun_v2.py</code></pre>
 </ul>
 <p>Code, Slurm scripts and aggregate results: <a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/arc">ml/arc/</a>. No patient rows are published.</p>
 
-<h2 id="photos">5. Photos</h2>
+<h2 id="twin">5. Simulated patient, VT-21</h2>
+<p>The simulated patient must compute its own equation. VT-21 gave it one dose step and compared its pressure with a hand calculation at five times. Pass mark: 0.05 mmHg or less.</p>
+<svg id="vt21" class="chart" role="img" aria-label="Simulated pressure follows the hand calculation, largest difference 0.014 mmHg against a 0.05 mmHg pass mark"></svg>
+<p class="cap">VT-21 on a desktop build, 26 Nov 2026, n = 5 check times. Largest difference 0.014 mmHg, pass. Data: <a href="data/vt21_step_2026-11-26.json">vt21_step_2026-11-26.json</a>.</p>
+
+<h2 id="code">6. All code</h2>
+<div class="tw"><table>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/"><code>firmware/</code></a></td><td>Guard in C, simulated patient and their desktop checks</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/firmware/board/"><code>firmware/board/</code></a></td><td>ESP32-S3 board firmware v2.1, built by CI</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05/"><code>tests/vt05/</code></a></td><td>VT-05 guard harness: old against fixed guard on 40,009 commands</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tests/vt05b/"><code>tests/vt05b/</code></a></td><td>VT-05b: the guard on the board against the desktop build, runs 1 and 2</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tools/bench/"><code>tools/bench/</code></a></td><td>Serial scripts that wrote the cut and soak logs</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/tools/"><code>tools/</code></a></td><td>CI steps and the check of this page's guard copy against the C</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/hardware/safety-circuit-sim/"><code>hardware/safety-circuit-sim/</code></a></td><td>Timing model of the watchdog cut circuit</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/hardware/pcb-v0/"><code>hardware/pcb-v0/</code></a></td><td>Custom board layout generator and its 15-point self-check</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/"><code>ml/</code></a></td><td>Forecaster dry run and ONNX conversion check</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/ml/arc/"><code>ml/arc/</code></a></td><td>ARC cluster study: data prep, Slurm jobs, model search, locked test</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/studies/sweeps_2026-11-30/"><code>studies/sweeps_2026-11-30/</code></a></td><td>Dose step, delay and dosing rule sweeps on simulated patients</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/studies/twin_evidence_2026-11-26/"><code>studies/twin_evidence_2026-11-26/</code></a></td><td>Twin forecast checks on VitalDB and virtual patients</td></tr>
+  <tr><td><a href="https://github.com/sangalehimanshuongit/TwinCare/tree/main/reference/"><code>reference/</code></a></td><td>Python reference model the patient code is checked against</td></tr>
+</table></div>
+
+<h2 id="photos">7. Photos</h2>
 <p>Select a photo to enlarge it.</p>
 <div class="gallery" id="gallery"></div>
 
-<h2 id="limits">6. What these runs do not show</h2>
+<h2 id="limits">8. What these runs do not show</h2>
 <ul>
   <li>The board timed its own cuts. A separate instrument times the formal test in Winter 2027.</li>
   <li>The guard test ran on a laptop build. The board runs the fix after its next flash.</li>
@@ -212,19 +257,211 @@ fetch("data/ci.json").then(r => r.json()).then(j => {
   if (j.url) { const b = document.getElementById("ci-badge"); b.src = j.badge; b.style.display = "inline"; document.getElementById("ci-badge-link").href = j.url; }
 }).catch(() => {});
 
-// Bench cuts
-fetch("data/cut50_2026-11-24.log").then(r => r.text()).then(t => {
-  const ms = [...t.matchAll(/DOSE_OUT low after ([0-9.]+) ms/g)].map(m => +m[1]);
-  const svg = document.getElementById("cuts"), W = 820, H = 220, L = 50, Rr = 20, T = 15, B = 30;
-  const y = v => T + (H - T - B) * (1 - v / 110), x = i => L + (W - L - Rr) * (i + 0.5) / ms.length;
-  let s = `<line class="axis" x1="${L}" y1="${y(0)}" x2="${W - Rr}" y2="${y(0)}"/>`;
-  for (const v of [0, 20, 40, 60, 80, 100]) s += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-  s += `<line class="limit" x1="${L}" y1="${y(100)}" x2="${W - Rr}" y2="${y(100)}"/><text x="${W - Rr}" y="${y(100) - 5}" text-anchor="end">100 ms limit</text>`;
-  s += `<line class="gap" x1="${L}" y1="${y(40.4)}" x2="${W - Rr}" y2="${y(40.4)}"/><text x="${W - Rr}" y="${y(40.4) - 5}" text-anchor="end">longest normal gap, 40 ms</text>`;
-  ms.forEach((v, i) => s += `<circle class="dot" cx="${x(i)}" cy="${y(v)}" r="3.5"><title>Stop ${i + 1}: ${v} ms</title></circle>`);
-  s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle">forced stop, 1 to ${ms.length}</text><text x="14" y="${(H) / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle">cut time (ms)</text>`;
-  svg.innerHTML = s;
-  document.getElementById("cut-summary").textContent = `${ms.length} cuts read from the log, from ${Math.min(...ms)} to ${Math.max(...ms)} ms.`;
+// Charts are drawn at the width they are shown, so the text stays readable on a phone.
+const CHARTS = [];
+function chart(id, draw) {
+  const el = document.getElementById(id); if (!el) return;
+  const r = () => { const W = Math.max(280, Math.round(el.getBoundingClientRect().width) || 600), o = draw(W); el.setAttribute("viewBox", `0 0 ${W} ${o.h}`); el.innerHTML = o.s; };
+  CHARTS.push(r); r();
+}
+let resizeT; addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => CHARTS.forEach(f => f()), 120); });
+const fmt = n => n.toLocaleString("en-CA");
+const tx = (x, y, t, a = "start", c = "") => `<text x="${x}" y="${y}" text-anchor="${a}"${c ? ` class="${c}"` : ""}>${t}</text>`;
+const ln = (x1, y1, x2, y2, c) => `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+function wrap(t, W, px = 6.4) { const n = Math.floor(W / px), out = []; let l = ""; for (const w of t.split(" ")) { if (l && (l + " " + w).length > n) { out.push(l); l = w; } else l = l ? l + " " + w : w; } if (l) out.push(l); return out; }
+const jit = i => ((i * 0.6180339887) % 1) - 0.5;
+const getText = u => fetch(u).then(r => r.text()), getJSON = u => fetch(u).then(r => r.json());
+const cutsIn = t => [...t.matchAll(/DOSE_OUT low after ([0-9.]+) ms/g)].map(m => +m[1]);
+
+// Cut times, all forced stops
+Promise.all([getText("data/cut10_2026-11-19.csv"), getText("data/cut50_2026-11-24.log"), getText("data/cut300_2026-11-30.log")]).then(([c19, c24, c30]) => {
+  const row = c19.trim().split("\n").find(l => l.includes(",B9.2,")).split(","), slow19 = +row[7], n19 = +row[12].split("/")[0];
+  const m24 = cutsIn(c24), m30 = cutsIn(c30);
+  const runs = [["19 Nov", n19, [slow19], true], ["24 Nov", m24.length, m24, false], ["30 Nov", m30.length, m30, false]];
+  chart("cutstrip", W => {
+    const L = 64, R = 14, top = 30, rh = 46, base = top + rh * 3, H = base + 40, x = v => L + (W - L - R) * v / 110;
+    let s = `<rect class="window" x="${x(40.4)}" y="${top - 8}" width="${x(100) - x(40.4)}" height="${rh * 3 + 8}"/>`;
+    s += ln(x(40.4), top - 8, x(40.4), base, "gap") + tx(x(40.4), top - 13, "normal gap 40 ms", "middle", "sm");
+    s += ln(x(100), top - 8, x(100), base, "limit") + tx(x(100), top - 13, "limit 100 ms", "end", "sm");
+    runs.forEach(([d, n, ms, slowOnly], k) => {
+      const cy = top + rh * k + rh / 2;
+      s += tx(4, cy - 2, d, "start", "ink") + tx(4, cy + 13, `n = ${fmt(n)}`, "start", "sm");
+      if (slowOnly) { const X = x(ms[0]); s += `<path class="d2" d="M${X} ${cy - 7}L${X + 7} ${cy}L${X} ${cy + 7}L${X - 7} ${cy}Z"><title>19 Nov: slowest of 10 cuts, ${ms[0]} ms</title></path>` + tx(X + 11, cy + 4, "slowest of 10", "start", "sm"); }
+      else ms.forEach((v, i) => s += `<circle class="dot" opacity="${ms.length > 100 ? .35 : .6}" cx="${x(v)}" cy="${cy + jit(i) * 26}" r="3"><title>${d}, stop ${i + 1}: ${v} ms</title></circle>`);
+    });
+    s += ln(L, base, W - R, base, "axis");
+    for (let v = 0; v <= 100; v += 20) s += ln(x(v), base, x(v), base + 4, "axis") + tx(x(v), base + 17, v, "middle");
+    s += tx((L + W - R) / 2, H - 4, "cut time (ms)", "middle");
+    return { h: H, s };
+  });
+  const bins = [65.1, 65.2, 65.3, 65.4, 65.5, 65.6, 65.7], cnt = ms => bins.map(b => ms.filter(v => Math.abs(v - b) < 0.05).length);
+  const z = [["24 Nov", m24, cnt(m24), "dot"], ["30 Nov", m30, cnt(m30), "d2"]];
+  chart("cutzoom", W => {
+    const L = 40, R = 10, top = 34, ph = 120, base = top + ph, H = base + 40, gw = (W - L - R) / bins.length, bw = Math.min(18, gw * 0.36);
+    const y = p => base - ph * p / 100;
+    let s = "";
+    z.forEach(([d, ms], k) => { const lx = L + k * 140; s += `<rect class="${z[k][3]}" x="${lx}" y="4" width="11" height="11"/>` + tx(lx + 16, 14, `${d}, n = ${ms.length}`, "start", "sm"); });
+    for (const p of [0, 50, 100]) s += ln(L, y(p), W - R, y(p), "axis") + tx(L - 6, y(p) + 4, p + " %", "end", "sm");
+    bins.forEach((b, i) => {
+      const gx = L + gw * i + gw / 2;
+      z.forEach(([d, ms, c, cl], k) => {
+        const p = 100 * c[i] / ms.length, bx = gx + (k ? 1 : -bw - 1);
+        if (c[i]) s += `<rect class="${cl}" x="${bx}" y="${y(p)}" width="${bw}" height="${base - y(p)}"><title>${d}: ${c[i]} cuts at ${b} ms</title></rect>` + tx(bx + bw / 2, y(p) - 4, c[i], "middle", "sm");
+      });
+      s += tx(gx, base + 16, b.toFixed(1), "middle", "sm");
+    });
+    s += tx((L + W - R) / 2, H - 4, "cut time (ms), share of each run's cuts", "middle");
+    return { h: H, s };
+  });
+  const all = [...m24, ...m30];
+  document.getElementById("cut-summary").textContent = `${fmt(n19 + all.length)} forced stops, all cut within 100 ms. The logs hold ${fmt(all.length)} individual times, from ${Math.min(...all)} to ${Math.max(...all)} ms. On 19 Nov only the slowest of 10, ${slow19} ms, was kept.`;
+});
+
+// Soak, one reading a minute
+getText("data/soak_2026-11-24.log").then(t => {
+  const pts = [...t.matchAll(/t=\s*(\d+) s .*?DOSE_OUT duty (\d+) % \| faults (\d+)/g)].map(m => [+m[1] / 3600, +m[2], +m[3]]);
+  chart("soakchart", W => {
+    const L = 40, R = 12, top = 12, ph = 110, base = top + ph, H = base + 40, x = h => L + (W - L - R) * h / 10, y = d => base - ph * d / 60;
+    let s = "";
+    for (const d of [0, 25, 50]) s += ln(L, y(d), W - R, y(d), d ? "axis" : "limit") + tx(L - 6, y(d) + 4, d + " %", "end", "sm");
+    s += tx(W - R, y(0) - 5, "a cut drops it to 0 %", "end", "sm");
+    s += `<polyline class="soak" points="${pts.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ")}"/>`;
+    pts.filter(p => p[2] > 0).forEach(p => s += `<circle class="badf" cx="${x(p[0])}" cy="${y(p[1])}" r="4"/>`);
+    const ok = pts.filter(p => p[1] === 50 && p[2] === 0).length;
+    s += tx(L + 4, y(50) - 7, `duty 50 % and fault count 0 in ${ok} of ${pts.length} readings`, "start", "sm");
+    for (let h = 0; h <= 10; h += 2) s += tx(x(h), base + 16, h, "middle", "sm");
+    s += tx((L + W - R) / 2, H - 4, "hours into the soak", "middle");
+    return { h: H, s };
+  });
+});
+
+// Override switch S1, one square per trial
+getText("data/override_2026-11-30.log").then(t => {
+  const tr = [...t.matchAll(/frozen state, OVR_N (\d): dose passed (YES|no)/g)].map(m => [m[1], m[2] === "YES"]);
+  const open = tr.filter(r => r[0] === "1"), cut = tr.filter(r => r[0] === "0");
+  const rows = [[`S1 open: dose passed in ${open.filter(r => r[1]).length} of ${open.length} (known gap)`, open], [`S1 set to cut: dose passed in ${cut.filter(r => r[1]).length} of ${cut.length}`, cut]];
+  chart("ovr", W => {
+    let s = "", yy = 14;
+    rows.forEach(([lab, rs]) => {
+      s += tx(0, yy, lab, "start", "ink"); yy += 8;
+      rs.forEach((r, i) => s += r[1] ? `<rect class="badf" x="${i * 24 + 1}" y="${yy}" width="18" height="18"><title>dose passed</title></rect>` : `<rect class="okbox" x="${i * 24 + 1}" y="${yy}" width="18" height="18"><title>dose stayed cut</title></rect>`);
+      yy += 40;
+    });
+    s += `<rect class="badf" x="1" y="${yy - 14}" width="11" height="11"/>` + tx(17, yy - 4, "dose passed", "start", "sm") + `<rect class="okbox" x="111" y="${yy - 14}" width="11" height="11"/>` + tx(127, yy - 4, "dose stayed cut", "start", "sm");
+    return { h: yy + 2, s };
+  });
+});
+
+// Guard: unsafe commands let through
+getJSON("data/guard_counts.json").then(g => {
+  const r1 = g.board_run1, rows = [
+    ["Old guard, desktop", g.old_guard_desktop, ""],
+    ["Fixed guard, desktop", g.fixed_guard_desktop, ""],
+    ["Board run 1, 30 Nov: failed", r1, `Failed on ${r1.parsed_dose_mismatches_board_vs_desktop} doses sent as “-0.0” that the board and desktop parsed with a different sign. It also accepted ${r1.band_edge_accepted_against_rules_wording} commands at the MAP band edge that the rules list refuses.`],
+    ["Board run 2, 30 Nov: passed", g.board_run2, ""]];
+  chart("guardbars", W => {
+    const L = 2, R = 12, max = 1200, x = v => L + (W - L - R) * 0.62 * v / max;
+    let s = "", yy = 14;
+    rows.forEach(([lab, d, note]) => {
+      s += tx(L, yy, lab, "start", lab.includes("failed") ? "ink badt" : "ink");
+      wrap(note, W).forEach(l => { yy += 15; s += tx(L, yy, l, "start", "sm"); });
+      yy += 8;
+      const v = d.unsafe_let_through, bw = Math.max(2, x(v) - L);
+      s += `<rect class="${v ? "badf" : "dot"}" x="${L}" y="${yy}" width="${bw}" height="16"/>` + tx(L + bw + 6, yy + 12, `${fmt(v)} of ${fmt(d.unsafe)} unsafe`, "start");
+      yy += 40;
+    });
+    return { h: yy - 14, s };
+  });
+});
+
+// ML: locked test and dry run
+getJSON("data/ml_points.json").then(m => {
+  const d = m.dry_run, rows = [["Logistic regression", d.logistic_regression], ["Plain MAP alarm", d.plain_map_alarm]];
+  chart("mldry", W => {
+    const R = 12, x = v => (W - R) * v / d.warnable_drops;
+    let s = "", yy = 14;
+    rows.forEach(([lab, r]) => {
+      s += tx(0, yy, `${lab}: ${r.warned} of ${d.warnable_drops} (${Math.round(100 * r.warned / d.warnable_drops)} %), ${r.false_alerts_per_h.toFixed(1)} false alerts per h`, "start", "ink");
+      yy += 8; s += `<rect class="track" x="0" y="${yy}" width="${x(d.warnable_drops)}" height="16"/>`;
+      if (r.warned) s += `<rect class="dot" x="0" y="${yy}" width="${x(r.warned)}" height="16"/>`; else s += `<rect class="d2" x="0" y="${yy}" width="2" height="16"/>`;
+      yy += 40;
+    });
+    return { h: yy - 14, s };
+  });
+});
+
+// ML evaluation on the locked test
+getJSON("data/ml_eval.json").then(e => {
+  const yl = (x0, y0, t) => `<text x="${x0}" y="${y0}" transform="rotate(-90 ${x0} ${y0})" text-anchor="middle">${t}</text>`;
+  const legend = (L, items) => items.map(([c, t], i) => `<rect class="${c}" x="${L + i * 150}" y="2" width="11" height="11"/>` + tx(L + i * 150 + 16, 12, t, "start", "sm")).join("");
+  const poly = (xs, ys, X, Y, cl) => `<polyline class="${cl}" points="${xs.map((v, i) => `${X(v).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(" ")}"/>`;
+  const oc = e.operating_curve;
+  chart("mlscatter", W => {
+    const L = 48, R = 14, top = 26, ph = 210, base = top + ph, H = base + 40, x = v => L + (W - L - R) * v / 3, y = p => base - ph * p;
+    let s = legend(L, [["dot", "forecaster"], ["d2", "plain MAP alarm"]]);
+    s += `<rect class="target" x="${x(0)}" y="${y(1)}" width="${x(1) - x(0)}" height="${y(0.8) - y(1)}"/>` + tx(x(0) + 6, y(1) + 15, "DI-03 target", "start", "sm");
+    for (let p = 0; p <= 1.001; p += 0.2) s += ln(L, y(p), W - R, y(p), "axis") + tx(L - 6, y(p) + 4, Math.round(p * 100), "end", "sm");
+    s += ln(x(1), top, x(1), base, "limit") + tx(x(1) + 4, base - 6, "1 per h cap", "start", "sm") + ln(L, y(0.8), W - R, y(0.8), "gap");
+    for (let v = 0; v <= 3; v += 0.5) s += tx(x(v), base + 16, v, "middle", "sm");
+    s += poly(oc.plain_map_alarm.fa_per_h, oc.plain_map_alarm.warned, x, y, "curve2") + poly(oc.final_model.fa_per_h, oc.final_model.warned, x, y, "curve");
+    const [fx, fy] = oc.final_at_tune, [ax, ay] = oc.alarm_at_tune, ex = oc.final_fa_for_80pct;
+    s += `<circle class="dot" cx="${x(fx)}" cy="${y(fy)}" r="5"/>` + tx(x(fx) + 8, y(fy) + 16, `${Math.round(fy * 100)} % at ${fx.toFixed(2)}`, "start", "sm");
+    s += `<circle class="d2" cx="${x(ax)}" cy="${y(ay)}" r="5"/>` + tx(x(ax) + 8, y(ay) + 16, `${Math.round(ay * 100)} % at ${ax.toFixed(2)}`, "start", "sm");
+    s += `<circle class="ring" cx="${x(ex)}" cy="${y(0.8)}" r="5"/>` + tx(x(ex) + 8, y(0.8) + 16, `80 % at ${ex.toFixed(1)} per h`, "start", "sm");
+    s += tx((L + W - R) / 2, H - 4, "false alerts per hour", "middle") + yl(12, (top + base) / 2, "drops warned 10 min ahead (%)");
+    return { h: H, s };
+  });
+  chart("mlroc", W => {
+    const R = 14, L = 48, top = 26, side = Math.min(W - L - R, 300), base = top + side, H = base + 40, x = v => L + side * v, y = v => base - side * v, rc = e.roc;
+    let s = legend(L, [["dot", `forecaster ${rc.final_model.auroc.toFixed(3)}`], ["d2", `plain alarm ${rc.plain_map_alarm.auroc.toFixed(3)}`]]);
+    for (let p = 0; p <= 1.001; p += 0.25) s += ln(L, y(p), L + side, y(p), "axis") + tx(L - 6, y(p) + 4, p, "end", "sm") + tx(x(p), base + 16, p, "middle", "sm");
+    s += ln(x(0), y(0), x(1), y(1), "gap") + poly(rc.plain_map_alarm.fpr, rc.plain_map_alarm.tpr, x, y, "curve2") + poly(rc.final_model.fpr, rc.final_model.tpr, x, y, "curve");
+    s += tx(L + side / 2, H - 4, "false positive rate", "middle") + yl(12, (top + base) / 2, "true positive rate");
+    return { h: H, s };
+  });
+  chart("mlcal", W => {
+    const R = 14, L = 48, top = 26, side = Math.min(W - L - R, 300), base = top + side, H = base + 40, mx = 0.4, x = v => L + side * v / mx, y = v => base - side * v / mx, c = e.calibration;
+    let s = tx(L, 12, `slope ${c.slope.toFixed(2)}, ECE ${c.ece.toFixed(3)}, Brier ${c.brier.toFixed(3)}`, "start", "sm");
+    for (let p = 0; p <= mx + 1e-9; p += 0.1) s += ln(L, y(p), L + side, y(p), "axis") + tx(L - 6, y(p) + 4, p.toFixed(1), "end", "sm") + tx(x(p), base + 16, p.toFixed(1), "middle", "sm");
+    s += ln(x(0), y(0), x(mx), y(mx), "gap") + tx(x(mx) - 4, y(mx) + 14, "perfect", "end", "sm");
+    s += poly(c.bins.map(b => b.mean_predicted), c.bins.map(b => b.observed), x, y, "curve");
+    c.bins.forEach(b => s += `<circle class="dot" cx="${x(b.mean_predicted)}" cy="${y(b.observed)}" r="4"><title>predicted ${b.mean_predicted.toFixed(3)}, observed ${b.observed.toFixed(3)}, ${fmt(b.windows)} windows</title></circle>`);
+    s += tx(L + side / 2, H - 4, "predicted risk", "middle") + yl(12, (top + base) / 2, "observed rate");
+    return { h: H, s };
+  });
+  const ms = e.model_search, cs = ms.candidates;
+  chart("mlsearch", W => {
+    const L = 48, R = 14, top = 26, ph = 170, base = top + ph, H = base + 40, lo = 0.47, hi = 0.58, gw = (W - L - R) / 3, y = v => base - ph * (v - lo) / (hi - lo);
+    let s = `<circle class="ring" cx="${L + 6}" cy="8" r="5"/>` + tx(L + 16, 12, "chosen ensemble", "start", "sm") + ln(L + 140, 8, L + 158, 8, "gap") + tx(L + 164, 12, "start model", "start", "sm");
+    for (let v = 0.48; v <= hi + 1e-9; v += 0.02) s += ln(L, y(v), W - R, y(v), "axis") + tx(L - 6, y(v) + 4, Math.round(v * 100), "end", "sm");
+    s += ln(L, y(ms.start_model_warned_tune), W - R, y(ms.start_model_warned_tune), "gap");
+    [0, 1, 2].forEach(r => {
+      const rs = cs.filter(c => c.round === r).sort((p, q) => p.chosen - q.chosen), cx = L + gw * r + gw / 2;
+      s += tx(cx, base + 16, `round ${r}, n = ${rs.length}`, "middle", "sm");
+      rs.forEach((c, i) => s += `<circle class="${c.chosen ? "ring" : "dot"}" opacity="${c.chosen ? 1 : .55}" cx="${cx + jit(i + r * 7) * gw * 0.6}" cy="${y(c.warned_tune)}" r="${c.chosen ? 6 : 4}"><title>round ${r}, ${c.family}: ${(c.warned_tune * 100).toFixed(1)} %</title></circle>`);
+    });
+    s += tx((L + W - R) / 2, H - 4, "search round", "middle") + yl(12, (top + base) / 2, "warned at 1 per h, tune (%)");
+    return { h: H, s };
+  });
+});
+
+// VT-21 step response
+getJSON("data/vt21_step_2026-11-26.json").then(v => {
+  const P = v.params, gain = P.K * P.step, hand = t => t < P.Td_s ? 0 : gain * (1 - Math.exp(-(t - P.Td_s) / P.tau_s)), pts = v.points;
+  chart("vt21", W => {
+    const L = 48, R = 14, top = 26, ph = 140, base = top + ph, x = t => L + (W - L - R) * t / 1100, y = p => base - ph * p / 3;
+    let s = `<polyline class="curve" points="${Array.from({ length: 221 }, (_, i) => i * 5).map(t => `${x(t).toFixed(1)},${y(hand(t)).toFixed(1)}`).join(" ")}"/>`;
+    s += ln(L, 8, L + 18, 8, "curve") + tx(L + 24, 12, "hand calculation", "start", "sm") + `<circle class="d2" cx="${L + 150}" cy="8" r="5"/>` + tx(L + 160, 12, "simulated patient", "start", "sm");
+    for (const p of [0, 1, 2, 3]) s += ln(L, y(p), W - R, y(p), "axis") + tx(L - 6, y(p) + 4, p, "end", "sm");
+    for (const t of [0, 300, 600, 900]) s += tx(x(t), base + 16, t, "middle", "sm");
+    pts.forEach(p => s += `<circle class="d2" cx="${x(p.s_after_step)}" cy="${y(p.model_mmHg)}" r="5"><title>${p.s_after_step} s: model ${p.model_mmHg} mmHg, hand ${p.hand_mmHg} mmHg</title></circle>`);
+    s += tx((L + W - R) / 2, base + 32, "seconds after the dose step", "middle") + `<text x="12" y="${(top + base) / 2}" transform="rotate(-90 12 ${(top + base) / 2})" text-anchor="middle">pressure rise (mmHg)</text>`;
+    const t2 = base + 78, ph2 = 90, b2 = t2 + ph2, y2 = d => b2 - ph2 * d / 0.06, gw = (W - L - R) / pts.length;
+    s += tx(L, t2 - 12, "difference at each check time (mmHg)", "start", "ink");
+    s += ln(L, y2(0.05), W - R, y2(0.05), "limit") + tx(W - R, y2(0.05) - 5, `pass mark ${v.pass_mark_mmHg}`, "end", "sm") + ln(L, b2, W - R, b2, "axis");
+    pts.forEach((p, i) => { const cx = L + gw * i + gw / 2, d = p.difference_mmHg; s += `<rect class="d2" x="${cx - 9}" y="${y2(d)}" width="18" height="${b2 - y2(d)}"/>` + tx(cx, y2(d) - 4, d.toFixed(3), "middle", "sm") + tx(cx, b2 + 16, p.s_after_step + " s", "middle", "sm"); });
+    return { h: b2 + 24, s };
+  });
 });
 fetch("data/soak_2026-11-24.log").then(r => r.text()).then(t => {
   const line = t.split("\n").find(l => l.includes("# soak end"));

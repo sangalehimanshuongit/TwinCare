@@ -1,0 +1,22 @@
+TwinCare cut circuit v0, self-check of twincare_cut_v0.kicad_pcb
+15 of 15 checks pass
+
+[PASS] S-expression parses: brackets balanced (final depth 0, min depth 0), one top-level kicad_pcb list: True
+[PASS] Board pad nets match netlist.csv: 79 netlist entries, 79 netted pads on board, 0 mismatched, 0 extra
+[PASS] Every net fully connected by copper: 14 nets, 79 pads, 295 touching same-net pairs; nets split in more than one group: none. Per net: 3V3 16 pads, ARM 4 pads, D1_A 2 pads, D2_A 2 pads, DOSE_EN 3 pads, DOSE_OUT 4 pads, DOSE_PWM 3 pads, GATE_LINK 2 pads, GND 24 pads, OVR_N 4 pads, SRT 2 pads, SWT 4 pads, WDI 4 pads, WDO_N 5 pads
+[PASS] No dangling tracks or vias: 0 track or via items outside any pad group
+[PASS] Clearance >= 0.20 mm between different nets (same layer): 580 nearby pairs measured, 0 below 0.20 mm, smallest 0.245 mm (pad C2.1 [SRT] to track GND [GND])
+[PASS] No track crosses a pad of another net: 0 track-over-pad overlaps
+[PASS] Track widths (signal >= 0.25 mm, GND and 3V3 >= 0.40 mm): 169 tracks, 0 too narrow; widths used: power [0.4, 0.5] mm, signal [0.3] mm
+[PASS] Copper at least 0.30 mm inside the board edge: closest copper 0.766 mm from edge
+[PASS] All footprints (pads and silkscreen) inside the board edge: 31 footprints, 0 outside: none; board 66.04 x 71.12 mm
+[PASS] Hole to hole >= 0.50 mm (edge to edge): 123 drilled items, 0 too close []
+[PASS] Via annular ring >= 0.15 mm: 9 vias, ring 0.2 mm
+[PASS] Silkscreen text clear of pads (approximate text boxes): 29 texts, 0 overlaps []
+[PASS] Silkscreen outlines clear of pads (0.1 mm): 0 overlaps []
+[PASS] Footprint outlines do not overlap each other: 0 overlapping pairs []
+[PASS] ARM net has no pad on the U1 socket rows: 0 ARM pads on J1 or J2; ARM pads: R6.1, SW1.3, SW1.4, U3.3
+
+Not checked here: the B.Cu GND zone (unfilled in the file; KiCad fills it and its DRC must check it),
+solder mask and paste, courtyards, footprint geometry against datasheets, acid traps, thermal relief,
+current capacity, and any rule that only KiCad's DRC or the fabricator's DFM check applies.

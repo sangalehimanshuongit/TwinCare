@@ -1,0 +1,51 @@
+{
+ "test": "VT-21",
+ "run_utc": "2026-11-26T21:34:48Z",
+ "params": {
+  "K": 85.0,
+  "Td_s": 120,
+  "tau_s": 180.0,
+  "P0": 65.75,
+  "U0": 0.05,
+  "step": 0.03,
+  "step_at_s": 300
+ },
+ "baseline_mmHg": 70.0,
+ "points": [
+  {
+   "s_after_step": 120,
+   "hand_mmHg": 0.0,
+   "model_mmHg": 0.01417,
+   "difference_mmHg": 0.01417
+  },
+  {
+   "s_after_step": 180,
+   "hand_mmHg": 0.72285,
+   "model_mmHg": 0.73468,
+   "difference_mmHg": 0.01183
+  },
+  {
+   "s_after_step": 300,
+   "hand_mmHg": 1.61191,
+   "model_mmHg": 1.61971,
+   "difference_mmHg": 0.00781
+  },
+  {
+   "s_after_step": 480,
+   "hand_mmHg": 2.2049,
+   "model_mmHg": 2.20872,
+   "difference_mmHg": 0.00382
+  },
+  {
+   "s_after_step": 1020,
+   "hand_mmHg": 2.53282,
+   "model_mmHg": 2.53315,
+   "difference_mmHg": 0.00033
+  }
+ ],
+ "largest_difference_at_points_mmHg": 0.01417,
+ "largest_difference_any_second_mmHg": 0.01417,
+ "pass_mark_mmHg": 0.05,
+ "result": "PASS",
+ "hand_calculation": "K x step x (1 - exp(-(t - Td)/tau)) for t after the delay Td, 0 before"
+}

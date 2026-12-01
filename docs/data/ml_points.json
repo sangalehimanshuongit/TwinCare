@@ -1,0 +1,30 @@
+{
+ "note": "Extracted from ml/arc/results/final.json (locked test, 16 Nov 2026) and ml/forecaster_results_v2.json (dry run, 14 Oct 2026, operating point 2, test runs).",
+ "locked_test": {
+  "operations": 669,
+  "final_model": {
+   "warned_10min": 0.5661375661375662,
+   "false_alerts_per_h": 0.9521402941325112,
+   "drops": 945,
+   "false_alerts_per_h_for_80pct": 2.007378581897205
+  },
+  "plain_map_alarm": {
+   "warned_10min": 0.4253968253968254,
+   "false_alerts_per_h": 0.7722241875979178,
+   "drops": 945,
+   "false_alerts_per_h_for_80pct": 2.4935563753979886
+  }
+ },
+ "dry_run": {
+  "test_runs": 150,
+  "warnable_drops": 79,
+  "logistic_regression": {
+   "warned": 24,
+   "false_alerts_per_h": 1.76
+  },
+  "plain_map_alarm": {
+   "warned": 0,
+   "false_alerts_per_h": 1.56
+  }
+ }
+}

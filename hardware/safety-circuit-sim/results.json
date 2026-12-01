@@ -1,0 +1,232 @@
+{
+ "timings": {
+  "tWD": {
+   "typ": 66.792,
+   "ic_min": 50.094,
+   "ic_max": 83.49000000000001,
+   "min": 45.0846,
+   "max": 91.83900000000001
+  },
+  "tRP": {
+   "typ": 50.6,
+   "ic_min": 37.95,
+   "ic_max": 63.25,
+   "min": 34.155,
+   "max": 69.575
+  }
+ },
+ "scenarios": [
+  {
+   "name": "1 power-up [typ] (Q wakes 1, PWM stuck high)",
+   "expected": "DOSE_OUT high 0 us",
+   "simulated": "DOSE_OUT high 0 us; 4 reset pulses before WDI starts",
+   "result": "PASS"
+  },
+  {
+   "name": "2a dose on, not armed [typ]",
+   "expected": "duty 0 %",
+   "simulated": "0.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "2b arm + dose on [typ]",
+   "expected": "duty 50 % at 1 kHz",
+   "simulated": "50.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "5 S1 closed (override) [typ]",
+   "expected": "duty 0 %, OVR_N 0 V",
+   "simulated": "0.0 %, OVR_N 0.00 V",
+   "result": "PASS"
+  },
+  {
+   "name": "6 S1 reopened, no re-arm [typ]",
+   "expected": "duty 50 %, OVR_N 3.3 V",
+   "simulated": "50.0 %, OVR_N 3.29 V",
+   "result": "PASS"
+  },
+  {
+   "name": "3 dose off [typ]",
+   "expected": "duty 0 %",
+   "simulated": "0.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "4a WDI frozen: cut time [typ]",
+   "expected": "<= 100 ms from last WDI falling edge",
+   "simulated": "WDO_N falls 66.80 ms, DOSE_OUT cut by 66.90 ms (last high sample 66.47 ms)",
+   "result": "PASS"
+  },
+  {
+   "name": "4b WDI resumed, not re-armed [typ]",
+   "expected": "duty 0 % for 500 ms, WDO_N back to 1",
+   "simulated": "0.0 %, WDO_N high 100 % of window after reset pulse",
+   "result": "PASS"
+  },
+  {
+   "name": "4c re-armed [typ]",
+   "expected": "duty 50 %",
+   "simulated": "50.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "7 no false trip while WDI runs every 20 ms [typ]",
+   "expected": "0 faults",
+   "simulated": "0 faults; margin 46.8 ms",
+   "result": "PASS"
+  },
+  {
+   "name": "1 power-up [min] (Q wakes 1, PWM stuck high)",
+   "expected": "DOSE_OUT high 0 us",
+   "simulated": "DOSE_OUT high 0 us; 6 reset pulses before WDI starts",
+   "result": "PASS"
+  },
+  {
+   "name": "2a dose on, not armed [min]",
+   "expected": "duty 0 %",
+   "simulated": "0.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "2b arm + dose on [min]",
+   "expected": "duty 50 % at 1 kHz",
+   "simulated": "50.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "5 S1 closed (override) [min]",
+   "expected": "duty 0 %, OVR_N 0 V",
+   "simulated": "0.0 %, OVR_N 0.00 V",
+   "result": "PASS"
+  },
+  {
+   "name": "6 S1 reopened, no re-arm [min]",
+   "expected": "duty 50 %, OVR_N 3.3 V",
+   "simulated": "50.0 %, OVR_N 3.29 V",
+   "result": "PASS"
+  },
+  {
+   "name": "3 dose off [min]",
+   "expected": "duty 0 %",
+   "simulated": "0.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "4a WDI frozen: cut time [min]",
+   "expected": "<= 100 ms from last WDI falling edge",
+   "simulated": "WDO_N falls 45.09 ms, DOSE_OUT cut by 45.19 ms (last high sample 45.08 ms)",
+   "result": "PASS"
+  },
+  {
+   "name": "4b WDI resumed, not re-armed [min]",
+   "expected": "duty 0 % for 500 ms, WDO_N back to 1",
+   "simulated": "0.0 %, WDO_N high 100 % of window after reset pulse",
+   "result": "PASS"
+  },
+  {
+   "name": "4c re-armed [min]",
+   "expected": "duty 50 %",
+   "simulated": "50.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "7 no false trip while WDI runs every 20 ms [min]",
+   "expected": "0 faults",
+   "simulated": "0 faults; margin 25.1 ms",
+   "result": "PASS"
+  },
+  {
+   "name": "1 power-up [max] (Q wakes 1, PWM stuck high)",
+   "expected": "DOSE_OUT high 0 us",
+   "simulated": "DOSE_OUT high 0 us; 3 reset pulses before WDI starts",
+   "result": "PASS"
+  },
+  {
+   "name": "2a dose on, not armed [max]",
+   "expected": "duty 0 %",
+   "simulated": "0.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "2b arm + dose on [max]",
+   "expected": "duty 50 % at 1 kHz",
+   "simulated": "50.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "5 S1 closed (override) [max]",
+   "expected": "duty 0 %, OVR_N 0 V",
+   "simulated": "0.0 %, OVR_N 0.00 V",
+   "result": "PASS"
+  },
+  {
+   "name": "6 S1 reopened, no re-arm [max]",
+   "expected": "duty 50 %, OVR_N 3.3 V",
+   "simulated": "50.0 %, OVR_N 3.29 V",
+   "result": "PASS"
+  },
+  {
+   "name": "3 dose off [max]",
+   "expected": "duty 0 %",
+   "simulated": "0.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "4a WDI frozen: cut time [max]",
+   "expected": "<= 100 ms from last WDI falling edge",
+   "simulated": "WDO_N falls 91.84 ms, DOSE_OUT cut by 91.94 ms (last high sample 91.47 ms)",
+   "result": "PASS"
+  },
+  {
+   "name": "4b WDI resumed, not re-armed [max]",
+   "expected": "duty 0 % for 500 ms, WDO_N back to 1",
+   "simulated": "0.0 %, WDO_N high 100 % of window after reset pulse",
+   "result": "PASS"
+  },
+  {
+   "name": "4c re-armed [max]",
+   "expected": "duty 50 %",
+   "simulated": "50.0 %",
+   "result": "PASS"
+  },
+  {
+   "name": "7 no false trip while WDI runs every 20 ms [max]",
+   "expected": "0 faults",
+   "simulated": "0 faults; margin 71.8 ms",
+   "result": "PASS"
+  },
+  {
+   "name": "8 ARM edge between reset pulses, WDI still frozen [max]",
+   "expected": "design intent: latch holds the cut until WDI is back",
+   "simulated": "dose passes for 91.3 ms per ARM edge (bounded by tWD)",
+   "result": "FAIL"
+  }
+ ],
+ "static": {
+  "D1_typ": {
+   "I_mA": 3.563337939278848,
+   "DOSE_OUT_V": 3.086199723643269
+  },
+  "D1_worst": {
+   "I_mA": 2.430345416780965,
+   "DOSE_OUT_V": 2.6924136458047587
+  },
+  "D2_on": {
+   "I_mA": 1.3405383705047575
+  },
+  "OVR_N_open_V": 3.2895,
+  "OVR_N_closed_V": 0.0,
+  "R3_current_closed_mA": 0.33,
+  "H1_node_V": 1.7953837997105553,
+  "H1_I_mA": 0.15046162002894445
+ },
+ "wdi_gap": {
+  "period_ms": 20,
+  "tWD_min": 45.0846,
+  "tolerates_gap_ms": 45.0846,
+  "margin_over_40p4_ms": 4.684600000000003,
+  "cut_margin_ms": 8.160999999999987,
+  "C1_max_nF_for_100ms": 15.810276679841895
+ }
+}

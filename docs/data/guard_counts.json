@@ -1,0 +1,35 @@
+{
+ "note": "Counts extracted from the VT-05 desktop rerun (tests/vt05/results.json) and the two VT-05b board runs of 30 Nov 2026.",
+ "old_guard_desktop": {
+  "source": "tests/vt05/results.json, part2 A_control",
+  "commands": 30000,
+  "unsafe": 16413,
+  "unsafe_let_through": 1114
+ },
+ "fixed_guard_desktop": {
+  "source": "tests/vt05/results.json, part1 and part2 B",
+  "commands": 40009,
+  "unsafe": 21443,
+  "unsafe_let_through": 0,
+  "run_at": "2026-11-30T23:55:47-06:00"
+ },
+ "board_run1": {
+  "run_at": "2026-11-30T23:04:37-06:00",
+  "commands": 50020,
+  "unsafe": 25790,
+  "unsafe_let_through": 0,
+  "parsed_dose_mismatches_board_vs_desktop": 29,
+  "band_edge_accepted_against_rules_wording": 208,
+  "pass": false,
+  "failed_because": "29 commands with dose text -0.0 parsed as +0.0 on the board and -0.0 on the desktop. Decisions matched."
+ },
+ "board_run2": {
+  "run_at": "2026-11-30T23:11:54-06:00",
+  "commands": 60020,
+  "unsafe": 30586,
+  "unsafe_let_through": 0,
+  "parsed_dose_mismatches_board_vs_desktop": 0,
+  "band_edge_accepted_against_rules_wording": 0,
+  "pass": true
+ }
+}

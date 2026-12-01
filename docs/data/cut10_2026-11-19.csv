@@ -1,0 +1,2 @@
+timestamp,id,stage,step,part,point,method,value,unit,min,max,result,detail
+2026-11-19T18:08:31,B9.2,B,B9,Whole circuit,Ten cuts (C),serial,65.68,ms,0,100,PASS,10/10 [run_step.py]

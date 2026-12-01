@@ -1,0 +1,19 @@
+pairs 449 changes 117
+twin as specified  all       n_pairs=449 n_changes=117 MAE=10.30 SD_signed_pairs=15.54 SD_signed_changes=11.92 bias=-5.04 too_high=38% too_low=62% low_by_5plus=38% high_by_5plus=19%
+twin as specified  increases n_pairs=262 n_changes= 69 MAE=13.16 SD_signed_pairs=17.86 SD_signed_changes=13.27 bias=-8.58 too_high=29% too_low=71% low_by_5plus=51% high_by_5plus=17%
+twin as specified  decreases n_pairs=187 n_changes= 48 MAE= 6.31 SD_signed_pairs= 9.58 SD_signed_changes= 7.38 bias=-0.09 too_high=50% too_low=50% low_by_5plus=19% high_by_5plus=22%
+no change          all       n_pairs=449 n_changes=117 MAE= 7.85 SD_signed_pairs=11.02 SD_signed_changes= 9.88 bias=-1.42 too_high=49% too_low=51% low_by_5plus=29% high_by_5plus=24%
+no change          increases n_pairs=262 n_changes= 69 MAE= 8.98 SD_signed_pairs=11.21 SD_signed_changes= 9.89 bias=-5.27 too_high=31% too_low=69% low_by_5plus=45% high_by_5plus=15%
+no change          decreases n_pairs=187 n_changes= 48 MAE= 6.26 SD_signed_pairs= 8.14 SD_signed_changes= 6.83 bias=+3.97 too_high=75% too_low=25% low_by_5plus=6% high_by_5plus=38%
+slope term off     all       n_pairs=449 n_changes=117 MAE= 7.49 SD_signed_pairs=10.61 SD_signed_changes= 9.50 bias=-0.71 too_high=51% too_low=49% low_by_5plus=25% high_by_5plus=25%
+slope term off     increases n_pairs=262 n_changes= 69 MAE= 8.71 SD_signed_pairs=11.63 SD_signed_changes=10.46 bias=-2.28 too_high=45% too_low=55% low_by_5plus=34% high_by_5plus=24%
+slope term off     decreases n_pairs=187 n_changes= 48 MAE= 5.77 SD_signed_pairs= 8.55 SD_signed_changes= 7.46 bias=+1.49 too_high=58% too_low=42% low_by_5plus=13% high_by_5plus=27%
+
+BP-drop calls (below 65 mmHg), per forecast pair
+twin as specified  real drops=143 caught=113 missed=30 | no drop=306 false calls=81 | caught 79%, false-call rate 26%, share of calls that were real 58%
+no change          real drops=143 caught=102 missed=41 | no drop=306 false calls=53 | caught 71%, false-call rate 17%, share of calls that were real 66%
+slope term off     real drops=143 caught=102 missed=41 | no drop=306 false calls=41 | caught 71%, false-call rate 13%, share of calls that were real 71%
+
+New BP drops only (BP now >= 65 mmHg), per forecast pair
+twin as specified  pairs=294 real drops=41 caught=16 missed=25 | no drop=253 false calls=33 | caught 39%, false-call rate 13%
+slope term off     pairs=294 real drops=41 caught=9 missed=32 | no drop=253 false calls=7 | caught 22%, false-call rate 3%
