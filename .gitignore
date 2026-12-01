@@ -1,3 +1,5 @@
 tests/vt05/results.json
 tests/vt05/bin_*
 firmware/board/.pio/
+__pycache__/
+*.pyc
